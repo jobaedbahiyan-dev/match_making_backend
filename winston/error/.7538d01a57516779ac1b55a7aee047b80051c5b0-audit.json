@@ -1,0 +1,45 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 1
+    },
+    "auditLog": "R:\\projects\\magomed-backend\\winston\\error\\.7538d01a57516779ac1b55a7aee047b80051c5b0-audit.json",
+    "files": [
+        {
+            "date": 1754818681037,
+            "name": "R:\\projects\\magomed-backend\\winston\\error\\10-08-2025-15-error.log",
+            "hash": "709c955da247b56c1915d435f6bf3e02ac3e6dd0b9b649351a685a4ca6f02f17"
+        },
+        {
+            "date": 1754829310607,
+            "name": "R:\\projects\\magomed-backend\\winston\\error\\10-08-2025-18-error.log",
+            "hash": "b87c585ab505deddb724aa2f0e976c46ccf5d1afb1f5b10bc751df8ae3596788"
+        },
+        {
+            "date": 1754890225809,
+            "name": "R:\\projects\\magomed-backend\\winston\\error\\11-08-2025-11-error.log",
+            "hash": "44d7ec98e67c50fb0152d974d5871478edc50f53a19da673ee0ea2a825b738c6"
+        },
+        {
+            "date": 1754893487700,
+            "name": "R:\\projects\\magomed-backend\\winston\\error\\11-08-2025-12-error.log",
+            "hash": "a4c4da1d412e7bbcfa265f8d9c4f832c2a0bd999b68b57e1b400b32fc6e227ea"
+        },
+        {
+            "date": 1754895604093,
+            "name": "R:\\projects\\magomed-backend\\winston\\error\\11-08-2025-13-error.log",
+            "hash": "cf496a11b10834d60513148fb1d13dcabd900d7626ff5e3bcb92f7323a3cbdc8"
+        },
+        {
+            "date": 1754901727567,
+            "name": "R:\\projects\\magomed-backend\\winston\\error\\11-08-2025-14-error.log",
+            "hash": "04c32dbcd5599ef6748ee67960b7986ce01bc0d7a69787669a6cf2f5394193a5"
+        },
+        {
+            "date": 1754902803605,
+            "name": "R:\\projects\\magomed-backend\\winston\\error\\11-08-2025-15-error.log",
+            "hash": "b4ad0a2662525575fe68436c170c16d80e05557c18370297d417c63b4580b590"
+        }
+    ],
+    "hashType": "sha256"
+}

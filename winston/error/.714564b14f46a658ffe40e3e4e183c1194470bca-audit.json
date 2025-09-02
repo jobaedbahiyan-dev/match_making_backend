@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 1
+    },
+    "auditLog": "C:\\Users\\Rakibur Rahman\\Desktop\\projects\\magomed-backend\\winston\\error\\.714564b14f46a658ffe40e3e4e183c1194470bca-audit.json",
+    "files": [
+        {
+            "date": 1754377372696,
+            "name": "C:\\Users\\Rakibur Rahman\\Desktop\\projects\\magomed-backend\\winston\\error\\05-08-2025-13-error.log",
+            "hash": "4dcbcc5ff70ce75a560532751f6b9e09b148764d1a91e43901eefed9ae0f5dcf"
+        },
+        {
+            "date": 1754383872156,
+            "name": "C:\\Users\\Rakibur Rahman\\Desktop\\projects\\magomed-backend\\winston\\error\\05-08-2025-14-error.log",
+            "hash": "87261ceb5e1d8a6fd9d77503641146a098843fced0d69ded0d54b6cc99905d41"
+        }
+    ],
+    "hashType": "sha256"
+}

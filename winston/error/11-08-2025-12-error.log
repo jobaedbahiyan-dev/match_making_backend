@@ -1,0 +1,2 @@
+Mon Aug 11 2025 12:55:35 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/freelancer-profile/updtae-basic-info 404 - 3.480 ms
+Mon Aug 11 2025 12:56:22 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/freelancer-profile/updtae-basic-info 404 - 0.817 ms

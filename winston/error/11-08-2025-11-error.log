@@ -1,0 +1,7 @@
+Mon Aug 11 2025 11:30:28 [SERVER-NAME] error: 10.10.7.62 - GET /api/v1/freelancerProfile/ 403 - 33.790 ms
+Mon Aug 11 2025 11:31:58 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/users/ 400 - 249.448 ms
+Mon Aug 11 2025 11:35:11 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/users/ 409 - 6.739 ms
+Mon Aug 11 2025 11:35:27 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/users/ 400 - 212.658 ms
+Mon Aug 11 2025 11:36:26 [SERVER-NAME] error: Email Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d2e1a72fcca58-76c61b958b0sm4816634b3a.44 - gsmtp
+Mon Aug 11 2025 11:37:30 [SERVER-NAME] error: 10.10.7.62 - GET /api/v1/freelancerProfile/ 403 - 5.445 ms

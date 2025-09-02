@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 1
+    },
+    "auditLog": "R:\\projects\\magomed-backend\\winston\\success\\.8250d74512cef2a3184c417c85c318b1a86a07b8-audit.json",
+    "files": [
+        {
+            "date": 1755004392125,
+            "name": "R:\\projects\\magomed-backend\\winston\\success\\12-08-2025-19-success.log",
+            "hash": "96013cd67ba99fb65acac8204bcda2733cbe8a401e4f8055232458b6cc5feefc"
+        }
+    ],
+    "hashType": "sha256"
+}

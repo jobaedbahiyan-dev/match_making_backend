@@ -1,0 +1,25 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 1
+    },
+    "auditLog": "C:\\Users\\Rakibur Rahman\\Desktop\\projects\\magomed-backend\\winston\\success\\.51fa4a2f6fe252b8d2f8ee31bcdde09db0ee9d5b-audit.json",
+    "files": [
+        {
+            "date": 1754377372693,
+            "name": "C:\\Users\\Rakibur Rahman\\Desktop\\projects\\magomed-backend\\winston\\success\\05-08-2025-13-success.log",
+            "hash": "240dbfa7012610231bfdad5b3eef17842ef87bbbc119441a8ac14136799f5cb7"
+        },
+        {
+            "date": 1754383575923,
+            "name": "C:\\Users\\Rakibur Rahman\\Desktop\\projects\\magomed-backend\\winston\\success\\05-08-2025-14-success.log",
+            "hash": "896a0888ce8b86358f8d4d227fe053b2e1851d7398143e47ccbe9576f2ff2a6e"
+        },
+        {
+            "date": 1754384844770,
+            "name": "C:\\Users\\Rakibur Rahman\\Desktop\\projects\\magomed-backend\\winston\\success\\05-08-2025-15-success.log",
+            "hash": "67c81633025e01124b289ff31a1b6f2f6ec92369fdedc006020aafad1b4e40f8"
+        }
+    ],
+    "hashType": "sha256"
+}

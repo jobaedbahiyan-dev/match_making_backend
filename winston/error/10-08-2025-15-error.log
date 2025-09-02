@@ -1,0 +1,15 @@
+Sun Aug 10 2025 15:39:0 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/users/ 400 - 251.567 ms
+Sun Aug 10 2025 15:39:28 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/users/ 409 - 23.971 ms
+Sun Aug 10 2025 15:39:43 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/users/ 400 - 243.358 ms
+Sun Aug 10 2025 15:40:20 [SERVER-NAME] error: Email Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-241e8975c94sm246076715ad.93 - gsmtp
+Sun Aug 10 2025 15:40:53 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/inventory/get-all 404 - 1.003 ms
+Sun Aug 10 2025 15:41:44 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/company 404 - 15.873 ms
+Sun Aug 10 2025 15:42:9 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/login 400 - 16.169 ms
+Sun Aug 10 2025 15:42:20 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/login 400 - 3.031 ms
+Sun Aug 10 2025 15:42:59 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/login 409 - 18.468 ms
+Sun Aug 10 2025 15:43:4 [SERVER-NAME] error: Email Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-241d1f0e585sm246352455ad.40 - gsmtp
+Sun Aug 10 2025 15:43:23 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/company 403 - 5.599 ms
+Sun Aug 10 2025 15:43:47 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/company 400 - 20.185 ms
+Sun Aug 10 2025 15:44:15 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/company 400 - 8.817 ms

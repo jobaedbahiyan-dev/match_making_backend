@@ -1,0 +1,17 @@
+Tue Aug 05 2025 14:46:15 [SERVER-NAME] warn: [33mMongoDB disconnected. Attempting to reconnect...[39m
+Tue Aug 05 2025 14:46:25 [SERVER-NAME] info: [32mMongoDB reconnected successfully[39m
+Tue Aug 05 2025 14:54:36 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Tue Aug 05 2025 14:54:37 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Tue Aug 05 2025 14:54:37 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7006[39m
+Tue Aug 05 2025 14:54:37 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7006[49m
+Tue Aug 05 2025 14:57:21 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Tue Aug 05 2025 14:57:21 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Tue Aug 05 2025 14:57:21 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7006[39m
+Tue Aug 05 2025 14:57:21 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7006[49m
+Tue Aug 05 2025 14:58:15 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Tue Aug 05 2025 14:58:15 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Tue Aug 05 2025 14:58:15 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7006[39m
+Tue Aug 05 2025 14:58:15 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7006[49m
+Tue Aug 05 2025 14:58:20 [SERVER-NAME] info: [36m🎨 --------------> Database seeding start <--------------- 🎨[39m
+Tue Aug 05 2025 14:58:20 [SERVER-NAME] info: [32m✨ --------------> Users seeded successfully <-------------- ✨[39m
+Tue Aug 05 2025 14:58:20 [SERVER-NAME] info: [32m🎉 --------------> Database seeding completed <--------------- 🎉[39m
