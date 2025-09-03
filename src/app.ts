@@ -10,6 +10,7 @@ import config from './config';
 import path from 'path';
 import passport from './config/passport';
 import setupTimeManagement from './utils/cronJobs';
+import getUploadDirectory from './utils/getUploadDirectory';
 
 const app: Application = express();
 
@@ -22,9 +23,13 @@ app.use(Morgan.errorHandler);
 //body parser
 app.use(
      cors({
-          origin: config.allowed_origins || '*',
-          credentials: true,
-     }),
+          origin: config.node_env === "production" ? [
+
+               "https://www.web.yogawithjen.life",
+
+          ] : true,
+          credentials: true,  // Allow credentials like cookies
+     })
 );
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -48,8 +53,9 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 //file retrieve
-app.use(express.static('uploads'));
-app.use(express.static('public'));
+//file retrieve
+const baseUploadDir = getUploadDirectory();
+app.use(express.static(baseUploadDir));
 
 //router
 app.use('/api/v1', router);
