@@ -15,7 +15,7 @@ const userSchema = new Schema<IUser, UserModel>(
           role: {
                type: String,
                enum: Object.values(USER_ROLES),
-               default: USER_ROLES.CLIENT,
+               default: USER_ROLES.USER,
           },
           email: {
                type: String,
@@ -23,12 +23,17 @@ const userSchema = new Schema<IUser, UserModel>(
                unique: true,
                lowercase: true,
           },
+          phone: {
+               type: String,
+               default: '',
+          },
+          location: {
+               type: { type: String, enum: ['Point'], default: 'Point' },
+               coordinates: { type: [Number], required: true }, // [longitude, latitude]
+          },
           password: {
                type: String,
-               required: function() {
-                    // Password is only required for non-OAuth users
-                    return !this.oauthProvider;
-               },
+               required: false,
                select: false,
                minlength: 8,
           },
@@ -48,10 +53,6 @@ const userSchema = new Schema<IUser, UserModel>(
           isDeleted: {
                type: Boolean,
                default: false,
-          },
-          stripeCustomerId: {
-               type: String,
-               default: '',
           },
           // OAuth fields
           googleId: {

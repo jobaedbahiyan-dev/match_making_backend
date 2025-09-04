@@ -11,9 +11,9 @@ const router = express.Router();
 
 router
      .route('/profile')
-     .get(auth(USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN, USER_ROLES.FREELANCER, USER_ROLES.CLIENT), UserController.getUserProfile)
+     .get(auth(USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN, USER_ROLES.USER), UserController.getUserProfile)
      .patch(
-          auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN, USER_ROLES.FREELANCER, USER_ROLES.CLIENT),
+          auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN, USER_ROLES.USER),
           fileUploadHandler(),
           parseFileData(FOLDER_NAMES.IMAGE),
           validateRequest(UserValidation.updateUserZodSchema),

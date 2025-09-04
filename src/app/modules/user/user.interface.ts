@@ -1,5 +1,10 @@
 import { Model } from 'mongoose';
 import { USER_ROLES } from '../../../enums/user';
+
+export interface ILocation {
+     type: 'Point';
+     coordinates: [number, number]; // [ longitude, latitude ]
+}
 export type IUser = {
      name: string;
      role: USER_ROLES;
@@ -7,7 +12,8 @@ export type IUser = {
      password?: string;
      image?: string;
      isDeleted: boolean;
-     stripeCustomerId: string;
+     phone: string;
+     location: ILocation;
      status: 'active' | 'blocked';
      verified: boolean;
      googleId?: string;

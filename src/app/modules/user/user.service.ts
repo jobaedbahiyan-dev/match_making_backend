@@ -8,8 +8,6 @@ import { IUser } from './user.interface';
 import { User } from './user.model';
 import AppError from '../../../errors/AppError';
 import generateOTP from '../../../utils/generateOTP';
-import { CompanyModel } from '../company/company.model';
-import { FreelancerProfileModel } from '../freelancerProfile/freelancerProfile.model';
 // create user
 const createUserToDB = async (payload: IUser): Promise<IUser> => {
      //set role
@@ -20,16 +18,6 @@ const createUserToDB = async (payload: IUser): Promise<IUser> => {
      const createUser = await User.create(payload);
      if (!createUser) {
           throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to create user');
-     }
-     if (payload.role === USER_ROLES.CLIENT) {
-          await CompanyModel.create({
-               userId: createUser._id,
-          });
-     }
-     if (payload.role === USER_ROLES.FREELANCER) {
-          await FreelancerProfileModel.create({
-               userId: createUser._id,
-          });
      }
      //send email
      const otp = generateOTP(4);
