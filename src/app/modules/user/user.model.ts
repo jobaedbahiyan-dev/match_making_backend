@@ -4,7 +4,41 @@ import { model, Schema } from 'mongoose';
 import config from '../../../config';
 import { USER_ROLES } from '../../../enums/user';
 import AppError from '../../../errors/AppError';
-import { IUser, UserModel } from './user.interface';
+import { IUser, UserModel, BodyStats, EduJob, Lifestyle, Habits, ZodiacSign } from './user.interface';
+
+// Nested schemas for complex fields
+const BodyStatsSchema = new Schema<BodyStats>({
+     heightCm: { type: Number, min: 30, max: 300 },
+     weightKg: { type: Number, min: 10, max: 400 },
+}, { _id: false });
+
+const EduJobSchema = new Schema<EduJob>({
+     educationLevel: { 
+          type: String, 
+          enum: ["High School", "Diploma", "Bachelors", "Masters", "PhD", "Other"],
+          required: false 
+     },
+     jobTitle: { type: String, required: false },
+     annualIncome: { type: Number, min: 0, required: false },
+}, { _id: false });
+
+const LifestyleSchema = new Schema<Lifestyle>({
+     sleepingStyle: { type: String, required: false },
+     loveStyle: { type: String, required: false },
+     weekends: { type: String, required: false },
+     traveling: { type: String, required: false },
+     homeEnvironment: { type: String, required: false },
+     livingSpace: { type: String, required: false },
+}, { _id: false });
+
+const HabitsSchema = new Schema<Habits>({
+     communicationStyle: { type: [String], required: false },
+     workout: { type: String, required: false },
+     eatingStyle: { type: [String], required: false },
+     socialMedia: { type: String, required: false },
+     smokeOrDrink: { type: String, required: false },
+     newExercise: { type: String, required: false },
+}, { _id: false });
 
 const userSchema = new Schema<IUser, UserModel>(
      {
@@ -37,7 +71,7 @@ const userSchema = new Schema<IUser, UserModel>(
           },
           gender: {
                type: String,
-               enum: ['male', 'female', 'non-binary', 'trans'],
+               enum: ['male', 'female', 'non-binary', 'trans', 'other'],
                default: 'male',
           },
           location: {
@@ -50,21 +84,86 @@ const userSchema = new Schema<IUser, UserModel>(
                select: false,
                minlength: 8,
           },
-          body: {
+          bodyImage: {
                type: String,
                default: '',
           },
-          headShot: {
+          headShotImage: {
                type: String,
                default: '',
           },
-          personality: {
+          personalityImage: {
                type: String,
                default: '',
+          },
+          image: {
+               type: [String],
+               default: [],
           },
           images: {
                type: [String],
                default: [],
+          },
+          likeToMeet: {
+               type: [String],
+               default: [],
+          },
+          relationType: {
+               type: String,
+               required: false,
+          },
+          body: {
+               type: BodyStatsSchema,
+               required: false,
+          },
+          eduJob: {
+               type: EduJobSchema,
+               required: false,
+          },
+          personalTraitsInspire: {
+               type: [String],
+               default: [],
+          },
+          religion: {
+               type: String,
+               required: false,
+          },
+          zodiacSign: {
+               type: String,
+               enum: ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
+               required: false,
+          },
+          lifestyle: {
+               type: LifestyleSchema,
+               required: false,
+          },
+          habits: {
+               type: HabitsSchema,
+               required: false,
+          },
+          beliefsOtherText: {
+               type: String,
+               required: false,
+          },
+          address: {
+               type: String,
+               required: false,
+          },
+          traitsOtherText: {
+               type: String,
+               required: false,
+          },
+          activities: {
+               type: [String],
+               default: [],
+          },
+          creativity: {
+               type: [String],
+               default: [],
+          },
+          aboutMe: {
+               type: String,
+               required: false,
           },
           status: {
                type: String,
