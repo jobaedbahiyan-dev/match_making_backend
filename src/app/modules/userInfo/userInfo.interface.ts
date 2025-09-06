@@ -1,5 +1,3 @@
-import { Types } from "mongoose";
-
 export type WorkStatus = "student" | "employed" | "self_employed" | "seeking" | "homemaker" | "retired" | "other";
 export type EducationLevel =
     | "High School"
@@ -19,7 +17,7 @@ export interface EduJob {
 // lifestyle
 export interface Lifestyle {
     sleepingStyle?: string;
-    loveStyle?: string ;
+    loveStyle?: string;
     weekends?: string;
     traveling?: string;
     homeEnvironment?: string;
@@ -32,7 +30,7 @@ export interface Habits {
     eatingStyle?: string[],
     socialMedia?: string,
     smokeOrDrink?: string,
-    newExercise?: string,  
+    newExercise?: string,
 }
 
 export interface BodyStats {
@@ -40,16 +38,16 @@ export interface BodyStats {
     weightKg?: number;
 }
 
-export interface IUserProfile {           
+export interface IUserProfile {
     likeToMeet: string[];
-    relationType : string;
-    body?: BodyStats; 
+    relationType: string;
+    body?: BodyStats;
     eduJob?: EduJob;
     personalTraitsInspire: string[];
     religion: string;
     zodiacSign?: string;
     lifestyle?: Lifestyle;
-    beliefsOtherText?  : string;
+    beliefsOtherText?: string;
     address: string;
     traitsOtherText?: string;
     activities?: string[];
