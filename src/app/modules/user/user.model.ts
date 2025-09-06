@@ -8,9 +8,13 @@ import { IUser, UserModel } from './user.interface';
 
 const userSchema = new Schema<IUser, UserModel>(
      {
-          name: {
+          firstName: {
                type: String,
-               required: true,
+               required: false
+          },
+          lastName: {
+               type: String,
+               required: false
           },
           role: {
                type: String,
@@ -27,9 +31,18 @@ const userSchema = new Schema<IUser, UserModel>(
                type: String,
                default: '',
           },
+          age: {
+               type: Number,
+               default: 0,
+          },
+          gender: {
+               type: String,
+               enum: ['male', 'female', 'non-binary', 'trans'],
+               default: 'male',
+          },
           location: {
                type: { type: String, enum: ['Point'], default: 'Point' },
-               coordinates: { type: [Number], required: true }, // [longitude, latitude]
+               coordinates: { type: [Number], required: false }, // [longitude, latitude]
           },
           password: {
                type: String,
@@ -37,9 +50,21 @@ const userSchema = new Schema<IUser, UserModel>(
                select: false,
                minlength: 8,
           },
-          image: {
+          body: {
                type: String,
                default: '',
+          },
+          headShot: {
+               type: String,
+               default: '',
+          },
+          personality: {
+               type: String,
+               default: '',
+          },
+          images: {
+               type: [String],
+               default: [],
           },
           status: {
                type: String,
@@ -93,7 +118,6 @@ userSchema.statics.isExistUserById = async (id: string) => {
      return await User.findById(id);
 };
 
-// db.users.updateOne({email:"tihow91361@linxues.com"},{email:"rakibhassan305@gmail.com"})
 
 userSchema.statics.isExistUserByEmail = async (email: string) => {
      return await User.findOne({ email });

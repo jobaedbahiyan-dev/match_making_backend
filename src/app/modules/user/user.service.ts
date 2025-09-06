@@ -22,7 +22,7 @@ const createUserToDB = async (payload: IUser): Promise<IUser> => {
      //send email
      const otp = generateOTP(4);
      const values = {
-          name: createUser.name,
+          name: createUser.firstName + ' ' + createUser.lastName,
           otp: otp,
           email: createUser.email!,
      };
@@ -51,9 +51,9 @@ const createAdminToDB = async (payload: Partial<IUser>): Promise<IUser> => {
      }
 
      //send email
-     const otp = generateOTP(6);
+     const otp = generateOTP(4);
      const values = {
-          name: createAdmin.name,
+          name: `${createAdmin.firstName} ${createAdmin.lastName}`,
           otp: otp,
           email: createAdmin.email!,
      };

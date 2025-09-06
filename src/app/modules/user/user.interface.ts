@@ -6,13 +6,20 @@ export interface ILocation {
      coordinates: [number, number]; // [ longitude, latitude ]
 }
 export type IUser = {
-     name: string;
+     firstName: string;
+     lastName: string;
      role: USER_ROLES;
      email: string;
      password?: string;
      image?: string;
      isDeleted: boolean;
      phone: string;
+     age: number;
+     headShot: string;
+     body: string;
+     personality: string;
+     images: string[];
+     gender: "male" | "female" | "non-binary" | "trans" | "other";
      location: ILocation;
      status: 'active' | 'blocked';
      verified: boolean;
