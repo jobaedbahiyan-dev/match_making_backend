@@ -1,0 +1,7 @@
+Sun Sep 07 2025 16:0:12 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/login 200 - 19.676 ms
+Sun Sep 07 2025 16:0:20 [SERVER-NAME] info: Mail send successfully
+Sun Sep 07 2025 16:1:8 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 6.491 ms
+Sun Sep 07 2025 16:1:40 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 16:1:40 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 16:1:40 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 16:1:41 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m

@@ -59,6 +59,7 @@ const userSchema = new Schema<IUser, UserModel>(
                type: String,
                required: true,
                unique: true,
+               index: true,
                lowercase: true,
           },
           password: {
@@ -277,4 +278,12 @@ userSchema.pre('aggregate', function (next) {
      this.pipeline().unshift({ $match: { isDeleted: { $ne: true } } });
      next();
 });
+
+// Create indexes for better performance
+userSchema.index({ email: 1 }, { unique: true });
+userSchema.index({ phone: 1 });
+userSchema.index({ isDeleted: 1 });
+userSchema.index({ role: 1 });
+userSchema.index({ isVerified: 1 });
+
 export const User = model<IUser, UserModel>('User', userSchema);

@@ -1,0 +1,36 @@
+Sun Sep 07 2025 14:52:32 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 14:52:32 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 14:52:32 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 14:52:32 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 14:53:30 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/register 201 - 4821.516 ms
+Sun Sep 07 2025 14:54:52 [SERVER-NAME] info: [34mSIGINT received. Shutting down gracefully...[39m
+Sun Sep 07 2025 14:54:52 [SERVER-NAME] info: [32mHTTP server closed successfully[39m
+Sun Sep 07 2025 14:54:52 [SERVER-NAME] info: [32mSocket.io server closed successfully[39m
+Sun Sep 07 2025 14:54:58 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 14:54:58 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 14:54:58 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 14:54:58 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 14:55:25 [SERVER-NAME] info: Mail send successfully
+Sun Sep 07 2025 14:55:25 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/register 201 - 6381.979 ms
+Sun Sep 07 2025 14:59:5 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 14:59:5 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 14:59:5 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 14:59:5 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 14:59:7 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 14:59:7 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 14:59:7 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 14:59:7 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 14:59:11 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 14:59:11 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 14:59:11 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 14:59:11 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 14:59:12 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 14:59:12 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 14:59:12 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 14:59:12 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 14:59:16 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 14:59:16 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 14:59:16 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 14:59:16 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 14:59:37 [SERVER-NAME] info: Mail send successfully
+Sun Sep 07 2025 14:59:37 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/register 201 - 7175.140 ms

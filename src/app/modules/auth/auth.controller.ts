@@ -34,6 +34,15 @@ const login = catchAsync(async (req, res) => {
           }
           result = await AuthService.loginUserFromDB(loginData);
      } else {
+          if (!user.isVerified) {
+               throw new AppError(StatusCodes.BAD_REQUEST, 'User not verified!');
+          }
+          if (user.status === "blocked") {
+               throw new AppError(StatusCodes.BAD_REQUEST, 'This user is blocked!');
+          }
+          if (user.isDeleted) {
+               throw new AppError(StatusCodes.BAD_REQUEST, 'User account is deleted!');
+          }
           // Regular user login with OTP
           result = await AuthService.sendOtpToEmail(loginData);
      }
@@ -141,7 +150,7 @@ const facebookAuthCallback = catchAsync(async (req: Request, res: Response) => {
      res.redirect(`${config.client_url}/auth/callback?token=${accessToken}&refresh=${refreshToken}`);
 });
 
-const verifyOtp = catchAsync(async (req: Request, res: Response) => {
+const verifyOtp = catchAsync(async (req, res) => {
      const result = await AuthService.verifyEmailToDB(req.body);
 
      sendResponse(res, {
@@ -153,7 +162,7 @@ const verifyOtp = catchAsync(async (req: Request, res: Response) => {
 });
 
 // Email-only registration
-const emailOnlyRegistration = catchAsync(async (req: Request, res: Response) => {
+const emailOnlyRegistration = catchAsync(async (req, res) => {
      const { email } = req.body;
      const result = await AuthService.emailOnlyRegistrationToDB(email);
 
@@ -168,11 +177,9 @@ const emailOnlyRegistration = catchAsync(async (req: Request, res: Response) => 
 // Complete user profile
 const completeProfile = catchAsync(async (req, res) => {
      const {id} = req.user as {id : string};
-     
      if (!id) {
           throw new AppError(StatusCodes.UNAUTHORIZED, 'User not authenticated');
      }
-
      const result = await AuthService.completeProfileToDB(id, req.body);
 
      sendResponse(res, {

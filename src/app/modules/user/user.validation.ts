@@ -74,11 +74,16 @@ const updateLocationZodSchema = z.object({
           coordinates: z.array(z.number()).length(2, 'Coordinates must be [longitude, latitude]'),
      }),
 });
-
+const createEmailOnlyRegistrationZodSchema = z.object({
+     body: z.object({
+          email: z.string({ required_error: 'Email is required' }).email('Invalid email format'),
+     }),
+});
 export const UserValidation = {
      createUserZodSchema,
      updateUserZodSchema,
      createBusinessUserZodSchema,
      updateUserDetailsZodSchema,
      updateLocationZodSchema,
+     createEmailOnlyRegistrationZodSchema
 };
