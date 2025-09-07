@@ -115,7 +115,7 @@ const googleAuthCallback = catchAsync(async (req, res) => {
           config.jwt.jwt_refresh_expire_in as string,
      );
 
-     res.redirect(`${config.client_url}/auth/callback?token=${accessToken}&refresh=${refreshToken}`);
+     res.redirect(`${config.frontend_url}/auth/callback?token=${accessToken}&refresh=${refreshToken}`);
 });
 
 // Facebook OAuth
