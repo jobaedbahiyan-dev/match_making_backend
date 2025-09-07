@@ -248,7 +248,7 @@ userSchema.pre('save', async function (next) {
 
      // Auto-verify OAuth users
      if (user.oauthProvider && (user.googleId || user.facebookId)) {
-          user.verified = true;
+          user.isVerified = true;
      }
 
      // Check for duplicate email
