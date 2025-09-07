@@ -14,7 +14,7 @@ import { USER_ROLES } from '../../../enums/user';
 
 
 
-const login = catchAsync(async (req: Request, res: Response) => {
+const login = catchAsync(async (req, res) => {
      const loginData = req.body;
      const { email, password } = loginData;
 
@@ -46,7 +46,7 @@ const login = catchAsync(async (req: Request, res: Response) => {
      });
 });
 
-const forgetPassword = catchAsync(async (req: Request, res: Response) => {
+const forgetPassword = catchAsync(async (req, res) => {
      const result = await AuthService.forgetPasswordToDB(req.body);
      sendResponse(res, {
           statusCode: StatusCodes.OK,
@@ -56,7 +56,7 @@ const forgetPassword = catchAsync(async (req: Request, res: Response) => {
      });
 });
 
-const resetPassword = catchAsync(async (req: Request, res: Response) => {
+const resetPassword = catchAsync(async (req, res) => {
      const token = req.headers.authorization || '';
      await AuthService.resetPasswordToDB(token, req.body);
      sendResponse(res, {
@@ -66,7 +66,7 @@ const resetPassword = catchAsync(async (req: Request, res: Response) => {
      });
 });
 
-const changePassword = catchAsync(async (req: Request, res: Response) => {
+const changePassword = catchAsync(async (req, res) => {
      const user: any = req.user;
      const result = await AuthService.changePasswordToDB(user, req.body);
      sendResponse(res, {
@@ -82,7 +82,7 @@ const googleAuth = passport.authenticate('google', {
      scope: ['profile', 'email'],
 });
 
-const googleAuthCallback = catchAsync(async (req: Request, res: Response) => {
+const googleAuthCallback = catchAsync(async (req, res) => {
      const user = req.user as any;
      
      if (!user) {
@@ -166,14 +166,14 @@ const emailOnlyRegistration = catchAsync(async (req: Request, res: Response) => 
 });
 
 // Complete user profile
-const completeProfile = catchAsync(async (req: Request, res: Response) => {
-     const userId = req.user?.userId;
+const completeProfile = catchAsync(async (req, res) => {
+     const {id} = req.user as {id : string};
      
-     if (!userId) {
+     if (!id) {
           throw new AppError(StatusCodes.UNAUTHORIZED, 'User not authenticated');
      }
 
-     const result = await AuthService.completeProfileToDB(userId, req.body);
+     const result = await AuthService.completeProfileToDB(id, req.body);
 
      sendResponse(res, {
           statusCode: StatusCodes.OK,

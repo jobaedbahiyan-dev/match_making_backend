@@ -19,6 +19,38 @@ const createUser = catchAsync(async (req, res) => {
      });
 });
 
+// Update user details
+const updateUserDetails = catchAsync(async (req, res) => {
+     const user: any = req.user;
+     const userId = user.id;
+     const updateData = req.body;
+
+     const result = await UserService.updateUserDetailsToDB(userId, updateData);
+
+     sendResponse(res, {
+          success: true,
+          statusCode: StatusCodes.OK,
+          message: 'User details updated successfully',
+          data: result,
+     });
+});
+
+// Update user location coordinates
+const updateUserLocation = catchAsync(async (req, res) => {
+     const user: any = req.user;
+     const userId = user.id;
+     const { coordinates } = req.body;
+
+     const result = await UserService.updateUserLocationToDB(userId, coordinates);
+
+     sendResponse(res, {
+          success: true,
+          statusCode: StatusCodes.OK,
+          message: 'User location updated successfully',
+          data: result,
+     });
+});
+
 
 const createAdmin = catchAsync(async (req, res) => {
      const { ...userData } = req.body;
@@ -338,4 +370,7 @@ export const UserController = {
      getUserStats,
      linkOAuthAccount,
      unlinkOAuthAccount,
+     // Update methods
+     updateUserDetails,
+     updateUserLocation,
 };

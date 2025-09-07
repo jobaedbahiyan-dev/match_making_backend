@@ -89,4 +89,17 @@ router.route('/:userId/unlink-oauth').post(
      UserController.unlinkOAuthAccount
 );
 
+// User update routes
+router.route('/update-details').patch(
+     auth(USER_ROLES.USER, USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN),
+     validateRequest(UserValidation.updateUserDetailsZodSchema),
+     UserController.updateUserDetails
+);
+
+router.route('/update-location').patch(
+     auth(USER_ROLES.USER, USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN),
+     validateRequest(UserValidation.updateLocationZodSchema),
+     UserController.updateUserLocation
+);
+
 export const UserRouter = router;

@@ -75,7 +75,6 @@ export type IUser = {
      bodyImage: string;
      headShotImage: string;
      personalityImage: string;
-     images: string[];
      gender: "male" | "female" | "non-binary" | "trans" | "other";
      location: ILocation;
      status: 'active' | 'blocked';

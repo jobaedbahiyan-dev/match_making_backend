@@ -117,10 +117,6 @@ const userSchema = new Schema<IUser, UserModel>(
                type: [String],
                default: [],
           },
-          images: {
-               type: [String],
-               default: [],
-          },
           likeToMeet: {
                type: [String],
                default: [],
@@ -187,9 +183,15 @@ const userSchema = new Schema<IUser, UserModel>(
                enum: ['active', 'blocked'],
                default: 'active',
           },
-          verified: {
+          isVerified: {
                type: Boolean,
                default: false,
+          },
+          profileCompletionPercentage: {
+               type: Number,
+               default: 0,
+               min: 0,
+               max: 100,
           },
           isDeleted: {
                type: Boolean,
