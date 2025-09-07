@@ -26,35 +26,35 @@ const contact = (values: IContact) => {
     const data = {
         to: values.email,
         subject: 'We’ve Received Your Message – Thank You!',
-        html: `<body style="font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">      
-      <div style="width: 100%; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
-          <img src="https://res.cloudinary.com/dreiyzj42/image/upload/v1757241986/Kindred_cltfag.png" alt="Logo" style="display: block; margin: 0 auto 20px; width:150px" />
-          <h2 style="color: #277E16; font-size: 24px; margin-bottom: 20px; text-align: center;">Thank You for Contacting Us, ${values.name}!</h2>
-          
-          <p style="color: #555; font-size: 16px; line-height: 1.5; text-align: center;">
-              We have received your message and our team will get back to you as soon as possible.
-          </p>
-          
-          <div style="padding: 15px; background-color: #f4f4f4; border-radius: 8px; margin: 20px 0;">
-              <p style="color: #333; font-size: 16px; font-weight: bold;">Your Message Details:</p>
-              <p><strong>Name:</strong> ${values.name}</p>
-              <p><strong>Email:</strong> ${values.email}</p>
-              <p><strong>Subject:</strong> ${values.subject}</p>
-              <br/>
-              <p><strong>Message:</strong> ${values.message}</p>
-          </div>
+        html: `<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">
+    <div style="width: 100%; max-width: 600px; margin: 0 auto; padding: 30px; background-color: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
+        <img src="https://res.cloudinary.com/dreiyzj42/image/upload/v1757241986/Kindred_cltfag.png" alt="Logo" style="display: block; margin: 0 auto 30px; width: 140px;" />
+        <h2 style="color: #D4A373; font-size: 28px; margin-bottom: 25px; text-align: center; font-weight: 700;">Thank You for Contacting Us, ${values.name}!</h2>
+        
+        <p style="color: #555; font-size: 16px; line-height: 1.5; text-align: center;">
+            We have received your message and our team will get back to you as soon as possible.
+        </p>
+        
+        <div style="padding: 20px; background-color: #f4f4f4; border-radius: 8px; margin: 25px 0;">
+            <p style="color: #333; font-size: 16px; font-weight: bold;">Your Message Details:</p>
+            <p><strong>Name:</strong> ${values.name}</p>
+            <p><strong>Email:</strong> ${values.email}</p>
+            <p><strong>Subject:</strong> ${values.subject}</p>
+            <br/>
+            <p><strong>Message:</strong> ${values.message}</p>
+        </div>
 
-          <p style="color: #555; font-size: 14px; text-align: center;">
-              If your inquiry is urgent, feel free to reach out to us directly at 
-              <a href="mailto:support@yourdomain.com" style="color: #277E16; text-decoration: none;">support@yourdomain.com</a>.
-          </p>
+        <p style="color: #555; font-size: 14px; text-align: center;">
+            If your inquiry is urgent, feel free to reach out to us directly at 
+            <a href="mailto:support@yourdomain.com" style="color: #D4A373; text-decoration: none;">support@yourdomain.com</a>.
+        </p>
 
-          <p style="color: #555; font-size: 14px; text-align: center; margin-top: 20px;">
-              Best Regards, <br/>
-              The [Your Company Name] Team
-          </p>
-      </div>
-  </body>`,
+        <p style="color: #555; font-size: 14px; text-align: center; margin-top: 20px;">
+            Best Regards, <br/>
+            The [Your Company Name] Team
+        </p>
+    </div>
+</body>`,
     };
     return data;
 };
@@ -128,6 +128,37 @@ const contactFormTemplate = (values: IHelpContact) => {
     };
     return data;
 };
+const verifyOtpTemplate = (values: { otp: number; email: string, name: string }) => {
+    const data = {
+        to: values.email,
+        subject: 'Verify Your Account',
+        html: `<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">
+    <div style="width: 100%; max-width: 600px; margin: 0 auto; padding: 30px; background-color: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
+        <img src="https://res.cloudinary.com/dreiyzj42/image/upload/v1757241986/Kindred_cltfag.png" alt="Logo" style="display: block; margin: 0 auto 30px; width: 140px;" />
+        <h2 style="color: #D4A373; font-size: 28px; margin-bottom: 25px; text-align: center; font-weight: 700;">Your OTP Code</h2>
+        
+        <p style="color: #555; font-size: 16px; line-height: 1.5; text-align: center; margin-bottom: 30px;">
+            We’ve received a request to verify your account. Please use the one-time password (OTP) below to complete the process.
+        </p>
+
+        <div style="background-color: #D4A373; padding: 25px; text-align: center; border-radius: 10px; color: #fff; font-size: 40px; font-weight: 700; letter-spacing: 5px; margin-bottom: 30px;">
+            ${values.otp}
+        </div>
+
+        <p style="color: #555; font-size: 16px; line-height: 1.5; text-align: center;">
+            This code is valid for 3 minutes. Please use it soon.
+        </p>
+
+
+        <div style="margin-top: 40px; padding-top: 10px; border-top: 1px solid #f0f0f0; font-size: 14px; color: #aaa; text-align: center;">
+            <p>&copy; ${new Date().getFullYear()} Kindred | All rights reserved</p>
+        </div>
+    </div>
+</body>
+`,
+    };
+    return data;
+};
 
 export const emailTemplate = {
     createAccount,
@@ -135,4 +166,5 @@ export const emailTemplate = {
     resetPasswordByUrl,
     contactFormTemplate,
     contact,
+    verifyOtpTemplate
 };

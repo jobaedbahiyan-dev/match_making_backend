@@ -95,7 +95,7 @@ const googleAuthCallback = catchAsync(async (req, res) => {
      const user = req.user as any;
 
      if (!user) {
-          return res.redirect(`${config.client_url}/login?error=authentication_failed`);
+          return res.redirect(`${config.frontend_url}/login?error=authentication_failed`);
      }
 
      const jwtPayload = {
@@ -127,7 +127,7 @@ const facebookAuthCallback = catchAsync(async (req: Request, res: Response) => {
      const user = req.user as any;
 
      if (!user) {
-          return res.redirect(`${config.client_url}/login?error=authentication_failed`);
+          return res.redirect(`${config.frontend_url}/login?error=authentication_failed`);
      }
 
      const jwtPayload = {
@@ -147,7 +147,7 @@ const facebookAuthCallback = catchAsync(async (req: Request, res: Response) => {
           config.jwt.jwt_refresh_expire_in as string,
      );
 
-     res.redirect(`${config.client_url}/auth/callback?token=${accessToken}&refresh=${refreshToken}`);
+     res.redirect(`${config.frontend_url}/auth/callback?token=${accessToken}&refresh=${refreshToken}`);
 });
 
 const verifyOtp = catchAsync(async (req, res) => {

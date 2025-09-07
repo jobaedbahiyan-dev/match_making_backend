@@ -409,8 +409,8 @@ const sendOtpToEmail = async (payload: { email: string }) => {
 
      // Generate and send OTP
      const otp = generateOTP(4);
-     const value = { otp, email: isExistUser.email };
-     const otpTemplate = emailTemplate.verifyEmail(value);
+     const value = { otp, email: isExistUser.email, name: `${isExistUser.firstName} ${isExistUser.lastName}` };
+     const otpTemplate = emailTemplate.verifyOtpTemplate(value);
      emailHelper.sendEmail(otpTemplate);
 
      // Save OTP to database
