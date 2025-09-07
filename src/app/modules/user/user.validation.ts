@@ -29,8 +29,56 @@ const updateUserZodSchema = z.object({
      }),
 });
 
+const updateUserDetailsZodSchema = z.object({
+     body: z.object({
+          firstName: z.string().optional(),
+          lastName: z.string().optional(),
+          phone: z.string().optional(),
+          age: z.number().min(18).max(100).optional(),
+          gender: z.enum(['male', 'female', 'non-binary', 'trans', 'other']).optional(),
+          relationType: z.string().optional(),
+          religion: z.string().optional(),
+          zodiacSign: z.enum(["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]).optional(),
+          likeToMeet: z.array(z.string()).optional(),
+          personalTraitsInspire: z.array(z.string()).optional(),
+          body: z.object({
+               heightCm: z.number().min(30).max(300).optional(),
+               weightKg: z.number().min(10).max(400).optional(),
+          }).optional(),
+          eduJob: z.object({
+               educationLevel: z.enum(["High School", "Diploma", "Bachelors", "Masters", "PhD", "Other"]).optional(),
+               jobTitle: z.string().optional(),
+               annualIncome: z.number().min(0).optional(),
+          }).optional(),
+          lifestyle: z.object({
+               sleepingStyle: z.string().optional(),
+               loveStyle: z.string().optional(),
+               weekends: z.string().optional(),
+               traveling: z.string().optional(),
+               homeEnvironment: z.string().optional(),
+               livingSpace: z.string().optional(),
+          }).optional(),
+          habits: z.object({
+               communicationStyle: z.array(z.string()).optional(),
+               workout: z.string().optional(),
+               eatingStyle: z.array(z.string()).optional(),
+               socialMedia: z.string().optional(),
+               smokeOrDrink: z.string().optional(),
+               newExercise: z.string().optional(),
+          }).optional(),
+     }),
+});
+
+const updateLocationZodSchema = z.object({
+     body: z.object({
+          coordinates: z.array(z.number()).length(2, 'Coordinates must be [longitude, latitude]'),
+     }),
+});
+
 export const UserValidation = {
      createUserZodSchema,
      updateUserZodSchema,
      createBusinessUserZodSchema,
+     updateUserDetailsZodSchema,
+     updateLocationZodSchema,
 };

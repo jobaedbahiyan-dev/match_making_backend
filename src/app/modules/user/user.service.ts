@@ -284,6 +284,51 @@ const linkOAuthAccount = async (userId: string, provider: 'google' | 'facebook',
      return await User.findByIdAndUpdate(userId, updateData, { new: true });
 };
 
+// Update user details
+const updateUserDetailsToDB = async (userId: string, payload: Partial<IUser>): Promise<IUser | null> => {
+     const user = await User.findById(userId);
+     if (!user) {
+          throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
+     }
+
+     const updatedUser = await User.findByIdAndUpdate(
+          userId,
+          { $set: payload },
+          { new: true, runValidators: true }
+     );
+
+     if (!updatedUser) {
+          throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to update user details');
+     }
+
+     return updatedUser;
+};
+
+// Update user location coordinates
+const updateUserLocationToDB = async (userId: string, coordinates: number[]): Promise<IUser | null> => {
+     const user = await User.findById(userId);
+     if (!user) {
+          throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
+     }
+
+     const updatedUser = await User.findByIdAndUpdate(
+          userId,
+          { 
+               $set: { 
+                    'location.coordinates': coordinates,
+                    'location.type': 'Point'
+               }
+          },
+          { new: true, runValidators: true }
+     );
+
+     if (!updatedUser) {
+          throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to update user location');
+     }
+
+     return updatedUser;
+};
+
 // Unlink OAuth account
 const unlinkOAuthAccount = async (userId: string, provider: 'google' | 'facebook') => {
      const user = await User.findById(userId);
@@ -324,4 +369,7 @@ export const UserService = {
      getUserStats,
      linkOAuthAccount,
      unlinkOAuthAccount,
+     // Update methods
+     updateUserDetailsToDB,
+     updateUserLocationToDB,
 };
