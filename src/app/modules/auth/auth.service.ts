@@ -257,7 +257,10 @@ const verifyEmailToDB = async (payload: IVerifyEmail) => {
           accessToken = jwtHelper.createToken({ id: isExistUser._id, role: isExistUser.role, email: isExistUser.email }, config.jwt.jwt_secret as Secret, config.jwt.jwt_expire_in as string);
           refreshToken = jwtHelper.createToken({ id: isExistUser._id, role: isExistUser.role, email: isExistUser.email }, config.jwt.jwt_refresh_secret as string, config.jwt.jwt_refresh_expire_in as string);
           message = 'Login successfully';
-     } else {
+     }
+
+
+     if (isExistUser.role === USER_ROLES.SUPER_ADMIN) {
           await User.findOneAndUpdate({ _id: isExistUser._id }, { authentication: { isResetPassword: true, oneTimeCode: null, expireAt: null } });
           //create token ;
           const createToken = cryptoToken();
