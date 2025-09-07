@@ -1,0 +1,11 @@
+Sun Sep 07 2025 16:10:43 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/login 409 - 43.605 ms
+Sun Sep 07 2025 16:11:43 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/login 409 - 51.958 ms
+Sun Sep 07 2025 16:13:3 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/login 409 - 34.544 ms
+Sun Sep 07 2025 16:25:54 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/forget-password 400 - 38.668 ms
+Sun Sep 07 2025 16:30:16 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/reset-password 401 - 8.501 ms
+Sun Sep 07 2025 16:31:42 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/reset-password 401 - 109.834 ms
+Sun Sep 07 2025 16:32:11 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/reset-password 401 - 22.711 ms
+Sun Sep 07 2025 16:32:30 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/reset-password 401 - 21.022 ms
+Sun Sep 07 2025 16:32:35 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/reset-password 401 - 21.693 ms
+Sun Sep 07 2025 16:33:19 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/reset-password 401 - 23.683 ms
+Sun Sep 07 2025 16:37:35 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/reset-password 400 - 62.103 ms

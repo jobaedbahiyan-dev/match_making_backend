@@ -8,18 +8,20 @@ import bcrypt from 'bcrypt';
 
 const usersData = [
      {
-          name: 'Administrator',
+          firstName: 'Administrator',
+          lastName: 'Admin',
           email: config.super_admin.email,
           role: USER_ROLES.SUPER_ADMIN,
           password: config.super_admin.password,
-          verified: true,
+          isVerified: true,
      },
      {
-          name: 'Client',
+          firstName: 'Client',
+          lastName: 'User',
           email: 'client@gmail.com',
-          role: USER_ROLES.ADMIN,
+          role: USER_ROLES.USER,
           password: 'hello123',
-          verified: true,
+          isVerified: true,
      },
 ];
 

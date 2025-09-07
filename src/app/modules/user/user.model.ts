@@ -58,8 +58,6 @@ const userSchema = new Schema<IUser, UserModel>(
           email: {
                type: String,
                required: true,
-               unique: true,
-               index: true,
                lowercase: true,
           },
           password: {
@@ -70,12 +68,10 @@ const userSchema = new Schema<IUser, UserModel>(
      },
      googleId: {
           type: String,
-          unique: true,
           sparse: true,
      },
      facebookId: {
           type: String,
-          unique: true,
           sparse: true,
      },
      oauthProvider: {
@@ -85,7 +81,6 @@ const userSchema = new Schema<IUser, UserModel>(
           phone: {
                type: String,
                required: false,
-               unique: true,
                sparse: true,
           },
           age: {
@@ -281,7 +276,9 @@ userSchema.pre('aggregate', function (next) {
 
 // Create indexes for better performance
 userSchema.index({ email: 1 }, { unique: true });
-userSchema.index({ phone: 1 });
+userSchema.index({ phone: 1 }, { unique: true, sparse: true });
+userSchema.index({ googleId: 1 }, { unique: true, sparse: true });
+userSchema.index({ facebookId: 1 }, { unique: true, sparse: true });
 userSchema.index({ isDeleted: 1 });
 userSchema.index({ role: 1 });
 userSchema.index({ isVerified: 1 });

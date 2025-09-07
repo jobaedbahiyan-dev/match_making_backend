@@ -253,7 +253,7 @@ const verifyEmailToDB = async (payload: IVerifyEmail) => {
           accessToken = jwtHelper.createToken({ id: isExistUser._id, role: isExistUser.role, email: isExistUser.email }, config.jwt.jwt_secret as Secret, config.jwt.jwt_expire_in as string);
           refreshToken = jwtHelper.createToken({ id: isExistUser._id, role: isExistUser.role, email: isExistUser.email }, config.jwt.jwt_refresh_secret as string, config.jwt.jwt_refresh_expire_in as string);
           message = 'Email verify successfully';
-     } else if (isExistUser.isVerified) {
+     } else if (isExistUser.isVerified && isExistUser.role !== USER_ROLES.SUPER_ADMIN) {
           accessToken = jwtHelper.createToken({ id: isExistUser._id, role: isExistUser.role, email: isExistUser.email }, config.jwt.jwt_secret as Secret, config.jwt.jwt_expire_in as string);
           refreshToken = jwtHelper.createToken({ id: isExistUser._id, role: isExistUser.role, email: isExistUser.email }, config.jwt.jwt_refresh_secret as string, config.jwt.jwt_refresh_expire_in as string);
           message = 'Login successfully';
@@ -410,7 +410,7 @@ const sendOtpToEmail = async (payload: { email: string }) => {
      // Generate and send OTP
      const otp = generateOTP(4);
      const value = { otp, email: isExistUser.email };
-     const otpTemplate = emailTemplate.resetPassword(value);
+     const otpTemplate = emailTemplate.verifyEmail(value);
      emailHelper.sendEmail(otpTemplate);
 
      // Save OTP to database

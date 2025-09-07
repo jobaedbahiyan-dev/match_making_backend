@@ -25,7 +25,7 @@ const login = catchAsync(async (req, res) => {
      }
 
      let result;
-
+     console.log(user);
      // Role-based authentication
      if (user.role === USER_ROLES.SUPER_ADMIN) {
           // Super admin login with password
@@ -56,7 +56,7 @@ const login = catchAsync(async (req, res) => {
 });
 
 const forgetPassword = catchAsync(async (req, res) => {
-     const result = await AuthService.forgetPasswordToDB(req.body);
+     const result = await AuthService.forgetPasswordToDB(req.body.email);
      sendResponse(res, {
           statusCode: StatusCodes.OK,
           success: true,
@@ -66,8 +66,8 @@ const forgetPassword = catchAsync(async (req, res) => {
 });
 
 const resetPassword = catchAsync(async (req, res) => {
-     const token = req.headers.authorization || '';
-     await AuthService.resetPasswordToDB(token, req.body);
+     const token = req.headers.token as string;
+     await AuthService.resetPasswordToDB(token!, req.body);
      sendResponse(res, {
           statusCode: StatusCodes.OK,
           success: true,
@@ -93,7 +93,7 @@ const googleAuth = passport.authenticate('google', {
 
 const googleAuthCallback = catchAsync(async (req, res) => {
      const user = req.user as any;
-     
+
      if (!user) {
           return res.redirect(`${config.client_url}/login?error=authentication_failed`);
      }
@@ -125,7 +125,7 @@ const facebookAuth = passport.authenticate('facebook', {
 
 const facebookAuthCallback = catchAsync(async (req: Request, res: Response) => {
      const user = req.user as any;
-     
+
      if (!user) {
           return res.redirect(`${config.client_url}/login?error=authentication_failed`);
      }
@@ -176,7 +176,7 @@ const emailOnlyRegistration = catchAsync(async (req, res) => {
 
 // Complete user profile
 const completeProfile = catchAsync(async (req, res) => {
-     const {id} = req.user as {id : string};
+     const { id } = req.user as { id: string };
      if (!id) {
           throw new AppError(StatusCodes.UNAUTHORIZED, 'User not authenticated');
      }
