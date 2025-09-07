@@ -81,7 +81,13 @@ const getUserProfileFromDB = async (user: JwtPayload): Promise<Partial<IUser>> =
           throw new AppError(StatusCodes.BAD_REQUEST, "User doesn't exist!");
      }
 
-     return isExistUser;
+     // Calculate and update profile completion percentage
+     const completionPercentage = calculateProfileCompletionPercentage(isExistUser);
+     await User.findByIdAndUpdate(id, { profileCompletionPercentage: completionPercentage });
+     
+     // Return user with updated completion percentage
+     const updatedUser = await User.findById(id);
+     return updatedUser || isExistUser;
 };
 
 // update user profile
@@ -100,6 +106,11 @@ const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Pro
      const updateDoc = await User.findOneAndUpdate({ _id: id }, payload, {
           new: true,
      });
+
+     // Update profile completion percentage
+     if (updateDoc) {
+          await updateProfileCompletionPercentage(id);
+     }
 
      return updateDoc;
 };
@@ -301,7 +312,79 @@ const updateUserDetailsToDB = async (userId: string, payload: Partial<IUser>): P
           throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to update user details');
      }
 
+     // Update profile completion percentage
+     await updateProfileCompletionPercentage(userId);
+
      return updatedUser;
+};
+
+// Calculate profile completion percentage
+const calculateProfileCompletionPercentage = (user: IUser): number => {
+     const requiredFields = [
+          'firstName',
+          'lastName', 
+          'phone',
+          'age',
+          'gender',
+          'relationType',
+          'religion',
+          'zodiacSign',
+          'bodyImage',
+          'headShotImage',
+          'personalityImage'
+     ];
+
+     const optionalFields = [
+          'likeToMeet',
+          'personalTraitsInspire',
+          'body',
+          'eduJob',
+          'lifestyle',
+          'habits',
+          'location.coordinates',
+          'aboutMe'
+     ];
+
+     let completedFields = 0;
+     const totalFields = requiredFields.length + optionalFields.length;
+
+     // Check required fields
+     requiredFields.forEach(field => {
+          const value = user[field as keyof IUser];
+          if (value && value !== '' && value !== 0) {
+               completedFields++;
+          }
+     });
+
+     // Check optional fields
+     optionalFields.forEach(field => {
+          if (field === 'location.coordinates') {
+               if (user.location?.coordinates && user.location.coordinates.length === 2) {
+                    completedFields++;
+               }
+          } else if (field === 'likeToMeet' || field === 'personalTraitsInspire') {
+               const value = user[field as keyof IUser] as string[];
+               if (value && Array.isArray(value) && value.length > 0) {
+                    completedFields++;
+               }
+          } else {
+               const value = user[field as keyof IUser];
+               if (value && (typeof value === 'object' ? Object.keys(value).length > 0 : value !== '')) {
+                    completedFields++;
+               }
+          }
+     });
+
+     return Math.round((completedFields / totalFields) * 100);
+};
+
+// Update profile completion percentage
+const updateProfileCompletionPercentage = async (userId: string): Promise<void> => {
+     const user = await User.findById(userId);
+     if (user) {
+          const completionPercentage = calculateProfileCompletionPercentage(user);
+          await User.findByIdAndUpdate(userId, { profileCompletionPercentage: completionPercentage });
+     }
 };
 
 // Update user location coordinates
@@ -325,6 +408,9 @@ const updateUserLocationToDB = async (userId: string, coordinates: number[]): Pr
      if (!updatedUser) {
           throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to update user location');
      }
+
+     // Update profile completion percentage
+     await updateProfileCompletionPercentage(userId);
 
      return updatedUser;
 };
@@ -372,4 +458,7 @@ export const UserService = {
      // Update methods
      updateUserDetailsToDB,
      updateUserLocationToDB,
+     // Profile completion methods
+     calculateProfileCompletionPercentage,
+     updateProfileCompletionPercentage,
 };

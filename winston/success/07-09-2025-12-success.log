@@ -262,3 +262,38 @@ Sun Sep 07 2025 12:55:23 [SERVER-NAME] info: [32mConfig validation successful.
 Sun Sep 07 2025 12:55:23 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
 Sun Sep 07 2025 12:55:23 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
 Sun Sep 07 2025 12:55:23 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 12:57:55 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 12:57:55 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 12:57:55 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 12:57:55 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 12:58:30 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 12:58:30 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 12:58:30 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 12:58:30 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 12:58:37 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 12:58:37 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 12:58:37 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 12:58:37 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 12:58:45 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 12:58:46 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 12:58:46 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 12:58:46 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 12:58:53 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 12:58:53 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 12:58:53 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 12:58:53 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 12:59:9 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 12:59:9 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 12:59:9 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 12:59:9 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 12:59:31 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 12:59:31 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 12:59:31 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 12:59:31 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 07 2025 12:59:43 [SERVER-NAME] info: [34mSIGINT received. Shutting down gracefully...[39m
+Sun Sep 07 2025 12:59:43 [SERVER-NAME] info: [32mHTTP server closed successfully[39m
+Sun Sep 07 2025 12:59:43 [SERVER-NAME] info: [32mSocket.io server closed successfully[39m
+Sun Sep 07 2025 12:59:47 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 07 2025 12:59:47 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 07 2025 12:59:47 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 07 2025 12:59:47 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m

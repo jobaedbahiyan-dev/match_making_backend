@@ -78,7 +78,8 @@ export type IUser = {
      gender: "male" | "female" | "non-binary" | "trans" | "other";
      location: ILocation;
      status: 'active' | 'blocked';
-     verified: boolean;
+     isVerified: boolean;
+     profileCompletionPercentage: number;
 
      likeToMeet: string[];
      relationType: string;
