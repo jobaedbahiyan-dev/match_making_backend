@@ -9,3 +9,4 @@ Sun Sep 07 2025 16:32:30 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/res
 Sun Sep 07 2025 16:32:35 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/reset-password 401 - 21.693 ms
 Sun Sep 07 2025 16:33:19 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/reset-password 401 - 23.683 ms
 Sun Sep 07 2025 16:37:35 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/reset-password 400 - 62.103 ms
+Sun Sep 07 2025 16:54:15 [SERVER-NAME] error: [31mDatabase connection error[39m connect ECONNREFUSED 127.0.0.1:27017
