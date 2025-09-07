@@ -259,7 +259,6 @@ const verifyEmailToDB = async (payload: IVerifyEmail) => {
           message = 'Login successfully';
      }
 
-
      if (isExistUser.role === USER_ROLES.SUPER_ADMIN) {
           await User.findOneAndUpdate({ _id: isExistUser._id }, { authentication: { isResetPassword: true, oneTimeCode: null, expireAt: null } });
           //create token ;
