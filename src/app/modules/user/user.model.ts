@@ -61,9 +61,31 @@ const userSchema = new Schema<IUser, UserModel>(
                unique: true,
                lowercase: true,
           },
+          password: {
+          type: String,
+          required: false,
+          select: false,
+          minlength: 8,
+     },
+     googleId: {
+          type: String,
+          unique: true,
+          sparse: true,
+     },
+     facebookId: {
+          type: String,
+          unique: true,
+          sparse: true,
+     },
+     oauthProvider: {
+          type: String,
+          enum: ['google', 'facebook'],
+     },
           phone: {
                type: String,
-               default: '',
+               required: false,
+               unique: true,
+               sparse: true,
           },
           age: {
                type: Number,
@@ -78,12 +100,7 @@ const userSchema = new Schema<IUser, UserModel>(
                type: { type: String, enum: ['Point'], default: 'Point' },
                coordinates: { type: [Number], required: false }, // [longitude, latitude]
           },
-          password: {
-               type: String,
-               required: false,
-               select: false,
-               minlength: 8,
-          },
+
           bodyImage: {
                type: String,
                default: '',
@@ -178,19 +195,7 @@ const userSchema = new Schema<IUser, UserModel>(
                type: Boolean,
                default: false,
           },
-          // OAuth fields
-          googleId: {
-               type: String,
-               sparse: true,
-          },
-          facebookId: {
-               type: String,
-               sparse: true,
-          },
-          oauthProvider: {
-               type: String,
-               enum: ['google', 'facebook'],
-          },
+
           authentication: {
                type: {
                     isResetPassword: {
@@ -222,31 +227,34 @@ userSchema.statics.isExistUserByEmail = async (email: string) => {
      return await User.findOne({ email });
 };
 userSchema.statics.isExistUserByPhone = async (contact: string) => {
-     return await User.findOne({ contact });
+     return await User.findOne({ phone: contact });
 };
+
 // Password Matching
 userSchema.statics.isMatchPassword = async (password: string, hashPassword: string): Promise<boolean> => {
      return await bcrypt.compare(password, hashPassword);
 };
 
-// Pre-Save Hook for Hashing Password & Checking Email Uniqueness
+// Pre-Save Hook for Password Hashing and Email Uniqueness
 userSchema.pre('save', async function (next) {
-     // Only check email uniqueness if this is a new user or email is being changed
-     if (this.isNew || this.isModified('email')) {
-          const existingUser = await User.findOne({ email: this.get('email') });
-          if (existingUser && existingUser._id.toString() !== this._id.toString()) {
-               throw new AppError(StatusCodes.BAD_REQUEST, 'Email already exists!');
-          }
-     }
+     const user = this as IUser;
 
-     // Only hash password if it's provided and modified
-     if (this.password && this.isModified('password')) {
-          this.password = await bcrypt.hash(this.password, Number(config.bcrypt_salt_rounds));
+     // Hash password if it's modified and user is super admin
+     if ((this as any).isModified('password') && user.password && user.role === USER_ROLES.SUPER_ADMIN) {
+          user.password = await bcrypt.hash(user.password, Number(config.bcrypt_salt_rounds));
      }
 
      // Auto-verify OAuth users
-     if (this.oauthProvider && !this.verified) {
-          this.verified = true;
+     if (user.oauthProvider && (user.googleId || user.facebookId)) {
+          user.verified = true;
+     }
+
+     // Check for duplicate email
+     if ((this as any).isModified('email')) {
+          const existingUser = await User.findOne({ email: user.email });
+          if (existingUser && existingUser._id.toString() !== (user as any)._id?.toString()) {
+               throw new AppError(StatusCodes.BAD_REQUEST, 'Email already exists!');
+          }
      }
 
      next();

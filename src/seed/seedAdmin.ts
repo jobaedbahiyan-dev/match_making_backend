@@ -17,7 +17,7 @@ const usersData = [
      {
           name: 'Client',
           email: 'client@gmail.com',
-          role: USER_ROLES.CLIENT,
+          role: USER_ROLES.ADMIN,
           password: 'hello123',
           verified: true,
      },

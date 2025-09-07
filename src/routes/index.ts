@@ -2,10 +2,10 @@ import express from 'express';
 import { UserRouter } from '../app/modules/user/user.route';
 import { AuthRouter } from '../app/modules/auth/auth.route';
 import SettingsRouter from '../app/modules/settings/settings.route';
-import { JobBoardRoutes } from '../app/modules/jobBoard/jobBoard.route';
-import { TendersRoutes } from '../app/modules/tenders/tenders.route';
-import { CompanyRoutes } from '../app/modules/company/company.route';
-import { FreelancerProfileRouter } from '../app/modules/freelancerProfile/freelancerProfile.router';
+
+import { PhotoRankingRoutes } from '../app/modules/photo-ranking/photo-ranking.route';
+import { OnboardingRoutes } from '../app/modules/onboarding/onboarding.route';
+import { AIChatRoutes } from '../app/modules/ai-chat/ai-chat.route';
 
 const router = express.Router();
 const routes = [
@@ -21,21 +21,18 @@ const routes = [
           path: '/settings',
           route: SettingsRouter,
      },
+
      {
-          path: '/jobs',
-          route: JobBoardRoutes,
+          path: '/photo-ranking',
+          route: PhotoRankingRoutes,
      },
      {
-          path: '/tenders',
-          route: TendersRoutes,
+          path: '/onboarding',
+          route: OnboardingRoutes,
      },
      {
-          path: '/company',
-          route: CompanyRoutes,
-     },
-     {
-          path: '/freelancer-profile',
-          route: FreelancerProfileRouter,
+          path: '/ai-chat',
+          route: AIChatRoutes,
      }
 ];
 

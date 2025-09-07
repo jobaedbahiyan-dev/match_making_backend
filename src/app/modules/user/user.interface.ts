@@ -62,11 +62,15 @@ export type IUser = {
      firstName: string;
      lastName: string;
      role: USER_ROLES;
+     name?: string;
      email: string;
      password?: string;
+     googleId?: string;
+     facebookId?: string;
+     oauthProvider?: 'google' | 'facebook';
+     phone?: string;
      image?: string[];
      isDeleted: boolean;
-     phone: string;
      age: number;
      bodyImage: string;
      headShotImage: string;
@@ -76,9 +80,7 @@ export type IUser = {
      location: ILocation;
      status: 'active' | 'blocked';
      verified: boolean;
-     googleId?: string;
-     facebookId?: string;
-     oauthProvider?: 'google' | 'facebook';
+
      likeToMeet: string[];
      relationType: string;
      body?: BodyStats;
@@ -95,7 +97,6 @@ export type IUser = {
      creativity: string[],
      aboutMe: string;
      authentication?: {
-          isResetPassword: boolean;
           oneTimeCode: number;
           expireAt: Date;
      };

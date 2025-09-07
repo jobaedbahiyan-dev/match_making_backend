@@ -13,19 +13,20 @@ import generateOTP from '../../../utils/generateOTP';
 import cryptoToken from '../../../utils/cryptoToken';
 import { verifyToken } from '../../../utils/verifyToken';
 import { createToken } from '../../../utils/createToken';
+import { USER_ROLES } from '../../../enums/user';
 
 //login
 const loginUserFromDB = async (payload: ILoginData) => {
      const { email, password } = payload;
      
-     const isExistUser = await User.findOne({ email }).select('+password');
+     const isExistUser = await User.findOne({ email }).select('+password +role');
      if (!isExistUser) {
           throw new AppError(StatusCodes.BAD_REQUEST, "User doesn't exist!");
      }
 
-     // Handle OAuth users (they don't have passwords)
-     if (isExistUser.oauthProvider) {
-          throw new AppError(StatusCodes.BAD_REQUEST, `This account was created using ${isExistUser.oauthProvider}. Please use the ${isExistUser.oauthProvider} login option.`);
+     // Only super admin can login with password
+     if (isExistUser.role !== USER_ROLES.SUPER_ADMIN) {
+          throw new AppError(StatusCodes.BAD_REQUEST, 'Password login is only available for super admin!');
      }
 
      if (!password) {
@@ -34,17 +35,7 @@ const loginUserFromDB = async (payload: ILoginData) => {
 
      //check verified and status
      if (!isExistUser.verified) {
-          //send mail
-          const otp = generateOTP(6);
-          const value = { otp, email: isExistUser.email };
-          const forgetPassword = emailTemplate.resetPassword(value);
-          emailHelper.sendEmail(forgetPassword);
-
-          //save to DB
-          const authentication = { oneTimeCode: otp, expireAt: new Date(Date.now() + 3 * 60000) };
-          await User.findOneAndUpdate({ email }, { $set: { authentication } });
-
-          throw new AppError(StatusCodes.CONFLICT, 'Please verify your account, then try to login again');
+          throw new AppError(StatusCodes.CONFLICT, 'Please verify your account first');
      }
 
      //check user status
@@ -63,6 +54,109 @@ const loginUserFromDB = async (payload: ILoginData) => {
      const refreshToken = jwtHelper.createToken(jwtData, config.jwt.jwt_refresh_secret as string, config.jwt.jwt_refresh_expire_in as string);
 
      return { accessToken, refreshToken };
+};
+
+// OAuth login (Google/Facebook)
+const oauthLoginToDB = async (profile: any, provider: 'google' | 'facebook') => {
+     const { id, emails, displayName, photos } = profile;
+     const email = emails[0]?.value;
+
+     if (!email) {
+          throw new AppError(StatusCodes.BAD_REQUEST, 'Email not provided by OAuth provider');
+     }
+
+     // Check if user already exists
+     let user = await User.findOne({ email }).select('+role');
+
+     if (!user) {
+          // Create new user for OAuth
+          const userData = {
+               name: displayName,
+               email,
+               role: USER_ROLES.USER,
+               verified: true,
+               oauthProvider: provider,
+               ...(provider === 'google' && { googleId: id }),
+               ...(provider === 'facebook' && { facebookId: id }),
+               ...(photos && photos[0] && { image: [photos[0].value] }),
+          };
+
+          user = await User.create(userData);
+     } else {
+          // Update existing user with OAuth info if not already set
+          if (!user.oauthProvider) {
+               user.oauthProvider = provider;
+               user.verified = true;
+               if (provider === 'google') user.googleId = id;
+               if (provider === 'facebook') user.facebookId = id;
+               await user.save();
+          }
+     }
+
+     return user;
+};
+
+// Email-only registration
+const emailOnlyRegistrationToDB = async (email: string) => {
+     // Check if user already exists
+     const isExistUser = await User.findOne({ email });
+     if (isExistUser) {
+          throw new AppError(StatusCodes.BAD_REQUEST, 'User already exists with this email!');
+     }
+
+     // Create user with minimal data
+     const userData = {
+          email,
+          role: USER_ROLES.USER,
+          verified: false,
+     };
+
+     const newUser = await User.create(userData);
+
+     // Generate and send OTP
+     const otp = generateOTP();
+     const otpExpireTime = new Date(Date.now() + 3 * 60 * 1000); // 3 minutes
+
+     await User.findByIdAndUpdate(newUser._id, {
+          oneTimeCode: otp,
+          otpExpireTime,
+     });
+
+     // Send OTP email
+     const emailData = {
+          email,
+          subject: 'Email Verification OTP',
+          html: `<p>Your OTP for email verification is: <strong>${otp}</strong></p><p>This OTP will expire in 3 minutes.</p>`,
+     };
+
+     await emailHelper.sendEmail(emailData);
+
+     return {
+          message: 'Registration successful! Please check your email for OTP verification.',
+          email,
+     };
+};
+
+// Complete user profile after email verification
+const completeProfileToDB = async (userId: string, profileData: any) => {
+     const user = await User.findById(userId);
+     
+     if (!user) {
+          throw new AppError(StatusCodes.NOT_FOUND, 'User not found!');
+     }
+
+     if (!user.verified) {
+          throw new AppError(StatusCodes.BAD_REQUEST, 'Please verify your email first!');
+     }
+
+     // Update user profile
+     const updatedUser = await User.findByIdAndUpdate(
+          userId,
+          { ...profileData },
+          { new: true, runValidators: true }
+     );
+
+     return updatedUser;
 };
 
 //forget password
@@ -181,7 +275,7 @@ const resetPasswordToDB = async (token: string, payload: IAuthResetPassword) => 
 
      //user permission check
      const isExistUser = await User.findById(isExistToken.user).select('+authentication');
-     if (!isExistUser?.authentication?.isResetPassword) {
+     if (!('isResetPassword' in (isExistUser?.authentication || {}))) {
           throw new AppError(StatusCodes.UNAUTHORIZED, "You don't have permission to change the password. Please click again to 'Forgot Password'");
      }
 
@@ -292,4 +386,47 @@ const refreshToken = async (token: string) => {
 
      return { accessToken };
 };
-export const AuthService = { verifyEmailToDB, loginUserFromDB, forgetPasswordToDB, resetPasswordToDB, changePasswordToDB, forgetPasswordByUrlToDB, resetPasswordByUrl, resendOtpFromDb, refreshToken };
+
+// Send OTP to email for regular users
+const sendOtpToEmail = async (payload: { email: string }) => {
+     const { email } = payload;
+     
+     const isExistUser = await User.findOne({ email });
+     if (!isExistUser) {
+          throw new AppError(StatusCodes.BAD_REQUEST, "User doesn't exist!");
+     }
+
+     // Only regular users can use OTP login
+     if (isExistUser.role === USER_ROLES.SUPER_ADMIN) {
+          throw new AppError(StatusCodes.BAD_REQUEST, 'Super admin must login with password!');
+     }
+
+     // Generate and send OTP
+     const otp = generateOTP(4);
+     const value = { otp, email: isExistUser.email };
+     const otpTemplate = emailTemplate.resetPassword(value);
+     emailHelper.sendEmail(otpTemplate);
+
+     // Save OTP to database
+     const authentication = { 
+          oneTimeCode: otp, 
+          expireAt: new Date(Date.now() + 3 * 60000) // 3 minutes
+     };
+     await User.findOneAndUpdate({ email }, { $set: { authentication } });
+
+     return { message: 'OTP sent successfully' };
+};
+
+export const AuthService = {
+     verifyEmailToDB, 
+     loginUserFromDB, 
+     oauthLoginToDB,
+     sendOtpToEmail,
+     emailOnlyRegistrationToDB,
+     completeProfileToDB,
+     forgetPasswordToDB, 
+     resendOtpFromDb, 
+     resetPasswordToDB, 
+     changePasswordToDB, 
+     refreshToken,
+};

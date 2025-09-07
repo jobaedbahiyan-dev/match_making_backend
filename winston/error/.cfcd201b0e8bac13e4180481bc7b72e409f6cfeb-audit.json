@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 1
+    },
+    "auditLog": "R:\\projects\\ai-match-making-backend\\winston\\error\\.cfcd201b0e8bac13e4180481bc7b72e409f6cfeb-audit.json",
+    "files": [
+        {
+            "date": 1757219306485,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\07-09-2025-10-error.log",
+            "hash": "75ad6eb93b17f641ee2a367ffb5bd1624ad0289107b5ea10e870c98e8d2d3d6a"
+        },
+        {
+            "date": 1757225607849,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\07-09-2025-12-error.log",
+            "hash": "e9421a13f5c19042c57d8062cefb0496fe97e6b7e068c4451102469a6720b7a5"
+        }
+    ],
+    "hashType": "sha256"
+}
