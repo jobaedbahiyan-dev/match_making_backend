@@ -59,8 +59,6 @@ export const createUserZodSchema = z.object({
           beliefsOtherText: z.string(),
           address: z.string(),
           traitsOtherText: z.string(),
-          activities: z.array(z.string()),
-          creativity: z.array(z.string()),
           aboutMe: z.string()
      })
 });

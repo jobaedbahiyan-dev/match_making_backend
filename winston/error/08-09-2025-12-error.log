@@ -1,0 +1,2 @@
+Mon Sep 08 2025 12:47:10 [SERVER-NAME] error: 10.10.7.62 - GET /api/v1/users/profile 401 - 120.910 ms
+Mon Sep 08 2025 12:53:35 [SERVER-NAME] error: 10.10.7.62 - GET /api/v1/users/profile 401 - 12.409 ms

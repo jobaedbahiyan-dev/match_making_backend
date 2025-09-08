@@ -354,7 +354,8 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
           'zodiacSign',
           'bodyImage',
           'headShotImage',
-          'personalityImage'
+          'personalityImage',
+          'image'
      ];
 
      const optionalFields = [
@@ -375,11 +376,32 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
      let completedFields = 0;
      const totalFields = requiredFields.length + optionalFields.length;
 
+     // Helper function to convert Mongoose document to plain object
+     const toPlainObject = (obj: any) => {
+          if (obj && typeof obj === 'object' && obj.toObject) {
+               return obj.toObject();
+          }
+          if (obj && typeof obj === 'object' && obj._doc) {
+               return obj._doc;
+          }
+          return obj;
+     };
+
      // Check required fields
      requiredFields.forEach(field => {
-          const value = user[field as keyof IUser];
-          if (value && value !== '' && value !== 0) {
-               completedFields++;
+          if (field === 'image') {
+               const value = user[field as keyof IUser] as string[];
+               const hasValidImages = value && Array.isArray(value) && value.length > 0 && 
+                    value.some(img => img && typeof img === 'string' && img.trim().replace(/`/g, '') !== '');
+               if (hasValidImages) {
+                    completedFields++;
+               }
+          } else {
+               const value = user[field as keyof IUser];
+               const cleanValue = typeof value === 'string' ? value.trim().replace(/`/g, '') : value;
+               if (cleanValue && cleanValue !== '' && cleanValue !== 0) {
+                    completedFields++;
+               }
           }
      });
 
@@ -391,30 +413,59 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
                }
           } else if (field === 'likeToMeet' || field === 'personalTraitsInspire') {
                const value = user[field as keyof IUser] as string[];
-               if (value && Array.isArray(value) && value.length > 0) {
+               const hasValidItems = value && Array.isArray(value) && value.length > 0 && 
+                    value.some(item => item && typeof item === 'string' && item.trim().replace(/`/g, '') !== '');
+               if (hasValidItems) {
                     completedFields++;
                }
           } else if (field === 'interests') {
                const interests = user.interests;
-               if (interests && typeof interests === 'object') {
-                    const hasAnyInterest = Object.values(interests).some(arr => 
-                         Array.isArray(arr) && arr.length > 0
-                    );
-                    if (hasAnyInterest) {
+               if (interests) {
+                    // Convert Mongoose document to plain object
+                    const plainInterests = toPlainObject(interests);
+                    if (plainInterests && typeof plainInterests === 'object') {
+                         const hasAnyInterest = Object.values(plainInterests).some(arr => 
+                              Array.isArray(arr) && arr.length > 0
+                         );
+                         if (hasAnyInterest) {
+                              completedFields++;
+                         }
+                    }
+               }
+          } else if (field === 'body' || field === 'eduJob' || field === 'lifestyle' || field === 'habits') {
+               const value = user[field as keyof IUser];
+               if (value && typeof value === 'object') {
+                    const plainValue = toPlainObject(value);
+                    const hasValidData = Object.values(plainValue).some(val => {
+                         if (Array.isArray(val)) {
+                              return val.length > 0 && val.some(item => 
+                                   item && typeof item === 'string' && item.trim() !== ''
+                              );
+                         }
+                         return val !== null && val !== undefined && val !== '';
+                    });
+                    if (hasValidData) {
                          completedFields++;
                     }
                }
           } else {
                const value = user[field as keyof IUser];
-               if (value && (typeof value === 'object' ? Object.keys(value).length > 0 : value !== '')) {
-                    completedFields++;
+               if (value) {
+                    if (typeof value === 'string') {
+                         if (value.trim().replace(/`/g, '') !== '') {
+                              completedFields++;
+                         }
+                    } else if (typeof value === 'object' && Object.keys(value).length > 0) {
+                         completedFields++;
+                    } else if (value !== null && value !== undefined && value !== 0) {
+                         completedFields++;
+                    }
                }
           }
      });
 
      return Math.round((completedFields / totalFields) * 100);
 };
-
 // Update profile completion percentage
 const updateProfileCompletionPercentage = async (userId: string): Promise<void> => {
      const user = await User.findById(userId);

@@ -1,0 +1,85 @@
+Mon Sep 08 2025 12:23:35 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 483.864 ms
+Mon Sep 08 2025 12:43:12 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 402.636 ms
+Mon Sep 08 2025 12:43:33 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/register 201 - 141.340 ms
+Mon Sep 08 2025 12:43:40 [SERVER-NAME] info: Mail send successfully
+Mon Sep 08 2025 12:44:9 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 143.640 ms
+Mon Sep 08 2025 12:44:19 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 64.371 ms
+Mon Sep 08 2025 12:46:16 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:46:16 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:46:16 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:46:16 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:47:44 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:47:44 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:47:44 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:47:44 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:47:53 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 347.645 ms
+Mon Sep 08 2025 12:48:0 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:48:1 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:48:1 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:48:1 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:48:11 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 105.254 ms
+Mon Sep 08 2025 12:48:15 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:48:15 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:48:15 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:48:15 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:49:19 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:49:19 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:49:19 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:49:19 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:49:36 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:49:36 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:49:36 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:49:36 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:50:2 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:50:2 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:50:2 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:50:2 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:50:39 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 166.077 ms
+Mon Sep 08 2025 12:51:40 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:51:40 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:51:40 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:51:40 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:51:41 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:51:41 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:51:41 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:51:41 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:52:24 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 159.834 ms
+Mon Sep 08 2025 12:53:19 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:53:19 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:53:19 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:53:19 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:54:27 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:54:27 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:54:27 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:54:27 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:54:45 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:54:45 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:54:45 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:54:45 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:55:46 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:55:46 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:55:46 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:55:46 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:56:14 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 204.715 ms
+Mon Sep 08 2025 12:56:36 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 22.286 ms
+Mon Sep 08 2025 12:57:43 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:57:44 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:57:44 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:57:44 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:59:15 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:59:15 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:59:15 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:59:15 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:59:17 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:59:17 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:59:17 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:59:17 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:59:33 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:59:33 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:59:33 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:59:33 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:59:47 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 12:59:47 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 12:59:47 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 12:59:47 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 12:59:56 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 191.892 ms
