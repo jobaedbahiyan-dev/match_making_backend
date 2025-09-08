@@ -38,3 +38,16 @@ Mon Sep 08 2025 13:20:11 [SERVER-NAME] info: [32mConfig validation successful.
 Mon Sep 08 2025 13:20:11 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
 Mon Sep 08 2025 13:20:11 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
 Mon Sep 08 2025 13:20:11 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 13:21:31 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/register 201 - 234.544 ms
+Mon Sep 08 2025 13:21:37 [SERVER-NAME] info: Mail send successfully
+Mon Sep 08 2025 13:22:12 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 206.004 ms
+Mon Sep 08 2025 13:22:57 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 58.822 ms
+Mon Sep 08 2025 13:24:55 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 13:24:55 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 13:24:55 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 13:24:55 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 13:25:19 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/register 201 - 76.762 ms
+Mon Sep 08 2025 13:25:25 [SERVER-NAME] info: Mail send successfully
+Mon Sep 08 2025 13:25:45 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 35.903 ms
+Mon Sep 08 2025 13:25:51 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 72.750 ms
+Mon Sep 08 2025 13:26:7 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 34.555 ms

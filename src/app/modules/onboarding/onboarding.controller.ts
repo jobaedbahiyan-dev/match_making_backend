@@ -56,20 +56,7 @@ const uploadProfilePhotos = catchAsync(async (req, res) => {
   });
 });
 
-// Update user location
-const updateLocation = catchAsync(async (req, res) => {
-  const user: any = req.user;
-  const locationData = req.body;
-  
-  const result = await OnboardingService.updateLocation(user, locationData);
-  
-  sendResponse(res, {
-    success: true,
-    statusCode: StatusCodes.OK,
-    message: 'Location updated successfully',
-    data: result,
-  });
-});
+
 
 // Get onboarding status
 const getOnboardingStatus = catchAsync(async (req, res) => {
@@ -93,51 +80,6 @@ const getOnboardingQuestions = catchAsync(async (req, res) => {
     success: true,
     statusCode: StatusCodes.OK,
     message: 'Onboarding questions retrieved successfully',
-    data: result,
-  });
-});
-
-// Verify user account (email/phone)
-const verifyAccount = catchAsync(async (req, res) => {
-  const user: any = req.user;
-  const { verification_code, verification_type } = req.body;
-  
-  const result = await OnboardingService.verifyAccount(user, verification_code, verification_type);
-  
-  sendResponse(res, {
-    success: true,
-    statusCode: StatusCodes.OK,
-    message: 'Account verified successfully',
-    data: result,
-  });
-});
-
-// Resend verification code
-const resendVerificationCode = catchAsync(async (req, res) => {
-  const user: any = req.user;
-  const { verification_type } = req.body;
-  
-  const result = await OnboardingService.resendVerificationCode(user, verification_type);
-  
-  sendResponse(res, {
-    success: true,
-    statusCode: StatusCodes.OK,
-    message: 'Verification code sent successfully',
-    data: result,
-  });
-});
-
-// Skip onboarding step (for optional steps)
-const skipOnboardingStep = catchAsync(async (req, res) => {
-  const user: any = req.user;
-  const { step_name } = req.body;
-  
-  const result = await OnboardingService.skipOnboardingStep(user, step_name);
-  
-  sendResponse(res, {
-    success: true,
-    statusCode: StatusCodes.OK,
-    message: 'Onboarding step skipped successfully',
     data: result,
   });
 });
@@ -174,12 +116,8 @@ export const OnboardingController = {
   completeOnboarding,
   updateOnboardingAnswers,
   uploadProfilePhotos,
-  updateLocation,
   getOnboardingStatus,
   getOnboardingQuestions,
-  verifyAccount,
-  resendVerificationCode,
-  skipOnboardingStep,
   getColdStartStatus,
   initializePhotoRanking
 };

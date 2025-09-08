@@ -7,11 +7,6 @@ export const createUserZodSchema = z.object({
           phone: z.string().regex(/^\+?[0-9]+$/, "Invalid phone number"),
           age: z.number().int().positive(),
           gender: z.enum(['male', 'female', 'non-binary', 'trans', 'other']),
-          location: z.object({
-               type: z.literal("Point"),
-               coordinates: z
-                    .tuple([z.number(), z.number()]) // [longitude, latitude]
-          }),
           bodyImage: z.string(),
           headShotImage: z.string(),
           personalityImage: z.string(),

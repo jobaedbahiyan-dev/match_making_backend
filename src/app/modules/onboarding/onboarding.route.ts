@@ -1,9 +1,9 @@
 import express from 'express';
 import { OnboardingController } from './onboarding.controller';
-import auth from '../../middleware/auth';
 import { USER_ROLES } from '../../../enums/user';
-import validateRequest from '../../middleware/validateRequest';
 import { OnboardingValidation } from './onboarding.validation';
+import auth from '../../middleware/auth';
+import validateRequest from '../../middleware/validateRequest';
 import fileUploadHandler from '../../middleware/fileUploadHandler';
 
 const router = express.Router();
@@ -32,14 +32,6 @@ router.post(
   OnboardingController.uploadProfilePhotos
 );
 
-// Update location
-router.patch(
-  '/location',
-  auth(USER_ROLES.USER),
-  validateRequest(OnboardingValidation.updateLocation),
-  OnboardingController.updateLocation
-);
-
 // Get onboarding status
 router.get(
   '/status',
@@ -54,28 +46,6 @@ router.get(
 );
 
 // Verify account
-router.post(
-  '/verify',
-  auth(USER_ROLES.USER),
-  validateRequest(OnboardingValidation.verifyAccount),
-  OnboardingController.verifyAccount
-);
-
-// Resend verification code
-router.post(
-  '/resend-code',
-  auth(USER_ROLES.USER),
-  validateRequest(OnboardingValidation.resendVerificationCode),
-  OnboardingController.resendVerificationCode
-);
-
-// Skip onboarding step
-router.post(
-  '/skip-step',
-  auth(USER_ROLES.USER),
-  validateRequest(OnboardingValidation.skipOnboardingStep),
-  OnboardingController.skipOnboardingStep
-);
 
 // Get cold start status
 router.get(

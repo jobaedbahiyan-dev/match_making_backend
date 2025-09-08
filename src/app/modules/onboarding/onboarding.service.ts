@@ -5,7 +5,6 @@ import { PhotoFeedback } from '../photo-feedback/photo-feedback.model';
 import AppError from '../../../errors/AppError';
 import { StatusCodes } from 'http-status-codes';
 // import { uploadToCloudinary } from '../../../helpers/cloudinaryHelper';
-import { emailHelper } from '../../../helpers/emailHelper';
 import generateOTP from '../../../utils/generateOTP';
 import config from '../../../config';
 
@@ -267,36 +266,6 @@ class OnboardingServiceClass {
     };
   }
 
-  /**
-   * Update user location
-   */
-  async updateLocation(user: any, locationData: any): Promise<any> {
-    const userId = user._id;
-    const updateData: any = {};
-
-    if (locationData.type === 'coordinates' && locationData.coordinates) {
-      updateData.location = {
-        type: 'Point',
-        coordinates: [locationData.coordinates.longitude, locationData.coordinates.latitude]
-      };
-    } else if (locationData.zipcode) {
-      updateData.zipcode = locationData.zipcode;
-      updateData.city = locationData.city;
-      updateData.state = locationData.state;
-      updateData.country = locationData.country;
-    }
-
-    const updatedUser = await User.findByIdAndUpdate(userId, updateData, { new: true });
-
-    if (!updatedUser) {
-      throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
-    }
-
-    return {
-      user: updatedUser,
-      location_set: true
-    };
-  }
 
   /**
    * Get onboarding status
@@ -354,7 +323,7 @@ class OnboardingServiceClass {
       },
       photos_uploaded: photosCount > 0,
       photos_count: photosCount,
-      location_set: !!(user.location || user.zipcode),
+      location_set: !!(user.location),
       cold_start_ready: canStartRating,
       can_start_rating: canStartRating
     };
@@ -471,87 +440,7 @@ class OnboardingServiceClass {
     ];
   }
 
-  /**
-   * Verify user account
-   */
-  async verifyAccount(user: any, verificationCode: string, verificationType: 'email' | 'phone'): Promise<any> {
-    const userId = user._id;
-    
-    // In a real implementation, you would check the verification code against stored codes
-    // For now, we'll simulate successful verification
-    
-    const updateData: any = {};
-    
-    if (verificationType === 'email') {
-      updateData.isEmailVerified = true;
-      updateData.emailVerifiedAt = new Date();
-    } else if (verificationType === 'phone') {
-      updateData.isPhoneVerified = true;
-      updateData.phoneVerifiedAt = new Date();
-    }
-
-    const updatedUser = await User.findByIdAndUpdate(userId, updateData, { new: true });
-
-    if (!updatedUser) {
-      throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
-    }
-
-    return {
-      user: updatedUser,
-      verification_type: verificationType,
-      verified: true
-    };
-  }
-
-  /**
-   * Resend verification code
-   */
-  async resendVerificationCode(user: any, verificationType: 'email' | 'phone'): Promise<any> {
-    const otp = generateOTP();
-    
-    if (verificationType === 'email') {
-      // Send email verification
-      await emailHelper.sendEmail({
-        to: user.email,
-        subject: 'Verify Your Email - Dating App',
-        html: `<p>Your verification code is: <strong>${otp}</strong></p>`
-      });
-    } else if (verificationType === 'phone') {
-      // In a real implementation, you would send SMS
-      console.log(`SMS verification code for ${user.phone}: ${otp}`);
-    }
-
-    // Store the OTP in database (in a real implementation)
-    // For now, we'll just return success
-
-    return {
-      verification_type: verificationType,
-      code_sent: true,
-      expires_in: 300 // 5 minutes
-    };
-  }
-
-  /**
-   * Skip onboarding step
-   */
-  async skipOnboardingStep(user: any, stepName: string): Promise<any> {
-    if (this.REQUIRED_STEPS.includes(stepName)) {
-      throw new AppError(StatusCodes.BAD_REQUEST, 'Cannot skip required onboarding step');
-    }
-
-    const userId = user._id;
-    const updateData = {
-      [`skipped_steps.${stepName}`]: true
-    };
-
-    const updatedUser = await User.findByIdAndUpdate(userId, updateData, { new: true });
-
-    return {
-      user: updatedUser,
-      skipped_step: stepName
-    };
-  }
-
+ 
   /**
    * Get cold start status
    */

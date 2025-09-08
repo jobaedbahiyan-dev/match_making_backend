@@ -1,3 +1,0 @@
-Sun Sep 07 2025 15:0:20 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/verify-email 404 - 13.965 ms
-Sun Sep 07 2025 15:0:49 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/verify-otp 400 - 29.949 ms
-Sun Sep 07 2025 15:7:7 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/verify-otp 400 - 141.057 ms
