@@ -103,6 +103,16 @@ const updateUserDetailsZodSchema = z.object({
                smokeOrDrink: z.string().optional(),
                newExercise: z.string().optional(),
           }).optional(),
+          interests: z.object({
+               hobbies: z.array(z.string()).optional(), // General activities
+               creativeOutlets: z.array(z.string()).optional(), // For artistic or creative pursuits
+               fitnessAndSports: z.array(z.string()).optional(),
+               entertainment: z.array(z.string()).optional(), 
+               leisureActivities: z.array(z.string()).optional(), 
+               musicGenres: z.array(z.string()).optional(), 
+               healthAndWellness: z.array(z.string()).optional(), 
+               readingAndContent: z.array(z.string()).optional(),// Books, articles, or any content consumption
+          }).optional(),
      }),
 });
 
