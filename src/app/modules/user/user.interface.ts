@@ -53,6 +53,17 @@ export interface Habits {
      smokeOrDrink?: string,
      newExercise?: string,
 }
+export interface Interests {
+    hobbies?: string[]; // General activities
+    creativeOutlets?: string[]; // For artistic or creative pursuits
+    fitnessAndSports?: string[];
+    entertainment?: string[]; 
+    leisureActivities?: string[]; 
+    musicGenres?: string[]; 
+    healthAndWellness?: string[]; 
+    readingAndContent?: string[];// Books, articles, or any content consumption
+}
+
 
 export interface BodyStats {
      heightCm?: number;
@@ -80,7 +91,7 @@ export type IUser = {
      status: 'active' | 'blocked';
      isVerified: boolean;
      profileCompletionPercentage: number;
-
+     interests?: Interests;
      likeToMeet: string[];
      relationType: string;
      body?: BodyStats;
@@ -93,8 +104,6 @@ export type IUser = {
      beliefsOtherText?: string;
      address: string;
      traitsOtherText?: string;
-     activities?: string[];
-     creativity: string[],
      aboutMe: string;
      authentication?: {
           oneTimeCode: number;

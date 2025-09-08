@@ -4,7 +4,7 @@ import { model, Schema } from 'mongoose';
 import config from '../../../config';
 import { USER_ROLES } from '../../../enums/user';
 import AppError from '../../../errors/AppError';
-import { IUser, UserModel, BodyStats, EduJob, Lifestyle, Habits, ZodiacSign } from './user.interface';
+import { IUser, UserModel, BodyStats, EduJob, Lifestyle, Habits, Interests } from './user.interface';
 
 // Nested schemas for complex fields
 const BodyStatsSchema = new Schema<BodyStats>({
@@ -38,6 +38,17 @@ const HabitsSchema = new Schema<Habits>({
      socialMedia: { type: String, required: false },
      smokeOrDrink: { type: String, required: false },
      newExercise: { type: String, required: false },
+}, { _id: false });
+
+const InterestsSchema = new Schema<Interests>({
+    hobbies: { type: [String], required: false },
+    creativeOutlets: { type: [String], required: false },
+    fitnessAndSports: { type: [String], required: false },
+    entertainment: { type: [String], required: false },
+    leisureActivities: { type: [String], required: false },
+    musicGenres: { type: [String], required: false },
+    healthAndWellness: { type: [String], required: false },
+    readingAndContent: { type: [String], required: false },
 }, { _id: false });
 
 const userSchema = new Schema<IUser, UserModel>(
@@ -129,6 +140,10 @@ const userSchema = new Schema<IUser, UserModel>(
                type: EduJobSchema,
                required: false,
           },
+          interests: {
+               type: InterestsSchema,
+               required: false,
+          },
           personalTraitsInspire: {
                type: [String],
                default: [],
@@ -161,14 +176,6 @@ const userSchema = new Schema<IUser, UserModel>(
           traitsOtherText: {
                type: String,
                required: false,
-          },
-          activities: {
-               type: [String],
-               default: [],
-          },
-          creativity: {
-               type: [String],
-               default: [],
           },
           aboutMe: {
                type: String,

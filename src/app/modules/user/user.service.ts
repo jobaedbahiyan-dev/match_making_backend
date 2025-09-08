@@ -364,8 +364,12 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
           'eduJob',
           'lifestyle',
           'habits',
+          'interests',
           'location.coordinates',
-          'aboutMe'
+          'aboutMe',
+          'address',
+          'beliefsOtherText',
+          'traitsOtherText'
      ];
 
      let completedFields = 0;
@@ -389,6 +393,16 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
                const value = user[field as keyof IUser] as string[];
                if (value && Array.isArray(value) && value.length > 0) {
                     completedFields++;
+               }
+          } else if (field === 'interests') {
+               const interests = user.interests;
+               if (interests && typeof interests === 'object') {
+                    const hasAnyInterest = Object.values(interests).some(arr => 
+                         Array.isArray(arr) && arr.length > 0
+                    );
+                    if (hasAnyInterest) {
+                         completedFields++;
+                    }
                }
           } else {
                const value = user[field as keyof IUser];
