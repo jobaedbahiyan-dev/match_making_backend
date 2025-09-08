@@ -46,6 +46,16 @@ export const createUserZodSchema = z.object({
                smokeOrDrink: z.string(),
                newExercise: z.string()
           }),
+          interests: z.object({
+               hobbies: z.array(z.string()), // General activities
+               creativeOutlets: z.array(z.string()), // For artistic or creative pursuits
+               fitnessAndSports: z.array(z.string()),
+               entertainment: z.array(z.string()), 
+               leisureActivities: z.array(z.string()), 
+               musicGenres: z.array(z.string()), 
+               healthAndWellness: z.array(z.string()), 
+               readingAndContent: z.array(z.string()),// Books, articles, or any content consumption
+          }),
           beliefsOtherText: z.string(),
           address: z.string(),
           traitsOtherText: z.string(),
