@@ -21,6 +21,8 @@ router
      );
 
 router.route('/').post(validateRequest(UserValidation.createUserZodSchema), UserController.createUser);
+// Complete profile (requires authentication)
+router.post('/complete-profile', auth(USER_ROLES.USER), validateRequest(UserValidation.createUserZodSchema), UserController.completeProfile);
 
 // Admin routes for user management
 router.route('/admin').post(

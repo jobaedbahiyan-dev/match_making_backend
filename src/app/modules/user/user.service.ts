@@ -84,7 +84,7 @@ const getUserProfileFromDB = async (user: JwtPayload): Promise<Partial<IUser>> =
      // Calculate and update profile completion percentage
      const completionPercentage = calculateProfileCompletionPercentage(isExistUser);
      await User.findByIdAndUpdate(id, { profileCompletionPercentage: completionPercentage });
-     
+
      // Return user with updated completion percentage
      const updatedUser = await User.findById(id);
      return updatedUser || isExistUser;
@@ -113,6 +113,29 @@ const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Pro
      }
 
      return updateDoc;
+};
+// Complete user profile after email verification
+const completeProfileToDB = async (userId: string, profileData: any) => {
+     const user = await User.findById(userId);
+
+     if (!user) {
+          throw new AppError(StatusCodes.NOT_FOUND, 'User not found!');
+     }
+
+     if (!user.isVerified) {
+          throw new AppError(StatusCodes.BAD_REQUEST, 'Please verify your email first!');
+     }
+
+     // Update user profile
+     const updatedUser = await User.findByIdAndUpdate(
+          userId,
+          { ...profileData },
+          { new: true, runValidators: true }
+     );
+     if (updatedUser) {
+          await updateProfileCompletionPercentage(userId);
+     }
+     return updatedUser;
 };
 
 const verifyUserPassword = async (userId: string, password: string) => {
@@ -322,7 +345,7 @@ const updateUserDetailsToDB = async (userId: string, payload: Partial<IUser>): P
 const calculateProfileCompletionPercentage = (user: IUser): number => {
      const requiredFields = [
           'firstName',
-          'lastName', 
+          'lastName',
           'phone',
           'age',
           'gender',
@@ -396,8 +419,8 @@ const updateUserLocationToDB = async (userId: string, coordinates: number[]): Pr
 
      const updatedUser = await User.findByIdAndUpdate(
           userId,
-          { 
-               $set: { 
+          {
+               $set: {
                     'location.coordinates': coordinates,
                     'location.type': 'Point'
                }
@@ -439,6 +462,7 @@ export const UserService = {
      createUserToDB,
      getUserProfileFromDB,
      updateProfileToDB,
+     completeProfileToDB,
      createAdminToDB,
      deleteUser,
      verifyUserPassword,

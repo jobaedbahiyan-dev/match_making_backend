@@ -34,7 +34,19 @@ const updateUserDetails = catchAsync(async (req, res) => {
           data: result,
      });
 });
+// Complete user profile
+const completeProfile = catchAsync(async (req, res) => {
+     const { id } = req.user as { id: string };
+     console.log(req.body, "request body to update account");
+     const result = await UserService.completeProfileToDB(id, req.body);
 
+     sendResponse(res, {
+          statusCode: StatusCodes.OK,
+          success: true,
+          message: 'Profile completed successfully',
+          data: result,
+     });
+});
 // Update user location coordinates
 const updateUserLocation = catchAsync(async (req, res) => {
      const user: any = req.user;
@@ -357,6 +369,7 @@ export const UserController = {
      updateProfile,
      createAdmin,
      deleteProfile,
+     completeProfile,
      // New search and management methods
      findUserById,
      findUserByEmail,

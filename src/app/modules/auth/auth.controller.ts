@@ -173,21 +173,7 @@ const emailOnlyRegistration = catchAsync(async (req, res) => {
      });
 });
 
-// Complete user profile
-const completeProfile = catchAsync(async (req, res) => {
-     const { id } = req.user as { id: string };
-     if (!id) {
-          throw new AppError(StatusCodes.UNAUTHORIZED, 'User not authenticated');
-     }
-     const result = await AuthService.completeProfileToDB(id, req.body);
 
-     sendResponse(res, {
-          statusCode: StatusCodes.OK,
-          success: true,
-          message: 'Profile completed successfully',
-          data: result,
-     });
-});
 
 // resend Otp
 const resendOtp = catchAsync(async (req: Request, res: Response) => {
@@ -218,7 +204,6 @@ export const AuthController = {
      verifyOtp,
      resendOtp,
      emailOnlyRegistration,
-     completeProfile,
      forgetPassword,
      resetPassword,
      changePassword,

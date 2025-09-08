@@ -163,27 +163,6 @@ const emailOnlyRegistrationToDB = async (email: string) => {
      };
 };
 
-// Complete user profile after email verification
-const completeProfileToDB = async (userId: string, profileData: any) => {
-     const user = await User.findById(userId);
-
-     if (!user) {
-          throw new AppError(StatusCodes.NOT_FOUND, 'User not found!');
-     }
-
-     if (!user.isVerified) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'Please verify your email first!');
-     }
-
-     // Update user profile
-     const updatedUser = await User.findByIdAndUpdate(
-          userId,
-          { ...profileData },
-          { new: true, runValidators: true }
-     );
-
-     return updatedUser;
-};
 
 //forget password
 const forgetPasswordToDB = async (email: string) => {
@@ -429,7 +408,6 @@ export const AuthService = {
      oauthLoginToDB,
      sendOtpToEmail,
      emailOnlyRegistrationToDB,
-     completeProfileToDB,
      forgetPasswordToDB,
      resendOtpFromDb,
      resetPasswordToDB,

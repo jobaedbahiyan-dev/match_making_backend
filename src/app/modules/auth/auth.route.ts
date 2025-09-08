@@ -18,9 +18,6 @@ router.post('/verify-otp', validateRequest(AuthValidation.createVerifyEmailZodSc
 // Resend OTP route (for users)
 router.post('/resend-otp', validateRequest(AuthValidation.resendOtpValidation), AuthController.resendOtp);
 
-// Complete profile (requires authentication)
-router.post('/complete-profile', auth(USER_ROLES.USER), validateRequest(AuthValidation.completeProfileZodSchema), AuthController.completeProfile);
-
 // Super admin password-based routes
 router.post('/forget-password', validateRequest(AuthValidation.createForgetPasswordZodSchema), AuthController.forgetPassword);
 router.post('/reset-password', validateRequest(AuthValidation.createResetPasswordZodSchema), AuthController.resetPassword);

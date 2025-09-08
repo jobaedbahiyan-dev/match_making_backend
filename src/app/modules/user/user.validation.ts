@@ -2,20 +2,57 @@ import { string, z } from 'zod';
 
 export const createUserZodSchema = z.object({
      body: z.object({
-          email: z.string({ required_error: 'Email is required' }).email('Invalid email address'),
-          phone: string().default('').optional(),
-          profile: z.string().optional(),
-     }),
-});
-
-const createBusinessUserZodSchema = z.object({
-     body: z.object({
-          name: z.string({ required_error: 'Name is required' }),
-          phone: z.string({ required_error: 'Contact is required' }),
-          email: z.string({ required_error: 'Email is required' }).email('Invalid email address'),
-          password: z.string({ required_error: 'Password is required' }).min(8, 'Password must be at least 8 characters long'),
-          profile: z.string().optional(),
-     }),
+          firstName: z.string(),
+          lastName: z.string(),
+          phone: z.string().regex(/^\+?[0-9]+$/, "Invalid phone number"),
+          age: z.number().int().positive(),
+          gender: z.enum(['male', 'female', 'non-binary', 'trans', 'other']),
+          location: z.object({
+               type: z.literal("Point"),
+               coordinates: z
+                    .tuple([z.number(), z.number()]) // [longitude, latitude]
+          }),
+          bodyImage: z.string(),
+          headShotImage: z.string(),
+          personalityImage: z.string(),
+          image: z.array(z.string()),
+          likeToMeet: z.array(z.string()),
+          relationType: z.string(),
+          body: z.object({
+               heightCm: z.number().int().positive(),
+               weightKg: z.number().int().positive()
+          }),
+          eduJob: z.object({
+               educationLevel: z.string(),
+               jobTitle: z.string(),
+               annualIncome: z.number().nonnegative()
+          }),
+          personalTraitsInspire: z.array(z.string()),
+          religion: z.string(),
+          zodiacSign: z.string(),
+          lifestyle: z.object({
+               sleepingStyle: z.string(),
+               loveStyle: z.string(),
+               weekends: z.string(),
+               traveling: z.string(),
+               homeEnvironment: z.string(),
+               livingSpace: z.string()
+          }),
+          habits: z.object({
+               communicationStyle: z.array(z.string()),
+               workout: z.string(),
+               eatingStyle: z.array(z.string()),
+               socialMedia: z.string(),
+               smokeOrDrink: z.string(),
+               newExercise: z.string()
+          }),
+          beliefsOtherText: z.string(),
+          address: z.string(),
+          traitsOtherText: z.string(),
+          activities: z.array(z.string()),
+          creativity: z.array(z.string()),
+          aboutMe: z.string()
+     })
 });
 
 const updateUserZodSchema = z.object({
@@ -82,7 +119,6 @@ const createEmailOnlyRegistrationZodSchema = z.object({
 export const UserValidation = {
      createUserZodSchema,
      updateUserZodSchema,
-     createBusinessUserZodSchema,
      updateUserDetailsZodSchema,
      updateLocationZodSchema,
      createEmailOnlyRegistrationZodSchema
