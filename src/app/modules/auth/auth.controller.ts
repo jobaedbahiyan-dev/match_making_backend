@@ -21,11 +21,10 @@ const login = catchAsync(async (req, res) => {
      // Check if user exists and get their role
      const user = await User.findOne({ email }).select('+role');
      if (!user) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'User not found!');
+          throw new AppError(StatusCodes.NOT_FOUND, 'User not found!');
      }
 
      let result;
-     console.log(user);
      // Role-based authentication
      if (user.role === USER_ROLES.SUPER_ADMIN) {
           // Super admin login with password
