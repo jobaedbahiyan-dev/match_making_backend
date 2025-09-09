@@ -2,6 +2,9 @@ import { Request, Response } from 'express';
 import { MatchingServiceInstance } from './matching.service';
 import { IMatchFilters } from '../user-interaction/user-interaction.interface';
 import { UserInteraction } from '../user-interaction/user-interaction.model';
+import { Match } from '../match/match.model';
+import { Types } from 'mongoose';
+
 
 class MatchingController {
   /**
@@ -11,7 +14,7 @@ class MatchingController {
   async getNextMatch(req: Request, res: Response): Promise<void> {
     try {
       const { id } = req.user as { id: string };
-   
+
       const filters: IMatchFilters = {
         max_distance_km: req.query.max_distance ? parseInt(req.query.max_distance as string) : undefined,
         age_range: {
@@ -47,13 +50,13 @@ class MatchingController {
   }
 
   /**
-   * Get multiple match candidates
+   * Get best match candidate
    * GET /api/matching/candidates
    */
   async getMultipleMatches(req: Request, res: Response): Promise<void> {
     try {
-        const { id } = req.user as { id: string };
-      const limit = req.query.limit ? parseInt(req.query.limit as string) : 10;
+      const { id } = req.user as { id: string };
+      const searchText = req.query.search as string;
       const filters: IMatchFilters = {
         max_distance_km: req.query.max_distance ? parseInt(req.query.max_distance as string) : undefined,
         age_range: {
@@ -62,16 +65,66 @@ class MatchingController {
         }
       };
 
-      const candidates = await MatchingServiceInstance.getMultipleMatches(id, limit, filters);
+      const candidates = await MatchingServiceInstance.getMultipleMatches(id, 1, filters, searchText);
+
+      if (candidates.length === 0) {
+        res.status(200).json({
+          success: true,
+          message: 'No match candidates found',
+          data: null
+        });
+        return;
+      }
 
       res.status(200).json({
         success: true,
-        message: `Found ${candidates.length} match candidates`,
-        data: candidates,
-        count: candidates.length
+        message: 'Best match candidate found',
+        data: candidates[0]
       });
     } catch (error) {
-      console.error('Error getting multiple matches:', error);
+      console.error('Error getting best match:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Internal server error',
+        error: error instanceof Error ? error.message : 'Unknown error'
+      });
+    }
+  }
+
+  /**
+   * Get next match excluding passed users
+   * GET /api/matching/next-match
+   */
+  async getNextMatchExcludingPassed(req: Request, res: Response): Promise<void> {
+    try {
+      const { id } = req.user as { id: string };
+      const searchText = req.query.search as string;
+      const filters: IMatchFilters = {
+        max_distance_km: req.query.max_distance ? parseInt(req.query.max_distance as string) : undefined,
+        age_range: {
+          min: req.query.min_age ? parseInt(req.query.min_age as string) : 18,
+          max: req.query.max_age ? parseInt(req.query.max_age as string) : 65
+        }
+      };
+
+      const matchCandidate = await MatchingServiceInstance.getNextMatchExcludingPassed(id, filters, searchText);
+
+      if (!matchCandidate) {
+        res.status(200).json({
+          success: true,
+          message: 'No more matches available',
+          data: null
+        });
+        return;
+      }
+
+      res.status(200).json({
+        success: true,
+        message: 'Next match candidate found',
+        data: matchCandidate
+      });
+    } catch (error) {
+      console.error('Error getting next match:', error);
       res.status(500).json({
         success: false,
         message: 'Internal server error',
@@ -86,8 +139,8 @@ class MatchingController {
    */
   async handleInteraction(req: Request, res: Response): Promise<void> {
     try {
-  const { id } = req.user as { id: string };
-    
+      const { id } = req.user as { id: string };
+
 
       const { target_user_id, action } = req.body;
 
@@ -130,7 +183,7 @@ class MatchingController {
    */
   async getMatchStats(req: Request, res: Response): Promise<void> {
     try {
-   const { id } = req.user as { id: string };
+      const { id } = req.user as { id: string };
 
       const stats = await MatchingServiceInstance.getMatchStats(id);
 
@@ -155,7 +208,7 @@ class MatchingController {
    */
   async getMatchHistory(req: Request, res: Response): Promise<void> {
     try {
-   const { id } = req.user as { id: string };
+      const { id } = req.user as { id: string };
 
       const page = req.query.page ? parseInt(req.query.page as string) : 1;
       const limit = req.query.limit ? parseInt(req.query.limit as string) : 20;
@@ -200,10 +253,7 @@ class MatchingController {
   async getMutualMatches(req: Request, res: Response): Promise<void> {
     try {
       const { id } = req.user as { id: string };
-     
 
-      const { Match } = require('../match/match.model');
-      const { Types } = require('mongoose');
 
       const mutualMatches = await Match.find({
         $or: [
@@ -217,16 +267,7 @@ class MatchingController {
         .sort({ createdAt: -1 });
 
       // Format the response to show the other user's data
-      const formattedMatches = mutualMatches.map((match: { 
-        _id: string;
-        user_a: { 
-          _id: { toString: () => string };
-        };
-        user_b: any;
-        createdAt: Date;
-        match_strength: number;
-        mutual_attraction_score: number;
-      }) => {
+      const formattedMatches = mutualMatches.map((match: any) => {
         const otherUser = match.user_a._id.toString() === id ? match.user_b : match.user_a;
         return {
           match_id: match._id,

@@ -1,2 +1,0 @@
-Mon Sep 08 2025 13:4:1 [SERVER-NAME] error: [31mDatabase connection error[39m connect ECONNREFUSED 127.0.0.1:27017
-Mon Sep 08 2025 13:22:41 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/users/complete-profile 400 - 52.194 ms

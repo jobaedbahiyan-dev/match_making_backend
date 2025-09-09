@@ -51,6 +51,8 @@ const InterestsSchema = new Schema<Interests>({
     readingAndContent: { type: [String], required: false },
 }, { _id: false });
 
+// Removed LocationSchema - using Mixed type instead
+
 const userSchema = new Schema<IUser, UserModel>(
      {
           firstName: {
@@ -101,11 +103,27 @@ const userSchema = new Schema<IUser, UserModel>(
           gender: {
                type: String,
                enum: ['male', 'female', 'non-binary', 'trans', 'other'],
-               default: 'male',
+               default: '',
           },
           location: {
-               type: { type: String, enum: ['Point'], default: 'Point' },
-               coordinates: { type: [Number], required: false }, // [longitude, latitude]
+               type: Schema.Types.Mixed,
+               required: false,
+               default: undefined,
+               validate: {
+                    validator: function(location: any) {
+                         if (!location) return true; // Allow null/undefined
+                         if (typeof location !== 'object') return false;
+                         if (location.type !== 'Point') return false;
+                         if (!Array.isArray(location.coordinates)) return false;
+                         if (location.coordinates.length !== 2) return false;
+                         const [lng, lat] = location.coordinates;
+                         return typeof lng === 'number' && typeof lat === 'number' &&
+                                !isNaN(lng) && !isNaN(lat) &&
+                                lng >= -180 && lng <= 180 &&
+                                lat >= -90 && lat <= 90;
+                    },
+                    message: 'Location must be a valid GeoJSON Point with coordinates [longitude, latitude]'
+               }
           },
 
           bodyImage: {
@@ -227,7 +245,6 @@ userSchema.statics.isExistUserById = async (id: string) => {
      return await User.findById(id);
 };
 
-
 userSchema.statics.isExistUserByEmail = async (email: string) => {
      return await User.findOne({ email });
 };
@@ -243,6 +260,20 @@ userSchema.statics.isMatchPassword = async (password: string, hashPassword: stri
 // Pre-Save Hook for Password Hashing and Email Uniqueness
 userSchema.pre('save', async function (next) {
      const user = this as IUser;
+
+     // Handle incomplete location data
+     if (user.location !== undefined && user.location !== null) {
+          if (typeof user.location === 'object') {
+               // Check if location has invalid or missing coordinates
+               if (!user.location.coordinates || 
+                   !Array.isArray(user.location.coordinates) || 
+                   user.location.coordinates.length !== 2 ||
+                   user.location.type !== 'Point') {
+                    // Remove invalid location
+                    user.location = undefined;
+               }
+          }
+     }
 
      // Hash password if it's modified and user is super admin
      if ((this as any).isModified('password') && user.password && user.role === USER_ROLES.SUPER_ADMIN) {
@@ -290,11 +321,11 @@ userSchema.index({ isDeleted: 1 });
 userSchema.index({ role: 1 });
 userSchema.index({ isVerified: 1 });
 
-// Geospatial index for location-based queries
-userSchema.index({ location: '2dsphere' });
+// Geospatial index for location-based queries (commented out to prevent auto-creation of location defaults)
+// userSchema.index({ location: '2dsphere' });
 
 // Compound indexes for matching queries
 userSchema.index({ gender: 1, age: 1, isDeleted: 1 });
-userSchema.index({ location: '2dsphere', gender: 1, age: 1 });
+// userSchema.index({ location: '2dsphere', gender: 1, age: 1 }); // Commented out to prevent auto-creation of location defaults
 
 export const User = model<IUser, UserModel>('User', userSchema);

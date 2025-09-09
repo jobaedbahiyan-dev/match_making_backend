@@ -2,11 +2,10 @@ import express from 'express';
 import { UserRouter } from '../app/modules/user/user.route';
 import { AuthRouter } from '../app/modules/auth/auth.route';
 import SettingsRouter from '../app/modules/settings/settings.route';
-
 import { PhotoRankingRoutes } from '../app/modules/photo-ranking/photo-ranking.route';
 import { OnboardingRoutes } from '../app/modules/onboarding/onboarding.route';
 import { AIChatRoutes } from '../app/modules/ai-chat/ai-chat.route';
-import MatchingRoutes from '../app/modules/matching/matching.routes';
+import { MatchRouter } from '../app/modules/matching/matching.routes';
 
 const router = express.Router();
 const routes = [
@@ -37,7 +36,7 @@ const routes = [
      },
      {
           path: '/matching',
-          route: MatchingRoutes,
+          route: MatchRouter,
      }
 ];
 

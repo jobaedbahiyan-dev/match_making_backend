@@ -86,8 +86,8 @@ export type IUser = {
      bodyImage: string;
      headShotImage: string;
      personalityImage: string;
-     gender: "male" | "female" | "non-binary" | "trans" | "other";
-     location: ILocation;
+     gender?: "male" | "female" | "non-binary" | "trans" | "other";
+     location?: ILocation;
      status: 'active' | 'blocked';
      isVerified: boolean;
      profileCompletionPercentage: number;

@@ -1,6 +1,0 @@
-Mon Sep 08 2025 14:55:23 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/users//update-location 404 - 20.887 ms
-Mon Sep 08 2025 14:55:33 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/users/update-location 404 - 1.401 ms
-Mon Sep 08 2025 14:56:12 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/users/update-location 400 - 48.034 ms
-Mon Sep 08 2025 14:56:44 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/users/update-location 400 - 6.085 ms
-Mon Sep 08 2025 14:57:29 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/users/update-location 400 - 115.799 ms
-Mon Sep 08 2025 14:59:6 [SERVER-NAME] error: 10.10.7.62 - PATCH /api/v1/users/update-location 400 - 9.524 ms

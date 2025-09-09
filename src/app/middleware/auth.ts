@@ -29,7 +29,7 @@ const auth =
                               throw new AppError(StatusCodes.UNAUTHORIZED, 'You are not authorized !!');
                          }
 
-                         //  user cheak isUserExist or not
+                         //  user check isUserExist or not
                          const user = await User.isExistUserById(verifyUser.id);
                          if (!user) {
                               throw new AppError(StatusCodes.NOT_FOUND, 'This user is not found !!');
@@ -40,7 +40,7 @@ const auth =
                          }
 
                          if (user?.isDeleted) {
-                              throw new AppError(StatusCodes.FORBIDDEN, 'This user accaunt is deleted !!');
+                              throw new AppError(StatusCodes.FORBIDDEN, 'This user account is deleted !!');
                          }
 
                          //guard user
