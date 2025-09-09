@@ -4,9 +4,6 @@ import { TasteProfile } from '../taste-profile/taste-profile.model';
 import { PhotoFeedback } from '../photo-feedback/photo-feedback.model';
 import AppError from '../../../errors/AppError';
 import { StatusCodes } from 'http-status-codes';
-// import { uploadToCloudinary } from '../../../helpers/cloudinaryHelper';
-import generateOTP from '../../../utils/generateOTP';
-import config from '../../../config';
 
 interface IOnboardingData {
   basic_info?: {
@@ -96,56 +93,10 @@ class OnboardingServiceClass {
   /**
    * Complete user onboarding process
    */
-  async completeOnboarding(user: any, onboardingData: IOnboardingData): Promise<any> {
+  async completeOnboarding(user: any, ) {
     try {
       const userId = user._id;
       const updateData: any = {};
-
-      // Update basic info
-      if (onboardingData.basic_info) {
-        Object.assign(updateData, onboardingData.basic_info);
-      }
-
-      // Update location
-      if (onboardingData.location) {
-        if (onboardingData.location.type === 'coordinates' && onboardingData.location.coordinates) {
-          updateData.location = {
-            type: 'Point',
-            coordinates: [onboardingData.location.coordinates.longitude, onboardingData.location.coordinates.latitude]
-          };
-        } else if (onboardingData.location.zipcode) {
-          updateData.zipcode = onboardingData.location.zipcode;
-          updateData.city = onboardingData.location.city;
-          updateData.state = onboardingData.location.state;
-          updateData.country = onboardingData.location.country;
-        }
-      }
-
-      // Update preferences
-      if (onboardingData.preferences) {
-        updateData.preferences = onboardingData.preferences;
-      }
-
-      // Update lifestyle
-      if (onboardingData.lifestyle) {
-        updateData.lifestyle = onboardingData.lifestyle;
-      }
-
-      // Update education and work
-      if (onboardingData.education_work) {
-        updateData.eduJob = onboardingData.education_work;
-      }
-
-      // Update interests
-      if (onboardingData.interests) {
-        updateData.interests = onboardingData.interests;
-      }
-
-      // Update zodiac sign
-      if (onboardingData.zodiac_sign) {
-        updateData.zodiacSign = onboardingData.zodiac_sign;
-      }
-
       // Mark onboarding as completed
       updateData.onboarding_completed = true;
       updateData.onboarding_completed_at = new Date();
@@ -168,104 +119,6 @@ class OnboardingServiceClass {
       throw error;
     }
   }
-
-  /**
-   * Update onboarding answers
-   */
-  async updateOnboardingAnswers(user: any, answers: Record<string, any>): Promise<any> {
-    const userId = user._id;
-    const updateData: any = {};
-
-    // Map answers to user fields
-    Object.keys(answers).forEach(key => {
-      switch (key) {
-        case 'age':
-        case 'gender':
-        case 'interested_in':
-        case 'bio':
-          updateData[key] = answers[key];
-          break;
-        case 'drinking':
-        case 'smoking':
-        case 'exercise':
-        case 'diet':
-          if (!updateData.lifestyle) updateData.lifestyle = {};
-          updateData.lifestyle[key] = answers[key];
-          break;
-        case 'education_level':
-        case 'occupation':
-        case 'company':
-          if (!updateData.eduJob) updateData.eduJob = {};
-          updateData.eduJob[key] = answers[key];
-          break;
-        case 'interests':
-        case 'zodiacSign':
-          updateData[key] = answers[key];
-          break;
-        default:
-          updateData[key] = answers[key];
-      }
-    });
-
-    const updatedUser = await User.findByIdAndUpdate(userId, updateData, { new: true });
-
-    if (!updatedUser) {
-      throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
-    }
-
-    return {
-      user: updatedUser,
-      updated_fields: Object.keys(answers)
-    };
-  }
-
-  /**
-   * Upload profile photos
-   */
-  async uploadProfilePhotos(user: any, files: Express.Multer.File[]): Promise<any> {
-    const userId = user._id;
-    const currentUser = await User.findById(userId);
-
-    if (!currentUser) {
-      throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
-    }
-
-    const currentPhotosCount = (currentUser as any).photos?.length || 0;
-    const newPhotosCount = files.length;
-    const totalPhotosCount = currentPhotosCount + newPhotosCount;
-
-    if (totalPhotosCount > this.MAX_PHOTOS_ALLOWED) {
-      throw new AppError(
-        StatusCodes.BAD_REQUEST,
-        `Maximum ${this.MAX_PHOTOS_ALLOWED} photos allowed. You currently have ${currentPhotosCount} photos.`
-      );
-    }
-
-    // Upload photos to cloudinary (temporarily disabled)
-    // const uploadPromises = files.map(file => 
-    //   uploadToCloudinary(file, `users/${userId}/photos`)
-    // );
-    // const uploadResults = await Promise.all(uploadPromises);
-    const photoUrls = files.map((file: any) => `https://example.com/photos/${file.filename}`);
-
-    // Update user photos
-    const existingPhotos = (currentUser as any).photos || [];
-    const updatedPhotos = [...existingPhotos, ...photoUrls];
-
-    const updatedUser = await User.findByIdAndUpdate(
-      userId,
-      { photos: updatedPhotos },
-      { new: true }
-    );
-
-    return {
-      user: updatedUser,
-      uploaded_photos: photoUrls,
-      total_photos: updatedPhotos.length,
-      photos_requirement_met: updatedPhotos.length >= this.MIN_PHOTOS_REQUIRED
-    };
-  }
-
 
   /**
    * Get onboarding status
@@ -328,118 +181,6 @@ class OnboardingServiceClass {
       can_start_rating: canStartRating
     };
   }
-
-  /**
-   * Get onboarding questions
-   */
-  async getOnboardingQuestions(): Promise<IOnboardingQuestion[]> {
-    return [
-      {
-        id: 'age',
-        question: 'What is your age?',
-        type: 'number',
-        required: true,
-        category: 'basic_info',
-        order: 1
-      },
-      {
-        id: 'gender',
-        question: 'What is your gender?',
-        type: 'single_choice',
-        options: ['Male', 'Female', 'Non-binary', 'Other'],
-        required: true,
-        category: 'basic_info',
-        order: 2
-      },
-      {
-        id: 'interested_in',
-        question: 'Who are you interested in?',
-        type: 'single_choice',
-        options: ['Men', 'Women', 'Everyone'],
-        required: true,
-        category: 'basic_info',
-        order: 3
-      },
-      {
-        id: 'bio',
-        question: 'Tell us about yourself',
-        type: 'text',
-        required: false,
-        category: 'basic_info',
-        order: 4
-      },
-      {
-        id: 'drinking',
-        question: 'Do you drink alcohol?',
-        type: 'single_choice',
-        options: ['Never', 'Rarely', 'Socially', 'Regularly'],
-        required: false,
-        category: 'lifestyle',
-        order: 5
-      },
-      {
-        id: 'smoking',
-        question: 'Do you smoke?',
-        type: 'single_choice',
-        options: ['Never', 'Rarely', 'Socially', 'Regularly'],
-        required: false,
-        category: 'lifestyle',
-        order: 6
-      },
-      {
-        id: 'exercise',
-        question: 'How often do you exercise?',
-        type: 'single_choice',
-        options: ['Never', 'Rarely', 'Sometimes', 'Often', 'Daily'],
-        required: false,
-        category: 'lifestyle',
-        order: 7
-      },
-      {
-        id: 'education_level',
-        question: 'What is your education level?',
-        type: 'single_choice',
-        options: ['High School', 'Some College', 'Bachelor\'s Degree', 'Master\'s Degree', 'PhD', 'Other'],
-        required: false,
-        category: 'education_work',
-        order: 8
-      },
-      {
-        id: 'occupation',
-        question: 'What is your occupation?',
-        type: 'text',
-        required: false,
-        category: 'education_work',
-        order: 9
-      },
-      {
-        id: 'interests',
-        question: 'What are your interests?',
-        type: 'multiple_choice',
-        options: [
-          'Travel', 'Music', 'Movies', 'Sports', 'Reading', 'Cooking',
-          'Art', 'Photography', 'Gaming', 'Fitness', 'Dancing', 'Technology',
-          'Nature', 'Fashion', 'Food', 'Animals', 'Politics', 'Science'
-        ],
-        required: false,
-        category: 'interests',
-        order: 10
-      },
-      {
-        id: 'zodiacSign',
-        question: 'What is your zodiac sign?',
-        type: 'single_choice',
-        options: [
-          'Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
-          'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'
-        ],
-        required: false,
-        category: 'zodiac_sign',
-        order: 11
-      }
-    ];
-  }
-
  
   /**
    * Get cold start status

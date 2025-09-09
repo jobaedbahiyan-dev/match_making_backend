@@ -290,4 +290,11 @@ userSchema.index({ isDeleted: 1 });
 userSchema.index({ role: 1 });
 userSchema.index({ isVerified: 1 });
 
+// Geospatial index for location-based queries
+userSchema.index({ location: '2dsphere' });
+
+// Compound indexes for matching queries
+userSchema.index({ gender: 1, age: 1, isDeleted: 1 });
+userSchema.index({ location: '2dsphere', gender: 1, age: 1 });
+
 export const User = model<IUser, UserModel>('User', userSchema);

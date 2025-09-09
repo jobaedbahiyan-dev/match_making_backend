@@ -1,0 +1,7 @@
+Mon Sep 08 2025 18:6:36 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 08 2025 18:6:36 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 08 2025 18:6:36 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 08 2025 18:6:36 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 08 2025 18:6:57 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/login 200 - 286.722 ms
+Mon Sep 08 2025 18:40:50 [SERVER-NAME] warn: [33mMongoDB disconnected. Attempting to reconnect...[39m
+Mon Sep 08 2025 18:41:20 [SERVER-NAME] info: [32mMongoDB reconnected successfully[39m
