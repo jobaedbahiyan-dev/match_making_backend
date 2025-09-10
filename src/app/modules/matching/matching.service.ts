@@ -76,7 +76,17 @@ class MatchingService {
         // Candidates are already sorted by priority in calculateMatchScores method
         
         if (scoredCandidates.length > 0) {
-          bestCandidate = scoredCandidates[0];
+          // Add randomization for candidates with same score to avoid returning same user repeatedly
+          const topScore = scoredCandidates[0].match_score;
+          const topCandidates = scoredCandidates.filter(candidate => candidate.match_score === topScore);
+          
+          if (topCandidates.length > 1) {
+            // Randomly select from candidates with the same top score
+            const randomIndex = Math.floor(Math.random() * topCandidates.length);
+            bestCandidate = topCandidates[randomIndex];
+          } else {
+            bestCandidate = scoredCandidates[0];
+          }
         }
       }
     }
@@ -132,8 +142,20 @@ class MatchingService {
     // Calculate match scores and compatibility factors
     const scoredCandidates = await this.calculateMatchScores(user, candidates);
     
-    // Sort by match score and return the best candidate
+    // Sort by match score and add randomization for same scores
     const sortedCandidates = scoredCandidates.sort((a, b) => b.match_score - a.match_score);
+    
+    if (sortedCandidates.length > 0) {
+      // Add randomization for candidates with same score to avoid returning same user repeatedly
+      const topScore = sortedCandidates[0].match_score;
+      const topCandidates = sortedCandidates.filter(candidate => candidate.match_score === topScore);
+      
+      if (topCandidates.length > 1) {
+        // Randomly select from candidates with the same top score
+        const randomIndex = Math.floor(Math.random() * topCandidates.length);
+        return topCandidates[randomIndex];
+      }
+    }
     
     return sortedCandidates[0] || null;
   }
