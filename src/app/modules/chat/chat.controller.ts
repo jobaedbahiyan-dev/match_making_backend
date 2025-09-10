@@ -1,12 +1,13 @@
+
 import { StatusCodes } from 'http-status-codes';
 import catchAsync from '../../../shared/catchAsync';
 import sendResponse from '../../../shared/sendResponse';
 import { ChatService } from './chat.service';
 
 const createChat = catchAsync(async (req, res) => {
-  const participant = (req as any).body.participant;
-  const { userId }: any = (req as any).user;
-  const participants = [userId, participant];
+  const participant = req.body.participant;
+  const { id }: any = req.user;
+  const participants = [id, participant];
   const result = await ChatService.createChatIntoDB(participants);
 
   sendResponse(res, {
@@ -18,8 +19,8 @@ const createChat = catchAsync(async (req, res) => {
 });
 
 const markChatAsRead = catchAsync(async (req, res) => {
-  const { id } = (req as any).params;
-  const user: any = (req as any)?.user;
+  const { id } = req.params;
+  const user: any = req?.user;
 
   const result = await ChatService.markChatAsRead(user.id, id);
   sendResponse(res, {
@@ -29,10 +30,20 @@ const markChatAsRead = catchAsync(async (req, res) => {
     data: result,
   });
 });
+const markMessagesAsIconViewed  = catchAsync(async (req, res) => {
+  const user: any = req?.user;
+  const result = await ChatService.markMessagesAsIconViewed(user.id);
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: 'Chat marked as read',
+    data: result,
+  });
+});
 
 const getChats = catchAsync(async (req, res) => {
-  const { userId }: any = (req as any).user;
-  const result = await ChatService.getAllChatsFromDB(userId, (req as any).query);
+  const { id } = req.user;
+  const result = await ChatService.getAllChatsFromDB(id, req.query);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -43,15 +54,16 @@ const getChats = catchAsync(async (req, res) => {
       // Include chat statistics in data instead of meta
       unreadChatsCount: result.unreadChatsCount,
       totalUnreadMessages: result.totalUnreadMessages,
+      totalIconUnreadMessages: result.totalIconUnreadMessages,
     },
-    meta: result.meta, // Standard pagination meta
+    pagination: result.meta, // Standard pagination meta
   });
 });
 
 const deleteChat = catchAsync(async (req, res) => {
-    const { userId }: any = (req as any).user;
-  const { chatId } = (req as any).params;
-  const result = await ChatService.softDeleteChatForUser(chatId, userId);
+  const { id } = req.user;
+  const { chatId } = req.params;
+  const result = await ChatService.softDeleteChatForUser(chatId, id);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,
@@ -62,11 +74,11 @@ const deleteChat = catchAsync(async (req, res) => {
 
 // New controller: Mute/Unmute chat
 const muteUnmuteChat = catchAsync(async (req, res) => {
-    const { userId }: any = (req as any).user;
-  const { chatId } = (req as any).params;
-  const { action } = (req as any).body; // 'mute' or 'unmute'
+  const { id } = req.user;
+  const { chatId } = req.params;
+  const { action } = req.body; // 'mute' or 'unmute'
 
-  const result = await ChatService.muteUnmuteChat(userId, chatId, action);
+  const result = await ChatService.muteUnmuteChat(id, chatId, action);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,
@@ -77,12 +89,12 @@ const muteUnmuteChat = catchAsync(async (req, res) => {
 
 // New controller: Block/Unblock user
 const blockUnblockUser = catchAsync(async (req, res) => {
-    const { userId }: any = (req as any).user;
-  const { chatId, targetUserId } = (req as any).params;
-  const { action } = (req as any).body; // 'block' or 'unblock'
+  const { id } = req.user;
+  const { chatId, targetUserId } = req.params;
+  const { action } = req.body; // 'block' or 'unblock'
 
   const result = await ChatService.blockUnblockUser(
-    userId,
+    id,
     targetUserId,
     chatId,
     action,
@@ -102,4 +114,5 @@ export const ChatController = {
   deleteChat,
   muteUnmuteChat,
   blockUnblockUser,
+  markMessagesAsIconViewed
 };

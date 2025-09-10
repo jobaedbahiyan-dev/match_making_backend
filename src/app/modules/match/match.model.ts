@@ -93,6 +93,7 @@ const matchSchema = new Schema<IMatchDocument, IMatchModel>(
     },
     expires_at: {
       type: Date,
+      index: true,
       default: function() {
         // Matches expire after 30 days by default
         const expiry = new Date();

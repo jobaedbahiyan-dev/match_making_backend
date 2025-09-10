@@ -1,5 +1,6 @@
 import { model, Schema, Types } from 'mongoose';
-import { IUserInteraction, IUserInteractionDocument, IUserInteractionModel } from './user-interaction.interface';
+import { IUserInteractionDocument, IUserInteractionModel } from './user-interaction.interface';
+
 
 const userInteractionSchema = new Schema<IUserInteractionDocument, IUserInteractionModel>(
   {

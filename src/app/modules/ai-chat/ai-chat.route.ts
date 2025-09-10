@@ -7,7 +7,7 @@ import { AIChatValidation } from './ai-chat.validation';
 
 const router = express.Router();
 
-// Start a new chat session
+// Start a new chat session (defaults to matchmaking)
 router.post(
   '/sessions',
   auth(USER_ROLES.USER),
@@ -21,6 +21,13 @@ router.post(
   auth(USER_ROLES.USER),
   validateRequest(AIChatValidation.sendMessage),
   AIChatController.sendMessage
+);
+
+// Handle user actions (Interest/Pass/More Info buttons) - NEW ENDPOINT
+router.post(
+  '/sessions/:session_id/actions',
+  auth(USER_ROLES.USER),
+  AIChatController.handleUserAction
 );
 
 // Get chat history

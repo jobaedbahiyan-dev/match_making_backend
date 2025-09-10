@@ -37,6 +37,10 @@ const routes = [
      {
           path: '/matching',
           route: MatchRouter,
+     },
+     {
+          path: '/ai-chat',
+          route: AIChatRoutes,
      }
 ];
 

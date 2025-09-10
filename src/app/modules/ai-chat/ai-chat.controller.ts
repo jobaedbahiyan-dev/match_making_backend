@@ -42,6 +42,27 @@ const sendMessage = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+// Handle user actions (Interest/Pass/More Info buttons)
+const handleUserAction = catchAsync(async (req: Request, res: Response) => {
+  const { id } = req.user as { id: string };
+  const { session_id } = req.params;
+  const { action, target_user_id } = req.body;
+
+  const result = await AIChatService.handleUserAction(
+    new Types.ObjectId(id),
+    session_id,
+    action, // 'interest' | 'pass' | 'more_info'
+    target_user_id
+  );
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: `Action "${action}" processed successfully`,
+    data: result,
+  });
+});
+
 // Get chat history
 const getChatHistory = catchAsync(async (req: Request, res: Response) => {
   const { id } = req.user as { id: string };
@@ -205,6 +226,7 @@ const getDatingAnalysis = catchAsync(async (req: Request, res: Response) => {
 export const AIChatController = {
   startChatSession,
   sendMessage,
+  handleUserAction, // New controller for handling user actions
   getChatHistory,
   getChatSessions,
   endChatSession,

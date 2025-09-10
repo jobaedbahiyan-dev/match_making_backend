@@ -119,7 +119,7 @@ tasteProfileSchema.statics.findSimilarTasteProfiles = async function(userId: str
   }
 
   // Use MongoDB aggregation to calculate cosine similarity
-  const pipeline: any[] = [
+  const pipeline = [
     {
       $match: {
         user_id: { $ne: new Types.ObjectId(userId) },
@@ -185,7 +185,7 @@ tasteProfileSchema.statics.findSimilarTasteProfiles = async function(userId: str
       }
     },
     {
-      $sort: { similarity_score: -1 }
+      $sort: { similarity_score: -1 as 1 | -1 }
     },
     {
       $limit: limit

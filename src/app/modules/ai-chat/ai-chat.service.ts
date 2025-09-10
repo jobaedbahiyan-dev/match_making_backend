@@ -5,41 +5,11 @@ import { TasteProfile } from '../taste-profile/taste-profile.model';
 import { Match } from '../match/match.model';
 import AppError from '../../../errors/AppError';
 import { StatusCodes } from 'http-status-codes';
+import { IChatMessage, IChatSession } from './ai-chat.interface';
+import { MatchmakingService } from '../match/MatchmakingService';
 
-// AI Chat Session interface
-interface IChatSession {
-  _id?: Types.ObjectId;
-  user_id: Types.ObjectId;
-  session_type: 'photo_ranking' | 'dating_advice' | 'match_coaching' | 'general';
-  status: 'active' | 'completed' | 'paused';
-  context?: any;
-  started_at: Date;
-  ended_at?: Date;
-  message_count: number;
-  feedback?: {
-    rating: number;
-    comment?: string;
-  };
-}
 
-// AI Chat Message interface
-interface IChatMessage {
-  _id?: Types.ObjectId;
-  session_id: Types.ObjectId;
-  user_id: Types.ObjectId;
-  message: string;
-  message_type: 'user' | 'ai' | 'system';
-  ai_response_type?: 'suggestion' | 'coaching' | 'analysis' | 'question';
-  metadata?: any;
-  timestamp: Date;
-  feedback?: {
-    type: 'helpful' | 'not_helpful' | 'inappropriate';
-    rating?: number;
-    comment?: string;
-  };
-}
-
-// Mock AI chat sessions and messages storage (in production, use MongoDB)
+// AI Chat Session interface - Mock storage (in production, use MongoDB)
 const chatSessions: IChatSession[] = [];
 const chatMessages: IChatMessage[] = [];
 
@@ -48,22 +18,19 @@ const startChatSession = async (
   userId: Types.ObjectId,
   context?: any
 ): Promise<IChatSession> => {
-  // Check if user exists
+    console.log('Starting chat session for user:', userId);
   const user = await User.findById(userId);
+    console.log('User found:', user ? 'Yes' : 'No');
   if (!user) {
     throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
   }
 
-  // Determine session type based on context
+  // Determine session type - default to matchmaking if not specified
   let sessionType: IChatSession['session_type'] = 'general';
   if (context?.type) {
     sessionType = context.type;
-  } else if (context?.photo_ranking) {
-    sessionType = 'photo_ranking';
-  } else if (context?.dating_advice) {
-    sessionType = 'dating_advice';
-  } else if (context?.match_coaching) {
-    sessionType = 'match_coaching';
+  } else {
+    sessionType = 'match_coaching'; // Default to matchmaking
   }
 
   const newSession: IChatSession = {
@@ -71,17 +38,39 @@ const startChatSession = async (
     user_id: userId,
     session_type: sessionType,
     status: 'active',
-    context,
+    context: {
+      ...context,
+      shownUsers: [], // Track users shown in this session
+      currentMatch: null,
+      userKeywords: []
+    },
     started_at: new Date(),
     message_count: 0,
   };
 
   chatSessions.push(newSession);
 
-  // Send welcome message based on session type
-  const welcomeMessage = getWelcomeMessage(sessionType, `${user.firstName} ${user.lastName}`);
-  await sendMessage(userId, newSession._id!.toString(), welcomeMessage, 'ai');
+  // Send welcome message and first match
+  if (sessionType === 'match_coaching') {
+    const matchmakingResponse = await MatchmakingService.generateMatchmakingResponse(
+      userId, 
+      '', 
+      newSession.context
+    );
 
+    await sendMessage(userId, newSession._id!.toString(), matchmakingResponse.message, 'ai');
+    
+    // Store current match in session context
+    if (matchmakingResponse.matches.length > 0) {
+      newSession.context.currentMatch = matchmakingResponse.matches[0];
+      newSession.context.shownUsers.push(matchmakingResponse.matches[0].user._id);
+    }
+  } else {
+    const welcomeMessage = getWelcomeMessage(sessionType, `${user.firstName} ${user.lastName}`);
+    await sendMessage(userId, newSession._id!.toString(), welcomeMessage, 'ai');
+  }
+ 
+  console.log('New session created:', newSession);
   return newSession;
 };
 
@@ -128,9 +117,117 @@ const sendMessage = async (
     };
     chatMessages.push(aiMessage);
     session.message_count++;
+
+    // Update session context based on response
+    if (aiResponse.metadata?.currentMatch) {
+      session.context.currentMatch = aiResponse.metadata.currentMatch;
+      if (aiResponse.metadata.newUserShown) {
+        session.context.shownUsers.push(aiResponse.metadata.currentMatch.user._id);
+      }
+    }
   }
 
   return newMessage;
+};
+
+// Handle user actions (Interest/Pass buttons)
+const handleUserAction = async (
+  userId: Types.ObjectId,
+  sessionId: string,
+  action: 'interest' | 'pass' | 'more_info',
+  targetUserId?: string
+): Promise<IChatMessage> => {
+  const session = chatSessions.find(s => s._id?.toString() === sessionId && s.user_id.toString() === userId.toString());
+  if (!session) {
+    throw new AppError(StatusCodes.NOT_FOUND, 'Chat session not found');
+  }
+
+  let responseMessage = '';
+  let newCurrentMatch = null;
+
+  if (action === 'more_info' && session.context.currentMatch) {
+    const match = session.context.currentMatch;
+    const user = match.user;
+    
+    responseMessage = `**More about ${user.firstName}:**
+
+**Age:** ${user.age}
+**Education:** ${user.eduJob?.educationLevel || 'Not specified'}
+**Job:** ${user.eduJob?.jobTitle || 'Not specified'}
+**Religion:** ${user.religion || 'Not specified'}
+
+**Interests:**
+${user.interests?.hobbies?.slice(0, 5).join(', ') || 'Not specified'}
+
+**About them:**
+${user.aboutMe || 'No bio available'}
+
+**Lifestyle:**
+• Weekends: ${user.lifestyle?.weekends || 'Not specified'}
+• Fitness: ${user.habits?.workout || 'Not specified'}
+• Traveling: ${user.lifestyle?.traveling || 'Not specified'}
+
+Are you interested in connecting with ${user.firstName}?`;
+
+  } else if ((action === 'interest' || action === 'pass') && targetUserId) {
+    const actionResult = await MatchmakingService.handleUserAction(
+      userId,
+      action,
+      targetUserId,
+      sessionId
+    );
+
+    responseMessage = actionResult.message;
+    
+    if (actionResult.nextMatch) {
+      newCurrentMatch = actionResult.nextMatch;
+      
+      // Add detailed match info
+      const nextUser = actionResult.nextMatch.user;
+      responseMessage += `
+
+**${nextUser.firstName}, ${nextUser.age}**
+${actionResult.nextMatch.locationDistance ? `📍 ${actionResult.nextMatch.locationDistance.toFixed(1)}km away` : ''}
+
+**Match Score:** ${actionResult.nextMatch.matchPercentage}%
+
+**Why this could work:**
+${actionResult.nextMatch.matchReasons.slice(0, 3).map(reason => `• ${reason}`).join('\n')}
+
+${actionResult.nextMatch.commonInterests.length > 0 ? 
+  `**Common interests:** ${actionResult.nextMatch.commonInterests.slice(0, 3).join(', ')}` : ''}
+
+What do you think?`;
+    }
+  }
+
+  // Create AI message with the response
+  const aiMessage: IChatMessage = {
+    _id: new Types.ObjectId(),
+    session_id: new Types.ObjectId(sessionId),
+    user_id: userId,
+    message: responseMessage,
+    message_type: 'ai',
+    ai_response_type: 'suggestion',
+    metadata: {
+      action,
+      currentMatch: newCurrentMatch,
+      targetUserId,
+      suggestedActions: newCurrentMatch ? ['Show Interest', 'Pass', 'More Info'] : []
+    },
+    timestamp: new Date(),
+  };
+
+  chatMessages.push(aiMessage);
+  session.message_count++;
+
+  // Update session context
+  if (newCurrentMatch) {
+    session.context.currentMatch = newCurrentMatch;
+    session.context.shownUsers.push(newCurrentMatch.user._id);
+  }
+
+  return aiMessage;
 };
 
 // Get chat history
@@ -210,6 +307,113 @@ const endChatSession = async (
   return session;
 };
 
+// Helper function to get welcome message based on session type
+const getWelcomeMessage = (sessionType: IChatSession['session_type'], userName: string): string => {
+  switch (sessionType) {
+    case 'photo_ranking':
+      return `Hi ${userName}! I'm here to help you with photo ranking. I can provide tips on rating photos, explain how your ratings improve matches, and guide you through building your taste profile. What would you like to know?`;
+    case 'dating_advice':
+      return `Hello ${userName}! I'm your dating coach. I can help with profile optimization, conversation starters, and dating strategies. What aspect of dating would you like to work on?`;
+    case 'match_coaching':
+      return `Hi ${userName}! I'm your AI matchmaker. Let me find the perfect matches for you based on your preferences and compatibility. Starting your matchmaking journey now...`;
+    default:
+      return `Hello ${userName}! I'm your AI dating assistant. I can help with photo ranking, dating advice, match coaching, and more. What would you like to talk about?`;
+  }
+};
+
+// Helper function to generate AI responses
+const generateAIResponse = async (
+  userId: Types.ObjectId,
+  session: IChatSession,
+  userMessage: string
+): Promise<{ message: string; type: 'suggestion' | 'coaching' | 'analysis' | 'question'; metadata?: any }> => {
+  const lowerMessage = userMessage.toLowerCase();
+
+  // Handle matchmaking session
+  if (session.session_type === 'match_coaching') {
+    // Extract keywords from user input
+    const keywords = MatchmakingService.extractKeywords(userMessage);
+    session.context.userKeywords = [...(session.context.userKeywords || []), ...keywords];
+
+    // Get matchmaking response
+    const matchmakingResponse = await MatchmakingService.generateMatchmakingResponse(
+      userId,
+      userMessage,
+      session.context
+    );
+
+    let currentMatch = null;
+    let newUserShown = false;
+
+    if (matchmakingResponse.matches.length > 0) {
+      currentMatch = matchmakingResponse.matches[0];
+      // Check if this is a new user
+      if (!session.context.shownUsers.includes(currentMatch.user._id)) {
+        newUserShown = true;
+      }
+    }
+
+    return {
+      message: matchmakingResponse.message,
+      type: 'suggestion',
+      metadata: {
+        matches: matchmakingResponse.matches,
+        suggestedActions: matchmakingResponse.hasMatches ? 
+          ['Show Interest', 'Pass', 'More Info'] : 
+          ['Find matches nearby', 'Tell me your preferences'],
+        currentMatch,
+        newUserShown,
+        hasMatches: matchmakingResponse.hasMatches
+      }
+    };
+  }
+
+  // Photo ranking related responses
+  if (lowerMessage.includes('photo') || lowerMessage.includes('rating') || lowerMessage.includes('rank')) {
+    if (lowerMessage.includes('how') || lowerMessage.includes('help')) {
+      return {
+        message: 'When rating photos, focus on overall attractiveness and whether you\'d be interested in dating this person. Be honest - your ratings help the algorithm learn your preferences and find better matches for you. The more photos you rate, the better your matches become!',
+        type: 'coaching',
+      };
+    } else if (lowerMessage.includes('why') || lowerMessage.includes('important')) {
+      return {
+        message: 'Photo rating is crucial because it builds your taste profile! Every rating teaches our algorithm about your preferences. This helps us predict who you\'ll find attractive and who might find you attractive too. It\'s like training a personal matchmaker who gets to know your type better with each rating.',
+        type: 'analysis',
+      };
+    }
+  }
+
+  // Match related responses
+  if (lowerMessage.includes('match') || lowerMessage.includes('compatible')) {
+    return {
+      message: 'Matches are created using our advanced algorithm that considers your rating patterns, taste profile, and mutual attraction predictions. The more data we have about your preferences, the better we can predict compatibility. Would you like me to analyze your current matching patterns?',
+      type: 'analysis',
+    };
+  }
+
+  // Profile related responses
+  if (lowerMessage.includes('profile') || lowerMessage.includes('photo') && lowerMessage.includes('my')) {
+    return {
+      message: 'Your profile is your first impression! Use 4-6 high-quality photos that show your face clearly and represent different aspects of your life. Include at least one smiling photo and one full-body shot. Avoid group photos as your main picture. Would you like specific tips for your profile?',
+      type: 'coaching',
+    };
+  }
+
+  // Conversation related responses
+  if (lowerMessage.includes('conversation') || lowerMessage.includes('message') || lowerMessage.includes('talk')) {
+    return {
+      message: 'Great conversations start with genuine curiosity! Ask open-ended questions about their interests, share personal stories, and reference something specific from their profile. Avoid generic "hey" messages. Would you like me to suggest some conversation starters based on your matches?',
+      type: 'suggestion',
+    };
+  }
+
+  // Default response
+  return {
+    message: 'I\'m here to help with all aspects of your dating journey! I can assist with photo ranking strategies, profile optimization, understanding your matches, conversation tips, and analyzing your dating patterns. What specific area would you like to focus on?',
+    type: 'question',
+  };
+};
+
 // Get AI suggestions for photo ranking
 const getPhotoRankingSuggestions = async (
   userId: Types.ObjectId,
@@ -222,7 +426,6 @@ const getPhotoRankingSuggestions = async (
     throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
   }
 
-  // Get user's rating patterns
   const userRatings = await PhotoFeedback.find({ viewer_id: userId }).limit(100);
   const ratingCount = userRatings.length;
 
@@ -366,7 +569,6 @@ const processFeedback = async (
     comment,
   };
 
-  // In production, this would update the AI model training data
   return {
     success: true,
     message: 'Feedback processed successfully. Thank you for helping us improve!',
@@ -383,7 +585,6 @@ const getDatingAnalysis = async (
     throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
   }
 
-  // Get user's data for analysis
   const userRatings = await PhotoFeedback.find({ viewer_id: userId });
   const receivedRatings = await PhotoFeedback.find({ candidate_id: userId });
   const tasteProfile = await TasteProfile.findOne({ user_id: userId });
@@ -413,7 +614,6 @@ const getDatingAnalysis = async (
   const recommendations = [];
   const insights = [];
 
-  // Generate recommendations based on analysis
   if (analysis.rating_patterns.total_ratings_given < 50) {
     recommendations.push('Rate more photos to improve your match quality');
     insights.push('Users who rate 50+ photos see significantly better matches');
@@ -442,80 +642,13 @@ const getDatingAnalysis = async (
   return { analysis, recommendations, insights };
 };
 
-// Helper function to get welcome message based on session type
-const getWelcomeMessage = (sessionType: IChatSession['session_type'], userName: string): string => {
-  switch (sessionType) {
-    case 'photo_ranking':
-      return `Hi ${userName}! I'm here to help you with photo ranking. I can provide tips on rating photos, explain how your ratings improve matches, and guide you through building your taste profile. What would you like to know?`;
-    case 'dating_advice':
-      return `Hello ${userName}! I'm your dating coach. I can help with profile optimization, conversation starters, and dating strategies. What aspect of dating would you like to work on?`;
-    case 'match_coaching':
-      return `Hi ${userName}! I'm here to help you understand your matches and improve your matching strategy. I can analyze your patterns and provide personalized recommendations. How can I help?`;
-    default:
-      return `Hello ${userName}! I'm your AI dating assistant. I can help with photo ranking, dating advice, match coaching, and more. What would you like to talk about?`;
-  }
-};
-
-// Helper function to generate AI responses
-const generateAIResponse = async (
-  userId: Types.ObjectId,
-  session: IChatSession,
-  userMessage: string
-): Promise<{ message: string; type: 'suggestion' | 'coaching' | 'analysis' | 'question'; metadata?: any }> => {
-  const lowerMessage = userMessage.toLowerCase();
-
-  // Photo ranking related responses
-  if (lowerMessage.includes('photo') || lowerMessage.includes('rating') || lowerMessage.includes('rank')) {
-    if (lowerMessage.includes('how') || lowerMessage.includes('help')) {
-      return {
-        message: 'Great question! When rating photos, focus on overall attractiveness and whether you\'d be interested in dating this person. Be honest - your ratings help the algorithm learn your preferences and find better matches for you. The more photos you rate, the better your matches become!',
-        type: 'coaching',
-      };
-    } else if (lowerMessage.includes('why') || lowerMessage.includes('important')) {
-      return {
-        message: 'Photo rating is crucial because it builds your taste profile! Every rating teaches our algorithm about your preferences. This helps us predict who you\'ll find attractive and who might find you attractive too. It\'s like training a personal matchmaker who gets to know your type better with each rating.',
-        type: 'analysis',
-      };
-    }
-  }
-
-  // Match related responses
-  if (lowerMessage.includes('match') || lowerMessage.includes('compatible')) {
-    return {
-      message: 'Matches are created using our advanced algorithm that considers your rating patterns, taste profile, and mutual attraction predictions. The more data we have about your preferences, the better we can predict compatibility. Would you like me to analyze your current matching patterns?',
-      type: 'analysis',
-    };
-  }
-
-  // Profile related responses
-  if (lowerMessage.includes('profile') || lowerMessage.includes('photo') && lowerMessage.includes('my')) {
-    return {
-      message: 'Your profile is your first impression! Use 4-6 high-quality photos that show your face clearly and represent different aspects of your life. Include at least one smiling photo and one full-body shot. Avoid group photos as your main picture. Would you like specific tips for your profile?',
-      type: 'coaching',
-    };
-  }
-
-  // Conversation related responses
-  if (lowerMessage.includes('conversation') || lowerMessage.includes('message') || lowerMessage.includes('talk')) {
-    return {
-      message: 'Great conversations start with genuine curiosity! Ask open-ended questions about their interests, share personal stories, and reference something specific from their profile. Avoid generic "hey" messages. Would you like me to suggest some conversation starters based on your matches?',
-      type: 'suggestion',
-    };
-  }
-
-  // Default response
-  return {
-    message: 'I\'m here to help with all aspects of your dating journey! I can assist with photo ranking strategies, profile optimization, understanding your matches, conversation tips, and analyzing your dating patterns. What specific area would you like to focus on?',
-    type: 'question',
-  };
-};
-
 export const AIChatService = {
   startChatSession,
   sendMessage,
   getChatHistory,
   getChatSessions,
   endChatSession,
+  handleUserAction, // New method for handling Interest/Pass actions
   getPhotoRankingSuggestions,
   getConversationStarters,
   getCoachingTips,

@@ -1,25 +1,34 @@
 import express from 'express';
 import { MessageController } from './message.controller';
-import auth from '../../middleware/auth';
 import { USER_ROLES } from '../../../enums/user';
+import auth from '../../middleware/auth';
 import fileUploadHandler from '../../middleware/fileUploadHandler';
-import { FOLDER_NAMES } from '../../../enums/files';
 import parseMultipleFileData from '../../middleware/parseMultipleFiledata';
+import { FOLDER_NAMES } from '../../../enums/files';
+
+
 const router = express.Router();
 
 // Existing routes
 router.post(
   '/send-message/:chatId',
+  fileUploadHandler(),
+  parseMultipleFileData(FOLDER_NAMES.IMAGES),
   auth(
     USER_ROLES.USER,
     USER_ROLES.SUPER_ADMIN,
     USER_ROLES.ADMIN,
   ),
-  fileUploadHandler(),
-  parseMultipleFileData(FOLDER_NAMES.IMAGES),
   MessageController.sendMessage,
 );
-
+// Reply to a message
+router.post(
+  '/:chatId/reply/:messageId',
+  fileUploadHandler(),
+  parseMultipleFileData(FOLDER_NAMES.IMAGES),
+  auth(USER_ROLES.USER),
+  MessageController.replyToMessage,
+);
 router.get(
   '/:chatId',
   auth(
@@ -61,4 +70,4 @@ router.patch(
   MessageController.pinUnpinMessage,
 );
 
-export const messageRoutes = router;
+export const MessageRoutes = router;

@@ -38,7 +38,7 @@ passport.use(
                                    email: profile.emails?.[0]?.value,
                                    image: profile.photos?.[0]?.value,
                                    oauthProvider: 'google',
-                                   isVerified: true,
+                                   verified: true,
                               });
                          }
                     }
@@ -86,7 +86,7 @@ passport.use(
                                    email: profile.emails?.[0]?.value,
                                    image: profile.photos?.[0]?.value,
                                    oauthProvider: 'facebook',
-                                   isVerified: true,
+                                   verified: true,
                               });
                          }
                     }

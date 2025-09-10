@@ -1,5 +1,0 @@
-Tue Sep 09 2025 12:53:57 [SERVER-NAME] error: 10.10.7.62 - GET /api/v1/matching/next-match/507f1f77bcf86cd799439011 404 - 5.143 ms
-Tue Sep 09 2025 12:54:18 [SERVER-NAME] error: 10.10.7.62 - GET /api/v1/matching/next-match 401 - 2.907 ms
-Tue Sep 09 2025 12:55:14 [SERVER-NAME] error: 10.10.7.62 - GET /api/v1/users 404 - 0.970 ms
-Tue Sep 09 2025 12:55:29 [SERVER-NAME] error: 10.10.7.62 - GET /api/v1/users/profile 401 - 1.314 ms
-Tue Sep 09 2025 12:57:53 [SERVER-NAME] error: 10.10.7.62 - GET /api/v1/matching/next-match 401 - 5.960 ms

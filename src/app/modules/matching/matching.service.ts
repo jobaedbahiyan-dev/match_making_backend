@@ -1,11 +1,12 @@
 import { Types } from 'mongoose';
 import { User } from '../user/user.model';
-import { UserInteraction } from '../user-interaction/user-interaction.model';
 import { Match } from '../match/match.model';
 import { RecommendationEngine } from '../recommendation/recommendation-engine.service';
 import { MatchPrediction } from '../match-prediction/match-prediction.service';
 import { IUser } from '../user/user.interface';
 import { IMatchCandidate, IMatchFilters } from '../user-interaction/user-interaction.interface';
+import { UserInteraction } from '../user-interaction/user-interaction.model';
+
 
 class MatchingService {
   private readonly DEFAULT_MAX_DISTANCE_KM = 50;
@@ -76,17 +77,7 @@ class MatchingService {
         // Candidates are already sorted by priority in calculateMatchScores method
         
         if (scoredCandidates.length > 0) {
-          // Add randomization for candidates with same score to avoid returning same user repeatedly
-          const topScore = scoredCandidates[0].match_score;
-          const topCandidates = scoredCandidates.filter(candidate => candidate.match_score === topScore);
-          
-          if (topCandidates.length > 1) {
-            // Randomly select from candidates with the same top score
-            const randomIndex = Math.floor(Math.random() * topCandidates.length);
-            bestCandidate = topCandidates[randomIndex];
-          } else {
-            bestCandidate = scoredCandidates[0];
-          }
+          bestCandidate = scoredCandidates[0];
         }
       }
     }
@@ -142,20 +133,8 @@ class MatchingService {
     // Calculate match scores and compatibility factors
     const scoredCandidates = await this.calculateMatchScores(user, candidates);
     
-    // Sort by match score and add randomization for same scores
+    // Sort by match score and return the best candidate
     const sortedCandidates = scoredCandidates.sort((a, b) => b.match_score - a.match_score);
-    
-    if (sortedCandidates.length > 0) {
-      // Add randomization for candidates with same score to avoid returning same user repeatedly
-      const topScore = sortedCandidates[0].match_score;
-      const topCandidates = sortedCandidates.filter(candidate => candidate.match_score === topScore);
-      
-      if (topCandidates.length > 1) {
-        // Randomly select from candidates with the same top score
-        const randomIndex = Math.floor(Math.random() * topCandidates.length);
-        return topCandidates[randomIndex];
-      }
-    }
     
     return sortedCandidates[0] || null;
   }
@@ -304,8 +283,8 @@ class MatchingService {
   }> {
     const interactions = await UserInteraction.find({ user_id: new Types.ObjectId(userId) });
     
-    const passes = interactions.filter(i => i.action === 'pass').length;
-    const discovers = interactions.filter(i => i.action === 'discover').length;
+    const passes = interactions.filter((i: { action: string }) => i.action === 'pass').length;
+    const discovers = interactions.filter((i: { action: string }) => i.action === 'discover').length;
     
     const mutualMatches = await Match.find({
       $or: [
@@ -332,9 +311,9 @@ class MatchingService {
   private async getInteractedUserIds(userId: string): Promise<string[]> {
     const interactions = await UserInteraction.find({
       user_id: new Types.ObjectId(userId)
-    }).select('target_user_id');
+    }).select('target_user_id action');
     
-    return interactions.map(interaction => interaction.target_user_id.toString());
+    return interactions.map((interaction: { target_user_id: { toString: () => string }, action: string }) => interaction.target_user_id.toString());
   }
 
   /**
@@ -346,7 +325,7 @@ class MatchingService {
       action: 'pass'
     }).select('target_user_id');
     
-    return interactions.map(interaction => interaction.target_user_id.toString());
+    return interactions.map((interaction: { target_user_id: { toString: () => string } }) => interaction.target_user_id.toString());
   }
 
   /**
