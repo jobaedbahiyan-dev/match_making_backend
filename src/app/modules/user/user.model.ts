@@ -13,10 +13,10 @@ const BodyStatsSchema = new Schema<BodyStats>({
 }, { _id: false });
 
 const EduJobSchema = new Schema<EduJob>({
-     educationLevel: { 
-          type: String, 
+     educationLevel: {
+          type: String,
           enum: ["High School", "Diploma", "Bachelors", "Masters", "PhD", "Other"],
-          required: false 
+          required: false
      },
      jobTitle: { type: String, required: false },
      annualIncome: { type: Number, min: 0, required: false },
@@ -41,14 +41,14 @@ const HabitsSchema = new Schema<Habits>({
 }, { _id: false });
 
 const InterestsSchema = new Schema<Interests>({
-    hobbies: { type: [String], required: false },
-    creativeOutlets: { type: [String], required: false },
-    fitnessAndSports: { type: [String], required: false },
-    entertainment: { type: [String], required: false },
-    leisureActivities: { type: [String], required: false },
-    musicGenres: { type: [String], required: false },
-    healthAndWellness: { type: [String], required: false },
-    readingAndContent: { type: [String], required: false },
+     hobbies: { type: [String], required: false },
+     creativeOutlets: { type: [String], required: false },
+     fitnessAndSports: { type: [String], required: false },
+     entertainment: { type: [String], required: false },
+     leisureActivities: { type: [String], required: false },
+     musicGenres: { type: [String], required: false },
+     healthAndWellness: { type: [String], required: false },
+     readingAndContent: { type: [String], required: false },
 }, { _id: false });
 
 // Removed LocationSchema - using Mixed type instead
@@ -74,27 +74,26 @@ const userSchema = new Schema<IUser, UserModel>(
                lowercase: true,
           },
           password: {
-          type: String,
-          required: false,
-          select: false,
-          minlength: 8,
-     },
-     googleId: {
-          type: String,
-          sparse: true,
-     },
-     facebookId: {
-          type: String,
-          sparse: true,
-     },
-     oauthProvider: {
-          type: String,
-          enum: ['google', 'facebook'],
-     },
-          phone: {
                type: String,
                required: false,
+               select: false,
+               minlength: 8,
+          },
+          googleId: {
+               type: String,
                sparse: true,
+          },
+          facebookId: {
+               type: String,
+               sparse: true,
+          },
+          oauthProvider: {
+               type: String,
+               enum: ['google', 'facebook'],
+          },
+          phone: {
+               type: String,
+               required: false
           },
           age: {
                type: Number,
@@ -110,7 +109,7 @@ const userSchema = new Schema<IUser, UserModel>(
                required: false,
                default: undefined,
                validate: {
-                    validator: function(location: any) {
+                    validator: function (location: any) {
                          if (!location) return true; // Allow null/undefined
                          if (typeof location !== 'object') return false;
                          if (location.type !== 'Point') return false;
@@ -118,9 +117,9 @@ const userSchema = new Schema<IUser, UserModel>(
                          if (location.coordinates.length !== 2) return false;
                          const [lng, lat] = location.coordinates;
                          return typeof lng === 'number' && typeof lat === 'number' &&
-                                !isNaN(lng) && !isNaN(lat) &&
-                                lng >= -180 && lng <= 180 &&
-                                lat >= -90 && lat <= 90;
+                              !isNaN(lng) && !isNaN(lat) &&
+                              lng >= -180 && lng <= 180 &&
+                              lat >= -90 && lat <= 90;
                     },
                     message: 'Location must be a valid GeoJSON Point with coordinates [longitude, latitude]'
                }
@@ -265,10 +264,10 @@ userSchema.pre('save', async function (next) {
      if (user.location !== undefined && user.location !== null) {
           if (typeof user.location === 'object') {
                // Check if location has invalid or missing coordinates
-               if (!user.location.coordinates || 
-                   !Array.isArray(user.location.coordinates) || 
-                   user.location.coordinates.length !== 2 ||
-                   user.location.type !== 'Point') {
+               if (!user.location.coordinates ||
+                    !Array.isArray(user.location.coordinates) ||
+                    user.location.coordinates.length !== 2 ||
+                    user.location.type !== 'Point') {
                     // Remove invalid location
                     user.location = undefined;
                }
@@ -314,18 +313,10 @@ userSchema.pre('aggregate', function (next) {
 
 // Create indexes for better performance
 userSchema.index({ email: 1 }, { unique: true });
-userSchema.index({ phone: 1 }, { unique: true, sparse: true });
-userSchema.index({ googleId: 1 }, { unique: true, sparse: true });
-userSchema.index({ facebookId: 1 }, { unique: true, sparse: true });
-userSchema.index({ isDeleted: 1 });
-userSchema.index({ role: 1 });
-userSchema.index({ isVerified: 1 });
-
 // Geospatial index for location-based queries (commented out to prevent auto-creation of location defaults)
-// userSchema.index({ location: '2dsphere' });
+userSchema.index({ location: '2dsphere' });
 
-// Compound indexes for matching queries
-userSchema.index({ gender: 1, age: 1, isDeleted: 1 });
-// userSchema.index({ location: '2dsphere', gender: 1, age: 1 }); // Commented out to prevent auto-creation of location defaults
+
+
 
 export const User = model<IUser, UserModel>('User', userSchema);

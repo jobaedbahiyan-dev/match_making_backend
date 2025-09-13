@@ -6,39 +6,9 @@
     "auditLog": "R:\\projects\\ai-match-making-backend\\winston\\error\\.cfcd201b0e8bac13e4180481bc7b72e409f6cfeb-audit.json",
     "files": [
         {
-            "date": 1757415791145,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\09-09-2025-17-error.log",
-            "hash": "6b3e7f084d87bc7e46051cb700d1b530d656a9eea34c47e3dcc31a1f0b9b5bf3"
-        },
-        {
-            "date": 1757419260344,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\09-09-2025-18-error.log",
-            "hash": "cd417a5e40b08afdead2cfaa28219fb62b04db02ba9e48a0564cf39ce2652818"
-        },
-        {
-            "date": 1757422988625,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\09-09-2025-19-error.log",
-            "hash": "14b6bdeba554fddf4a8e71e2ada9d0187d6c73d59e7f720f26bdea755740bcf3"
-        },
-        {
-            "date": 1757474981667,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\10-09-2025-09-error.log",
-            "hash": "630b269772a9dcf0ba13aed8c11ef3d053fed4dbaafdfaa6797d374cd96f2191"
-        },
-        {
-            "date": 1757479442578,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\10-09-2025-10-error.log",
-            "hash": "0bd2ff318d8fd4e3e83196a02ddd856bcf26731fc18af0db651077beaa1b6109"
-        },
-        {
-            "date": 1757496836015,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\10-09-2025-15-error.log",
-            "hash": "8e6327a4e3165891b66ebf1db464dafc4deab372aa6f52486f4c5a9e14927a02"
-        },
-        {
-            "date": 1757498975171,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\10-09-2025-16-error.log",
-            "hash": "b9cbd77f034edbb859e059a9801ff8f1c11a538f8bb3938a6068e00e213abe53"
+            "date": 1757741175983,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\13-09-2025-11-error.log",
+            "hash": "96f34b56a49c4bf522e761296a101acd13135abf332f5132cab1c26cf28b9981"
         }
     ],
     "hashType": "sha256"

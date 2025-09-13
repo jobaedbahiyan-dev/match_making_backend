@@ -6,39 +6,9 @@
     "auditLog": "R:\\projects\\ai-match-making-backend\\winston\\success\\.434707d4f448a61004d844bb7cff49e82401a818-audit.json",
     "files": [
         {
-            "date": 1757415791199,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\09-09-2025-17-success.log",
-            "hash": "6ce22607efeaf5ffb4a813a96697f216a2cf0eb68333046539cfa1d9efd3d706"
-        },
-        {
-            "date": 1757419260429,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\09-09-2025-18-success.log",
-            "hash": "540e9968e6125cf5f565b855dc11c8480d6d6489e98ef294104545a56616960d"
-        },
-        {
-            "date": 1757422988622,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\09-09-2025-19-success.log",
-            "hash": "5aa1ba61ff27c6fb399d641a16099975493e4c42d0cd921bf404cde8f2d16230"
-        },
-        {
-            "date": 1757474728095,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\10-09-2025-09-success.log",
-            "hash": "9fb52519147b470a3759a8468728e23f3469619cd15b548d6dcccd3dbdd0457c"
-        },
-        {
-            "date": 1757479442574,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\10-09-2025-10-success.log",
-            "hash": "55f8119294a47565ffaad27d9aee0c99b2f7f39e4cb5cade7a9f62937c9e5867"
-        },
-        {
-            "date": 1757496836008,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\10-09-2025-15-success.log",
-            "hash": "ff1a9cb5d8aa0e2d3d74de20628387fa6420d21689f5fe9fa5002b615f22ab55"
-        },
-        {
-            "date": 1757498975166,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\10-09-2025-16-success.log",
-            "hash": "dc278a546ab090750b1a63522fedbb370b84661ff213988104b4b62a69c37a99"
+            "date": 1757741175978,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\13-09-2025-11-success.log",
+            "hash": "c1d5f53396e255255b3c4cfd7de4c5a8f6623e195200e0b5f3fb1bdfabc91c75"
         }
     ],
     "hashType": "sha256"
