@@ -102,7 +102,7 @@ const userSchema = new Schema<IUser, UserModel>(
           gender: {
                type: String,
                enum: ['male', 'female', 'non-binary', 'trans', 'other'],
-               default: '',
+               default: null,
           },
           location: {
                type: Schema.Types.Mixed,

@@ -1,0 +1,12 @@
+Sat Sep 13 2025 18:27:10 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sat Sep 13 2025 18:27:10 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sat Sep 13 2025 18:27:10 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sat Sep 13 2025 18:27:10 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sat Sep 13 2025 18:27:41 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/settings 200 - 9.310 ms
+Sat Sep 13 2025 18:28:24 [SERVER-NAME] info: [36m🎨 --------------> Database seeding start <--------------- 🎨[39m
+Sat Sep 13 2025 18:28:24 [SERVER-NAME] error: [31m💥 Error seeding users: 💥[39m User validation failed: gender: `` is not a valid enum value for path `gender`.
+Sat Sep 13 2025 18:28:24 [SERVER-NAME] info: [32m🎉 --------------> Database seeding completed <--------------- 🎉[39m
+Sat Sep 13 2025 18:29:35 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sat Sep 13 2025 18:29:35 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sat Sep 13 2025 18:29:35 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sat Sep 13 2025 18:29:35 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
