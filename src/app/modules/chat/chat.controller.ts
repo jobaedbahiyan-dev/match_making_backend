@@ -42,7 +42,7 @@ const markMessagesAsIconViewed  = catchAsync(async (req, res) => {
 });
 
 const getChats = catchAsync(async (req, res) => {
-  const { id } = req.user;
+  const { id } = req.user as { id: string };
   const result = await ChatService.getAllChatsFromDB(id, req.query);
 
   sendResponse(res, {
@@ -56,12 +56,12 @@ const getChats = catchAsync(async (req, res) => {
       totalUnreadMessages: result.totalUnreadMessages,
       totalIconUnreadMessages: result.totalIconUnreadMessages,
     },
-    pagination: result.meta, // Standard pagination meta
+    meta: result.meta, // Standard pagination meta
   });
 });
 
 const deleteChat = catchAsync(async (req, res) => {
-  const { id } = req.user;
+  const { id } = req.user as { id: string };
   const { chatId } = req.params;
   const result = await ChatService.softDeleteChatForUser(chatId, id);
   sendResponse(res, {
@@ -74,7 +74,7 @@ const deleteChat = catchAsync(async (req, res) => {
 
 // New controller: Mute/Unmute chat
 const muteUnmuteChat = catchAsync(async (req, res) => {
-  const { id } = req.user;
+  const { id } = req.user as { id: string };
   const { chatId } = req.params;
   const { action } = req.body; // 'mute' or 'unmute'
 
@@ -89,7 +89,7 @@ const muteUnmuteChat = catchAsync(async (req, res) => {
 
 // New controller: Block/Unblock user
 const blockUnblockUser = catchAsync(async (req, res) => {
-  const { id } = req.user;
+  const { id } = req.user as { id: string };
   const { chatId, targetUserId } = req.params;
   const { action } = req.body; // 'block' or 'unblock'
 

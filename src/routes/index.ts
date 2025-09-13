@@ -6,6 +6,8 @@ import { PhotoRankingRoutes } from '../app/modules/photo-ranking/photo-ranking.r
 import { OnboardingRoutes } from '../app/modules/onboarding/onboarding.route';
 import { AIChatRoutes } from '../app/modules/ai-chat/ai-chat.route';
 import { MatchRouter } from '../app/modules/matching/matching.routes';
+import { ChatRoutes } from '../app/modules/chat/chat.route';
+import { MessageRoutes } from '../app/modules/message/message.route';
 
 const router = express.Router();
 const routes = [
@@ -39,8 +41,12 @@ const routes = [
           route: MatchRouter,
      },
      {
-          path: '/ai-chat',
-          route: AIChatRoutes,
+          path: '/chats',
+          route: ChatRoutes,
+     },
+     {
+          path: '/messages',
+          route: MessageRoutes,
      }
 ];
 

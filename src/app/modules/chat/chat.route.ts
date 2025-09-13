@@ -7,7 +7,7 @@ const router = Router();
 
 // Existing routes
 router.get('/', auth(USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN, USER_ROLES.USER), ChatController.getChats);
-router.post('/create-chat', auth(USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN, USER_ROLES.USER), ChatController.createChat);
+router.post('/create', auth(USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN, USER_ROLES.USER), ChatController.createChat);
 router.patch(
       '/mark-chat-as-read/:id',
       auth(USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN, USER_ROLES.USER),
