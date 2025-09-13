@@ -7,651 +7,812 @@ import AppError from '../../../errors/AppError';
 import { StatusCodes } from 'http-status-codes';
 import { IChatMessage, IChatSession } from './ai-chat.interface';
 import { MatchmakingService } from '../match/MatchmakingService';
+import { ChatMessage, ChatSession, MatchAction } from './ai-chat.model';
 
 
-// AI Chat Session interface - Mock storage (in production, use MongoDB)
-const chatSessions: IChatSession[] = [];
-const chatMessages: IChatMessage[] = [];
-
-// Start a new chat session
-const startChatSession = async (
+const getMatchmaking = async (
   userId: Types.ObjectId,
-  context?: any
-): Promise<IChatSession> => {
-    console.log('Starting chat session for user:', userId);
+  userMessage?: string
+): Promise<{
+  greeting: string;
+  currentMatch: any;
+  hasMoreMatches: boolean;
+  sessionId: string;
+}> => {
   const user = await User.findById(userId);
-    console.log('User found:', user ? 'Yes' : 'No');
   if (!user) {
     throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
   }
 
-  // Determine session type - default to matchmaking if not specified
-  let sessionType: IChatSession['session_type'] = 'general';
-  if (context?.type) {
-    sessionType = context.type;
-  } else {
-    sessionType = 'match_coaching'; // Default to matchmaking
-  }
+  // Get or create active session
+  let session = await ChatSession.findOne({ 
+    user_id: userId, 
+    status: 'active' 
+  });
 
-  const newSession: IChatSession = {
-    _id: new Types.ObjectId(),
-    user_id: userId,
-    session_type: sessionType,
-    status: 'active',
-    context: {
-      ...context,
-      shownUsers: [], // Track users shown in this session
-      currentMatch: null,
-      userKeywords: []
-    },
-    started_at: new Date(),
-    message_count: 0,
-  };
-
-  chatSessions.push(newSession);
-
-  // Send welcome message and first match
-  if (sessionType === 'match_coaching') {
-    const matchmakingResponse = await MatchmakingService.generateMatchmakingResponse(
-      userId, 
-      '', 
-      newSession.context
-    );
-
-    await sendMessage(userId, newSession._id!.toString(), matchmakingResponse.message, 'ai');
-    
-    // Store current match in session context
-    if (matchmakingResponse.matches.length > 0) {
-      newSession.context.currentMatch = matchmakingResponse.matches[0];
-      newSession.context.shownUsers.push(matchmakingResponse.matches[0].user._id);
-    }
-  } else {
-    const welcomeMessage = getWelcomeMessage(sessionType, `${user.firstName} ${user.lastName}`);
-    await sendMessage(userId, newSession._id!.toString(), welcomeMessage, 'ai');
-  }
- 
-  console.log('New session created:', newSession);
-  return newSession;
-};
-
-// Send a message in chat
-const sendMessage = async (
-  userId: Types.ObjectId,
-  sessionId: string,
-  message: string,
-  messageType: 'user' | 'ai' | 'system' = 'user'
-): Promise<IChatMessage> => {
-  const session = chatSessions.find(s => s._id?.toString() === sessionId && s.user_id.toString() === userId.toString());
   if (!session) {
-    throw new AppError(StatusCodes.NOT_FOUND, 'Chat session not found');
-  }
-
-  if (session.status !== 'active') {
-    throw new AppError(StatusCodes.BAD_REQUEST, 'Chat session is not active');
-  }
-
-  const newMessage: IChatMessage = {
-    _id: new Types.ObjectId(),
-    session_id: new Types.ObjectId(sessionId),
-    user_id: userId,
-    message,
-    message_type: messageType,
-    timestamp: new Date(),
-  };
-
-  chatMessages.push(newMessage);
-  session.message_count++;
-
-  // If user message, generate AI response
-  if (messageType === 'user') {
-    const aiResponse = await generateAIResponse(userId, session, message);
-    const aiMessage: IChatMessage = {
-      _id: new Types.ObjectId(),
-      session_id: new Types.ObjectId(sessionId),
+    session = await ChatSession.create({
       user_id: userId,
-      message: aiResponse.message,
-      message_type: 'ai',
-      ai_response_type: aiResponse.type,
-      metadata: aiResponse.metadata,
-      timestamp: new Date(),
-    };
-    chatMessages.push(aiMessage);
-    session.message_count++;
-
-    // Update session context based on response
-    if (aiResponse.metadata?.currentMatch) {
-      session.context.currentMatch = aiResponse.metadata.currentMatch;
-      if (aiResponse.metadata.newUserShown) {
-        session.context.shownUsers.push(aiResponse.metadata.currentMatch.user._id);
-      }
-    }
+      shown_users: [],
+      user_preferences: userMessage || '',
+      status: 'active'
+    });
+  } else if (userMessage) {
+    // Update preferences if user provides new input
+    session.user_preferences = userMessage;
+    await session.save();
   }
 
-  return newMessage;
+  // Generate greeting based on time of day
+  const greeting = generateGreeting(user.firstName || 'there');
+
+  // Find a match
+  const match = await findBestMatch(userId, session);
+
+  // Save AI message to database
+  await ChatMessage.create({
+    session_id: session._id,
+    user_id: userId,
+    message: match ? 
+      `${greeting}\n\nI found someone special for you! Meet ${match.user.firstName}, ${match.user.age}. You both share ${match.commonInterests.slice(0, 2).join(' and ')}. What do you think?` :
+      `${greeting}\n\nI'm still looking for perfect matches for you. Tell me more about what you're looking for in a partner.`,
+    message_type: 'ai',
+    match_data: match ? {
+      user_id: match.user._id,
+      user_name: match.user.firstName,
+      user_age: match.user.age,
+      match_score: match.matchScore,
+      common_interests: match.commonInterests,
+      distance: match.distance
+    } : undefined
+  });
+
+  // Update session with current match
+  if (match) {
+    session.current_match_user_id = match.user._id;
+    await session.save();
+  }
+
+  // Check if there are more potential matches
+  const hasMoreMatches = await checkForMoreMatches(userId, session);
+
+  return {
+    greeting: match ? 
+      `${greeting}\n\nI found someone special for you! Meet ${match.user.firstName}, ${match.user.age}. You both share ${match.commonInterests.slice(0, 2).join(' and ')}. What do you think?` :
+      `${greeting}\n\nI'm still looking for perfect matches for you. Tell me more about what you're looking for in a partner.`,
+    currentMatch: match,
+    hasMoreMatches,
+    sessionId: session._id.toString()
+  };
 };
 
-// Handle user actions (Interest/Pass buttons)
-const handleUserAction = async (
+// Handle pass or interest action
+const handleAction = async (
   userId: Types.ObjectId,
-  sessionId: string,
-  action: 'interest' | 'pass' | 'more_info',
-  targetUserId?: string
-): Promise<IChatMessage> => {
-  const session = chatSessions.find(s => s._id?.toString() === sessionId && s.user_id.toString() === userId.toString());
+  action: 'pass' | 'interest',
+  targetUserId: string
+): Promise<{
+  message: string;
+  nextMatch: any;
+  hasMoreMatches: boolean;
+}> => {
+  const user = await User.findById(userId);
+  if (!user) {
+    throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
+  }
+
+  const session = await ChatSession.findOne({ 
+    user_id: userId, 
+    status: 'active' 
+  });
+
   if (!session) {
-    throw new AppError(StatusCodes.NOT_FOUND, 'Chat session not found');
+    throw new AppError(StatusCodes.NOT_FOUND, 'No active session found');
+  }
+
+  // Save the action
+  await MatchAction.findOneAndUpdate(
+    { user_id: userId, target_user_id: new Types.ObjectId(targetUserId) },
+    { 
+      user_id: userId,
+      target_user_id: new Types.ObjectId(targetUserId),
+      action,
+      session_id: session._id
+    },
+    { upsert: true, new: true }
+  );
+
+  // Add to shown users
+  if (!session.shown_users.includes(new Types.ObjectId(targetUserId))) {
+    session.shown_users.push(new Types.ObjectId(targetUserId));
+    await session.save();
   }
 
   let responseMessage = '';
-  let newCurrentMatch = null;
+  if (action === 'interest') {
+    // Check if it's a mutual match
+    const mutualAction = await MatchAction.findOne({
+      user_id: new Types.ObjectId(targetUserId),
+      target_user_id: userId,
+      action: 'interest'
+    });
 
-  if (action === 'more_info' && session.context.currentMatch) {
-    const match = session.context.currentMatch;
-    const user = match.user;
-    
-    responseMessage = `**More about ${user.firstName}:**
-
-**Age:** ${user.age}
-**Education:** ${user.eduJob?.educationLevel || 'Not specified'}
-**Job:** ${user.eduJob?.jobTitle || 'Not specified'}
-**Religion:** ${user.religion || 'Not specified'}
-
-**Interests:**
-${user.interests?.hobbies?.slice(0, 5).join(', ') || 'Not specified'}
-
-**About them:**
-${user.aboutMe || 'No bio available'}
-
-**Lifestyle:**
-• Weekends: ${user.lifestyle?.weekends || 'Not specified'}
-• Fitness: ${user.habits?.workout || 'Not specified'}
-• Traveling: ${user.lifestyle?.traveling || 'Not specified'}
-
-Are you interested in connecting with ${user.firstName}?`;
-
-  } else if ((action === 'interest' || action === 'pass') && targetUserId) {
-    const actionResult = await MatchmakingService.handleUserAction(
-      userId,
-      action,
-      targetUserId,
-      sessionId
-    );
-
-    responseMessage = actionResult.message;
-    
-    if (actionResult.nextMatch) {
-      newCurrentMatch = actionResult.nextMatch;
-      
-      // Add detailed match info
-      const nextUser = actionResult.nextMatch.user;
-      responseMessage += `
-
-**${nextUser.firstName}, ${nextUser.age}**
-${actionResult.nextMatch.locationDistance ? `📍 ${actionResult.nextMatch.locationDistance.toFixed(1)}km away` : ''}
-
-**Match Score:** ${actionResult.nextMatch.matchPercentage}%
-
-**Why this could work:**
-${actionResult.nextMatch.matchReasons.slice(0, 3).map(reason => `• ${reason}`).join('\n')}
-
-${actionResult.nextMatch.commonInterests.length > 0 ? 
-  `**Common interests:** ${actionResult.nextMatch.commonInterests.slice(0, 3).join(', ')}` : ''}
-
-What do you think?`;
+    if (mutualAction) {
+      const targetUser = await User.findById(targetUserId);
+      responseMessage = `It's a match! ${targetUser?.firstName} is also interested in you. You can now start chatting!`;
+    } else {
+      responseMessage = 'Great choice! I\'ve noted your interest. Let me find you another match.';
     }
+  } else {
+    responseMessage = 'No worries! Let me find someone else for you.';
   }
 
-  // Create AI message with the response
-  const aiMessage: IChatMessage = {
-    _id: new Types.ObjectId(),
-    session_id: new Types.ObjectId(sessionId),
+  // Find next match
+  const nextMatch = await findBestMatch(userId, session);
+  
+  if (nextMatch) {
+    responseMessage += `\n\nHere's another match: ${nextMatch.user.firstName}, ${nextMatch.user.age}. You both enjoy ${nextMatch.commonInterests.slice(0, 2).join(' and ')}.`;
+    
+    // Update session with new current match
+    session.current_match_user_id = nextMatch.user._id;
+    await session.save();
+  } else {
+    responseMessage += '\n\nI\'m looking for more matches for you. Tell me more about your preferences to help me find better matches.';
+  }
+
+  // Save AI response
+  await ChatMessage.create({
+    session_id: session._id,
     user_id: userId,
     message: responseMessage,
     message_type: 'ai',
-    ai_response_type: 'suggestion',
-    metadata: {
-      action,
-      currentMatch: newCurrentMatch,
-      targetUserId,
-      suggestedActions: newCurrentMatch ? ['Show Interest', 'Pass', 'More Info'] : []
-    },
-    timestamp: new Date(),
-  };
-
-  chatMessages.push(aiMessage);
-  session.message_count++;
-
-  // Update session context
-  if (newCurrentMatch) {
-    session.context.currentMatch = newCurrentMatch;
-    session.context.shownUsers.push(newCurrentMatch.user._id);
-  }
-
-  return aiMessage;
-};
-
-// Get chat history
-const getChatHistory = async (
-  userId: Types.ObjectId,
-  sessionId: string,
-  page: number = 1,
-  limit: number = 50
-): Promise<{ messages: IChatMessage[]; total: number; page: number; totalPages: number }> => {
-  const session = chatSessions.find(s => s._id?.toString() === sessionId && s.user_id.toString() === userId.toString());
-  if (!session) {
-    throw new AppError(StatusCodes.NOT_FOUND, 'Chat session not found');
-  }
-
-  const sessionMessages = chatMessages
-    .filter(m => m.session_id.toString() === sessionId)
-    .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
-
-  const total = sessionMessages.length;
-  const totalPages = Math.ceil(total / limit);
-  const startIndex = (page - 1) * limit;
-  const messages = sessionMessages.slice(startIndex, startIndex + limit);
-
-  return {
-    messages,
-    total,
-    page,
-    totalPages,
-  };
-};
-
-// Get user's chat sessions
-const getChatSessions = async (
-  userId: Types.ObjectId,
-  page: number = 1,
-  limit: number = 20,
-  status?: string
-): Promise<{ sessions: IChatSession[]; total: number; page: number; totalPages: number }> => {
-  let userSessions = chatSessions.filter(s => s.user_id.toString() === userId.toString());
-
-  if (status) {
-    userSessions = userSessions.filter(s => s.status === status);
-  }
-
-  userSessions.sort((a, b) => b.started_at.getTime() - a.started_at.getTime());
-
-  const total = userSessions.length;
-  const totalPages = Math.ceil(total / limit);
-  const startIndex = (page - 1) * limit;
-  const sessions = userSessions.slice(startIndex, startIndex + limit);
-
-  return {
-    sessions,
-    total,
-    page,
-    totalPages,
-  };
-};
-
-// End a chat session
-const endChatSession = async (
-  userId: Types.ObjectId,
-  sessionId: string,
-  feedback?: { rating: number; comment?: string }
-): Promise<IChatSession> => {
-  const session = chatSessions.find(s => s._id?.toString() === sessionId && s.user_id.toString() === userId.toString());
-  if (!session) {
-    throw new AppError(StatusCodes.NOT_FOUND, 'Chat session not found');
-  }
-
-  session.status = 'completed';
-  session.ended_at = new Date();
-  if (feedback) {
-    session.feedback = feedback;
-  }
-
-  return session;
-};
-
-// Helper function to get welcome message based on session type
-const getWelcomeMessage = (sessionType: IChatSession['session_type'], userName: string): string => {
-  switch (sessionType) {
-    case 'photo_ranking':
-      return `Hi ${userName}! I'm here to help you with photo ranking. I can provide tips on rating photos, explain how your ratings improve matches, and guide you through building your taste profile. What would you like to know?`;
-    case 'dating_advice':
-      return `Hello ${userName}! I'm your dating coach. I can help with profile optimization, conversation starters, and dating strategies. What aspect of dating would you like to work on?`;
-    case 'match_coaching':
-      return `Hi ${userName}! I'm your AI matchmaker. Let me find the perfect matches for you based on your preferences and compatibility. Starting your matchmaking journey now...`;
-    default:
-      return `Hello ${userName}! I'm your AI dating assistant. I can help with photo ranking, dating advice, match coaching, and more. What would you like to talk about?`;
-  }
-};
-
-// Helper function to generate AI responses
-const generateAIResponse = async (
-  userId: Types.ObjectId,
-  session: IChatSession,
-  userMessage: string
-): Promise<{ message: string; type: 'suggestion' | 'coaching' | 'analysis' | 'question'; metadata?: any }> => {
-  const lowerMessage = userMessage.toLowerCase();
-
-  // Handle matchmaking session
-  if (session.session_type === 'match_coaching') {
-    // Extract keywords from user input
-    const keywords = MatchmakingService.extractKeywords(userMessage);
-    session.context.userKeywords = [...(session.context.userKeywords || []), ...keywords];
-
-    // Get matchmaking response
-    const matchmakingResponse = await MatchmakingService.generateMatchmakingResponse(
-      userId,
-      userMessage,
-      session.context
-    );
-
-    let currentMatch = null;
-    let newUserShown = false;
-
-    if (matchmakingResponse.matches.length > 0) {
-      currentMatch = matchmakingResponse.matches[0];
-      // Check if this is a new user
-      if (!session.context.shownUsers.includes(currentMatch.user._id)) {
-        newUserShown = true;
-      }
-    }
-
-    return {
-      message: matchmakingResponse.message,
-      type: 'suggestion',
-      metadata: {
-        matches: matchmakingResponse.matches,
-        suggestedActions: matchmakingResponse.hasMatches ? 
-          ['Show Interest', 'Pass', 'More Info'] : 
-          ['Find matches nearby', 'Tell me your preferences'],
-        currentMatch,
-        newUserShown,
-        hasMatches: matchmakingResponse.hasMatches
-      }
-    };
-  }
-
-  // Photo ranking related responses
-  if (lowerMessage.includes('photo') || lowerMessage.includes('rating') || lowerMessage.includes('rank')) {
-    if (lowerMessage.includes('how') || lowerMessage.includes('help')) {
-      return {
-        message: 'When rating photos, focus on overall attractiveness and whether you\'d be interested in dating this person. Be honest - your ratings help the algorithm learn your preferences and find better matches for you. The more photos you rate, the better your matches become!',
-        type: 'coaching',
-      };
-    } else if (lowerMessage.includes('why') || lowerMessage.includes('important')) {
-      return {
-        message: 'Photo rating is crucial because it builds your taste profile! Every rating teaches our algorithm about your preferences. This helps us predict who you\'ll find attractive and who might find you attractive too. It\'s like training a personal matchmaker who gets to know your type better with each rating.',
-        type: 'analysis',
-      };
-    }
-  }
-
-  // Match related responses
-  if (lowerMessage.includes('match') || lowerMessage.includes('compatible')) {
-    return {
-      message: 'Matches are created using our advanced algorithm that considers your rating patterns, taste profile, and mutual attraction predictions. The more data we have about your preferences, the better we can predict compatibility. Would you like me to analyze your current matching patterns?',
-      type: 'analysis',
-    };
-  }
-
-  // Profile related responses
-  if (lowerMessage.includes('profile') || lowerMessage.includes('photo') && lowerMessage.includes('my')) {
-    return {
-      message: 'Your profile is your first impression! Use 4-6 high-quality photos that show your face clearly and represent different aspects of your life. Include at least one smiling photo and one full-body shot. Avoid group photos as your main picture. Would you like specific tips for your profile?',
-      type: 'coaching',
-    };
-  }
-
-  // Conversation related responses
-  if (lowerMessage.includes('conversation') || lowerMessage.includes('message') || lowerMessage.includes('talk')) {
-    return {
-      message: 'Great conversations start with genuine curiosity! Ask open-ended questions about their interests, share personal stories, and reference something specific from their profile. Avoid generic "hey" messages. Would you like me to suggest some conversation starters based on your matches?',
-      type: 'suggestion',
-    };
-  }
-
-  // Default response
-  return {
-    message: 'I\'m here to help with all aspects of your dating journey! I can assist with photo ranking strategies, profile optimization, understanding your matches, conversation tips, and analyzing your dating patterns. What specific area would you like to focus on?',
-    type: 'question',
-  };
-};
-
-// Get AI suggestions for photo ranking
-const getPhotoRankingSuggestions = async (
-  userId: Types.ObjectId,
-  sessionId: string,
-  currentPhotoId?: string,
-  ratingHistory?: any[]
-): Promise<{ suggestions: string[]; tips: string[]; encouragement: string }> => {
-  const user = await User.findById(userId);
-  if (!user) {
-    throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
-  }
-
-  const userRatings = await PhotoFeedback.find({ viewer_id: userId }).limit(100);
-  const ratingCount = userRatings.length;
-
-  const suggestions = [];
-  const tips = [];
-  let encouragement = '';
-
-  if (ratingCount < 10) {
-    suggestions.push('Rate more photos to improve your matches!');
-    suggestions.push('Try rating photos from different age groups');
-    tips.push('Focus on overall attractiveness rather than specific features');
-    tips.push('Be honest with your ratings - it helps the algorithm learn your preferences');
-    encouragement = 'Great start! Keep rating to unlock better matches.';
-  } else if (ratingCount < 50) {
-    suggestions.push('You\'re making good progress! Rate 10 more photos to unlock advanced matching');
-    suggestions.push('Try exploring photos from different locations');
-    tips.push('Consider what makes someone attractive to you beyond just looks');
-    tips.push('Your taste profile is starting to form - keep it up!');
-    encouragement = 'You\'re building a strong taste profile! Your matches are getting better.';
-  } else {
-    suggestions.push('Your taste profile is well-developed! Focus on quality ratings now');
-    suggestions.push('Try rating photos that challenge your usual preferences');
-    tips.push('You can now focus on refining your preferences');
-    tips.push('Your ratings are helping others find better matches too!');
-    encouragement = 'Excellent work! Your taste profile is helping create amazing matches.';
-  }
-
-  return { suggestions, tips, encouragement };
-};
-
-// Get personalized conversation starters
-const getConversationStarters = async (
-  userId: Types.ObjectId,
-  context?: string
-): Promise<{ starters: string[]; tips: string[] }> => {
-  const user = await User.findById(userId);
-  if (!user) {
-    throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
-  }
-
-  const starters = [
-    'What\'s the most interesting place you\'ve traveled to recently?',
-    'I noticed we both seem to enjoy [shared interest]. What got you into that?',
-    'Your photos suggest you\'re into [activity]. Any recommendations for a beginner?',
-    'What\'s been the highlight of your week so far?',
-    'I\'m curious about your thoughts on [current topic/trend].',
-  ];
-
-  const tips = [
-    'Reference something specific from their profile',
-    'Ask open-ended questions that invite storytelling',
-    'Share something about yourself to encourage reciprocity',
-    'Keep it light and positive for the first message',
-    'Show genuine curiosity about their interests',
-  ];
-
-  return { starters, tips };
-};
-
-// Get AI coaching tips
-const getCoachingTips = async (
-  userId: Types.ObjectId,
-  category: string,
-  userStats?: any
-): Promise<{ tips: string[]; insights: string[]; actionItems: string[] }> => {
-  const user = await User.findById(userId);
-  if (!user) {
-    throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
-  }
-
-  const tips = [];
-  const insights = [];
-  const actionItems = [];
-
-  switch (category) {
-    case 'profile_optimization':
-      tips.push('Use high-quality, recent photos that show your face clearly');
-      tips.push('Include photos that showcase your interests and lifestyle');
-      tips.push('Write a bio that\'s authentic and gives conversation starters');
-      insights.push('Profiles with 4-6 photos get 3x more matches');
-      insights.push('Smiling photos receive 14% more positive ratings');
-      actionItems.push('Add 2 more photos showing different aspects of your life');
-      actionItems.push('Update your bio to include a conversation starter');
-      break;
-
-    case 'matching_strategy':
-      tips.push('Be selective but not overly picky with your ratings');
-      tips.push('Rate consistently to help the algorithm learn your preferences');
-      tips.push('Consider personality compatibility, not just physical attraction');
-      insights.push('Users who rate 50+ photos see 40% better match quality');
-      insights.push('Balanced rating patterns lead to more mutual matches');
-      actionItems.push('Rate 10 more photos this week');
-      actionItems.push('Focus on overall compatibility when rating');
-      break;
-
-    case 'conversation_skills':
-      tips.push('Ask open-ended questions that invite detailed responses');
-      tips.push('Share personal stories to create emotional connection');
-      tips.push('Listen actively and respond to what they actually say');
-      insights.push('Conversations with questions get 60% more responses');
-      insights.push('Personal stories increase connection by 45%');
-      actionItems.push('Practice asking follow-up questions');
-      actionItems.push('Share one personal story in your next conversation');
-      break;
-
-    default:
-      tips.push('Stay authentic and true to yourself');
-      tips.push('Be patient - good matches take time');
-      tips.push('Focus on quality connections over quantity');
-      insights.push('Authentic profiles perform better long-term');
-      insights.push('Quality over quantity leads to better relationships');
-      actionItems.push('Review and update your profile monthly');
-      actionItems.push('Focus on meaningful conversations');
-  }
-
-  return { tips, insights, actionItems };
-};
-
-// Process user feedback on AI responses
-const processFeedback = async (
-  userId: Types.ObjectId,
-  sessionId: string,
-  messageId: string,
-  feedbackType: 'helpful' | 'not_helpful' | 'inappropriate',
-  rating?: number,
-  comment?: string
-): Promise<{ success: boolean; message: string }> => {
-  const message = chatMessages.find(
-    m => m._id?.toString() === messageId && 
-         m.session_id.toString() === sessionId &&
-         m.message_type === 'ai'
-  );
-
-  if (!message) {
-    throw new AppError(StatusCodes.NOT_FOUND, 'AI message not found');
-  }
-
-  message.feedback = {
-    type: feedbackType,
-    rating,
-    comment,
-  };
-
-  return {
-    success: true,
-    message: 'Feedback processed successfully. Thank you for helping us improve!',
-  };
-};
-
-// Get AI analysis of user's dating patterns
-const getDatingAnalysis = async (
-  userId: Types.ObjectId,
-  analysisType?: string
-): Promise<{ analysis: any; recommendations: string[]; insights: string[] }> => {
-  const user = await User.findById(userId);
-  if (!user) {
-    throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
-  }
-
-  const userRatings = await PhotoFeedback.find({ viewer_id: userId });
-  const receivedRatings = await PhotoFeedback.find({ candidate_id: userId });
-  const tasteProfile = await TasteProfile.findOne({ user_id: userId });
-  const matches = await Match.find({
-    $or: [{ user_a: userId }, { user_b: userId }]
+    match_data: nextMatch ? {
+      user_id: nextMatch.user._id,
+      user_name: nextMatch.user.firstName,
+      user_age: nextMatch.user.age,
+      match_score: nextMatch.matchScore,
+      common_interests: nextMatch.commonInterests,
+      distance: nextMatch.distance
+    } : undefined
   });
 
-  const analysis = {
-    rating_patterns: {
-      total_ratings_given: userRatings.length,
-      average_attractiveness_given: userRatings.reduce((sum, r) => sum + r.attractiveness, 0) / userRatings.length || 0,
-      would_date_percentage: (userRatings.filter(r => r.would_date).length / userRatings.length * 100) || 0,
-    },
-    attractiveness_score: {
-      total_ratings_received: receivedRatings.length,
-      average_attractiveness_received: receivedRatings.reduce((sum, r) => sum + r.attractiveness, 0) / receivedRatings.length || 0,
-      would_date_percentage_received: (receivedRatings.filter(r => r.would_date).length / receivedRatings.length * 100) || 0,
-    },
-    matching_performance: {
-      total_matches: matches.length,
-      mutual_matches: matches.filter(m => m.status === 'mutual_like').length,
-      match_success_rate: matches.length > 0 ? (matches.filter(m => m.status === 'mutual_like').length / matches.length * 100) : 0,
-    },
-    taste_profile_strength: tasteProfile?.confidence_score || 0,
+  const hasMoreMatches = await checkForMoreMatches(userId, session);
+
+  return {
+    message: responseMessage,
+    nextMatch,
+    hasMoreMatches
   };
-
-  const recommendations = [];
-  const insights = [];
-
-  if (analysis.rating_patterns.total_ratings_given < 50) {
-    recommendations.push('Rate more photos to improve your match quality');
-    insights.push('Users who rate 50+ photos see significantly better matches');
-  }
-
-  if (analysis.rating_patterns.would_date_percentage < 10) {
-    recommendations.push('Consider being more open-minded in your ratings');
-    insights.push('Very selective users may miss potential great matches');
-  } else if (analysis.rating_patterns.would_date_percentage > 80) {
-    recommendations.push('Try being more selective to improve match quality');
-    insights.push('Being too generous with ratings can dilute match quality');
-  }
-
-  if (analysis.attractiveness_score.average_attractiveness_received > 7) {
-    insights.push('You\'re receiving high attractiveness ratings - great profile!');
-  } else if (analysis.attractiveness_score.average_attractiveness_received < 5) {
-    recommendations.push('Consider updating your photos for better results');
-    insights.push('High-quality, recent photos significantly improve ratings');
-  }
-
-  if (analysis.matching_performance.match_success_rate < 20) {
-    recommendations.push('Focus on quality over quantity in your ratings');
-    insights.push('Better-matched preferences lead to higher mutual match rates');
-  }
-
-  return { analysis, recommendations, insights };
 };
 
+// Find best match for user
+const findBestMatch = async (userId: Types.ObjectId, session: any) => {
+  const user = await User.findById(userId);
+  if (!user) return null;
+
+  // Get users that current user has already seen or acted on
+  const passedUsers = await MatchAction.find({ user_id: userId }).distinct('target_user_id');
+  const allShownUsers = [...session.shown_users, ...passedUsers];
+
+  // Build match query based on user preferences
+  const matchQuery: any = {
+    _id: { $ne: userId, $nin: allShownUsers },
+    isDeleted: { $ne: true },
+    status: 'active'
+  };
+
+  // Filter by likeToMeet preferences
+  if (user.likeToMeet && user.likeToMeet.length > 0) {
+    matchQuery.gender = { $in: user.likeToMeet };
+  }
+
+  // Filter by age range (simple: ±5 years)
+  if (user.age) {
+    matchQuery.age = { 
+      $gte: Math.max(18, user.age - 5), 
+      $lte: user.age + 5 
+    };
+  }
+
+  // Find potential matches
+  const potentialMatches = await User.find(matchQuery).limit(20);
+  
+  if (potentialMatches.length === 0) return null;
+
+  // Calculate match scores
+  const scoredMatches = potentialMatches.map(match => {
+    const score = calculateMatchScore(user, match, session.user_preferences);
+    return {
+      user: match,
+      matchScore: score.score,
+      commonInterests: score.commonInterests,
+      reasons: score.reasons,
+      distance: score.distance
+    };
+  });
+
+  // Sort by score and return best match
+  scoredMatches.sort((a, b) => b.matchScore - a.matchScore);
+  return scoredMatches[0] || null;
+};
+
+// Calculate match compatibility score
+const calculateMatchScore = (user: any, candidate: any, preferences: string = '') => {
+  let score = 0;
+  const commonInterests: string[] = [];
+  const reasons: string[] = [];
+  let distance = 0;
+
+  // Age compatibility (max 20 points)
+  const ageDiff = Math.abs((user.age || 25) - (candidate.age || 25));
+  const ageScore = Math.max(0, 20 - ageDiff * 2);
+  score += ageScore;
+  if (ageDiff <= 3) reasons.push('Similar age');
+
+  // Interests matching (max 30 points)
+  const userInterests = [
+    ...(user.interests?.hobbies || []),
+    ...(user.interests?.entertainment || []),
+    ...(user.interests?.fitnessAndSports || [])
+  ];
+  const candidateInterests = [
+    ...(candidate.interests?.hobbies || []),
+    ...(candidate.interests?.entertainment || []),
+    ...(candidate.interests?.fitnessAndSports || [])
+  ];
+
+  userInterests.forEach(interest => {
+    if (candidateInterests.includes(interest)) {
+      commonInterests.push(interest);
+      score += 5;
+    }
+  });
+
+  if (commonInterests.length > 0) {
+    reasons.push(`Shared interests in ${commonInterests.slice(0, 2).join(' and ')}`);
+  }
+
+  // Education level compatibility (max 15 points)
+  if (user.eduJob?.educationLevel && candidate.eduJob?.educationLevel) {
+    const educationLevels = ["High School", "Diploma", "Bachelors", "Masters", "PhD"];
+    const userEduIndex = educationLevels.indexOf(user.eduJob.educationLevel);
+    const candidateEduIndex = educationLevels.indexOf(candidate.eduJob.educationLevel);
+    
+    if (Math.abs(userEduIndex - candidateEduIndex) <= 1) {
+      score += 15;
+      reasons.push('Compatible education level');
+    }
+  }
+
+  // Lifestyle compatibility (max 15 points)
+  let lifestyleMatches = 0;
+  if (user.lifestyle?.weekends && candidate.lifestyle?.weekends &&
+      user.lifestyle.weekends === candidate.lifestyle.weekends) {
+    lifestyleMatches += 5;
+  }
+  if (user.habits?.workout && candidate.habits?.workout &&
+      user.habits.workout === candidate.habits.workout) {
+    lifestyleMatches += 5;
+  }
+  if (user.lifestyle?.traveling && candidate.lifestyle?.traveling &&
+      user.lifestyle.traveling === candidate.lifestyle.traveling) {
+    lifestyleMatches += 5;
+  }
+  
+  score += lifestyleMatches;
+  if (lifestyleMatches >= 10) {
+    reasons.push('Similar lifestyle preferences');
+  }
+
+  // Location proximity (max 10 points) - if both have location
+  if (user.location && candidate.location && 
+      user.location.coordinates && candidate.location.coordinates) {
+    distance = calculateDistance(
+      user.location.coordinates[1], user.location.coordinates[0],
+      candidate.location.coordinates[1], candidate.location.coordinates[0]
+    );
+    
+    if (distance <= 10) {
+      score += 10;
+      reasons.push('Lives nearby');
+    } else if (distance <= 50) {
+      score += 5;
+    }
+  }
+
+  // User preferences text matching (max 10 points)
+  if (preferences) {
+    const prefKeywords = preferences.toLowerCase().split(/\s+/);
+    const candidateText = [
+      candidate.aboutMe || '',
+      ...(candidate.interests?.hobbies || []),
+      candidate.eduJob?.jobTitle || '',
+      candidate.religion || ''
+    ].join(' ').toLowerCase();
+
+    let prefMatches = 0;
+    prefKeywords.forEach(keyword => {
+      if (keyword.length > 2 && candidateText.includes(keyword)) {
+        prefMatches += 2;
+      }
+    });
+    
+    score += Math.min(prefMatches, 10);
+    if (prefMatches >= 4) {
+      reasons.push('Matches your preferences');
+    }
+  }
+
+  // Ensure score is between 0-100
+  score = Math.min(Math.max(score, 0), 100);
+
+  return {
+    score: Math.round(score),
+    commonInterests,
+    reasons,
+    distance: Math.round(distance * 10) / 10
+  };
+};
+
+// Check if there are more potential matches
+const checkForMoreMatches = async (userId: Types.ObjectId, session: any): Promise<boolean> => {
+  const user = await User.findById(userId);
+  if (!user) return false;
+
+  const passedUsers = await MatchAction.find({ user_id: userId }).distinct('target_user_id');
+  const allShownUsers = [...session.shown_users, ...passedUsers];
+
+  const matchQuery: any = {
+    _id: { $ne: userId, $nin: allShownUsers },
+    isDeleted: { $ne: true },
+    status: 'active'
+  };
+
+  if (user.likeToMeet && user.likeToMeet.length > 0) {
+    matchQuery.gender = { $in: user.likeToMeet };
+  }
+
+  const count = await User.countDocuments(matchQuery);
+  return count > 0;
+};
+
+// Generate time-based greeting
+const generateGreeting = (firstName: string): string => {
+  const hour = new Date().getHours();
+  let timeGreeting = '';
+  
+  if (hour < 12) {
+    timeGreeting = 'Good morning';
+  } else if (hour < 17) {
+    timeGreeting = 'Good afternoon';
+  } else {
+    timeGreeting = 'Good evening';
+  }
+
+  return `${timeGreeting} ${firstName}! I'm your AI matchmaker. How can I assist you today?`;
+};
+
+// Handle quick questions
+const handleQuickQuestions = async (message: string, user: any, session: any): Promise<string | null> => {
+  const lowerMessage = message.toLowerCase();
+
+  // Love compatibility questions
+  if (lowerMessage.includes('love compatibility') || lowerMessage.includes('compatibility')) {
+    return await getLoveCompatibilityAdvice(user);
+  }
+
+  // Date idea questions
+  if ((lowerMessage.includes('date idea') || lowerMessage.includes('romantic date')) || 
+      (lowerMessage.includes('date') && lowerMessage.includes('idea'))) {
+    return getDateIdeaBasedOnUser(user);
+  }
+
+  // Profile tips
+  if (lowerMessage.includes('profile tip') || lowerMessage.includes('improve profile')) {
+    return getProfileTips(user);
+  }
+
+  // Conversation starters
+  if (lowerMessage.includes('conversation starter') || 
+      (lowerMessage.includes('what to say') || lowerMessage.includes('first message'))) {
+    return getConversationStarterTips(user);
+  }
+
+  // Attraction tips
+  if (lowerMessage.includes('more attractive') || lowerMessage.includes('attraction tip')) {
+    return getAttractionTips(user);
+  }
+
+  // Relationship advice
+  if (lowerMessage.includes('relationship advice') || lowerMessage.includes('dating advice')) {
+    return getRelationshipAdvice(user);
+  }
+
+  // Confidence boost
+  if (lowerMessage.includes('confidence') || lowerMessage.includes('nervous') || 
+      lowerMessage.includes('shy')) {
+    return getConfidenceBoost(user);
+  }
+
+  // Red flags
+  if (lowerMessage.includes('red flag') || lowerMessage.includes('warning sign')) {
+    return getRedFlagAdvice();
+  }
+
+  // First date tips
+  if (lowerMessage.includes('first date') && lowerMessage.includes('tip')) {
+    return getFirstDateTips();
+  }
+
+  // Why no matches
+  if (lowerMessage.includes('no match') || lowerMessage.includes('not getting match')) {
+    return getNoMatchesAdvice(user);
+  }
+
+  return null; // Not a quick question
+};
+
+// Get love compatibility advice
+const getLoveCompatibilityAdvice = async (user: any): Promise<string> => {
+  const compatibilityFactors = [];
+  let score = 0;
+
+  // Analyze user's profile for compatibility factors
+  if (user.interests?.hobbies?.length > 0) {
+    compatibilityFactors.push(`Your hobbies (${user.interests.hobbies.slice(0, 2).join(', ')}) show you're interesting`);
+    score += 20;
+  }
+
+  if (user.eduJob?.educationLevel) {
+    compatibilityFactors.push(`Your education level shows intellectual compatibility`);
+    score += 15;
+  }
+
+  if (user.lifestyle?.weekends) {
+    compatibilityFactors.push(`Your weekend style helps match lifestyle preferences`);
+    score += 10;
+  }
+
+  if (user.aboutMe && user.aboutMe.length > 50) {
+    compatibilityFactors.push(`Your detailed bio helps others understand you better`);
+    score += 15;
+  }
+
+  if (user.image && user.image.length >= 3) {
+    compatibilityFactors.push(`Multiple photos show different sides of your personality`);
+    score += 20;
+  }
+
+  const compatibilityLevel = score >= 60 ? 'High' : score >= 40 ? 'Good' : 'Needs Improvement';
+
+  return `💕 **Your Love Compatibility Score: ${score}/80 (${compatibilityLevel})**
+
+**What makes you compatible:**
+${compatibilityFactors.map(factor => `• ${factor}`).join('\n')}
+
+**Tips to improve compatibility:**
+${score < 60 ? '• Add more photos showing your personality\n• Complete your bio with more details\n• Add more interests and hobbies' : '• You\'re doing great! Keep being authentic\n• Engage more with matches\n• Be open to different types of people'}
+
+Remember, true compatibility comes from shared values and genuine connection! 💫`;
+};
+
+// Get date ideas based on user profile
+const getDateIdeaBasedOnUser = (user: any): string => {
+  const interests = [
+    ...(user.interests?.hobbies || []),
+    ...(user.interests?.entertainment || []),
+    ...(user.interests?.fitnessAndSports || [])
+  ];
+
+  let dateIdeas = [];
+
+  // Personalized based on interests
+  if (interests.includes('travel') || interests.includes('adventure')) {
+    dateIdeas.push('🗺️ **Adventure Date**: Visit a local hiking trail or explore a new neighborhood together');
+  }
+
+  if (interests.includes('music') || interests.includes('concerts')) {
+    dateIdeas.push('🎵 **Music Date**: Live music venue, jazz bar, or even a fun karaoke night');
+  }
+
+  if (interests.includes('cooking') || interests.includes('food')) {
+    dateIdeas.push('🍳 **Culinary Date**: Cooking class together or food market tour');
+  }
+
+  if (interests.includes('art') || interests.includes('photography')) {
+    dateIdeas.push('🎨 **Creative Date**: Art gallery, photography walk, or pottery class');
+  }
+
+  if (interests.includes('fitness') || interests.includes('sports')) {
+    dateIdeas.push('🏃 **Active Date**: Mini golf, bowling, or a fun dance class');
+  }
+
+  // Default romantic ideas if no specific interests
+  if (dateIdeas.length === 0) {
+    dateIdeas = [
+      '☕ **Coffee Date**: Cozy café with board games or books',
+      '🌅 **Sunset Date**: Beach or rooftop view with light snacks',
+      '🎬 **Movie & Dinner**: Classic but choose a film you both want to see'
+    ];
+  }
+
+  // Add some universal backup ideas
+  dateIdeas.push('📚 **Bookstore Date**: Browse together, then discuss over coffee');
+  dateIdeas.push('🌳 **Park Picnic**: Simple, relaxed, and great for conversation');
+
+  return `🌹 **Perfect Date Ideas for You:**
+
+${dateIdeas.slice(0, 4).join('\n\n')}
+
+**Pro tip:** The best dates are where you can talk and get to know each other. Keep it light and fun! ✨`;
+};
+
+// Get profile improvement tips
+const getProfileTips = (user: any): string => {
+  const tips = [];
+  
+  if (!user.image || user.image.length < 3) {
+    tips.push('📸 Add 4-6 high-quality photos showing different aspects of your life');
+  }
+
+  if (!user.aboutMe || user.aboutMe.length < 50) {
+    tips.push('✍️ Write a more detailed bio (aim for 2-3 sentences about your interests)');
+  }
+
+  if (!user.interests || Object.keys(user.interests).length < 2) {
+    tips.push('🎯 Add more interests and hobbies to help others connect with you');
+  }
+
+  if (!user.eduJob?.jobTitle) {
+    tips.push('💼 Add your profession - it helps with conversation starters');
+  }
+
+  if (tips.length === 0) {
+    return `✅ **Your profile looks great!** 
+
+Keep these tips in mind:
+• Update photos regularly (every 3-4 months)
+• Keep your bio fresh and authentic
+• Be honest about your interests
+• Show your personality through your photos
+
+A complete, authentic profile gets 3x more matches! 🚀`;
+  }
+
+  return `🔧 **Profile Improvement Tips:**
+
+${tips.join('\n')}
+
+**Remember:** Authenticity attracts the right people! Show your true self. 💫`;
+};
+
+// Get conversation starter tips
+const getConversationStarterTips = (user: any): string => {
+  return `💬 **Great Conversation Starters:**
+
+**Based on profiles:**
+• "I noticed we both love [shared interest]. How did you get into that?"
+• "Your photo at [location] looks amazing! What's the story behind it?"
+• "I see you're into [hobby]. Any recommendations for a beginner?"
+
+**Universal starters:**
+• "What's been the highlight of your week so far?"
+• "If you could travel anywhere right now, where would you go?"
+• "What's your idea of a perfect weekend?"
+
+**Pro tips:**
+✅ Ask open-ended questions
+✅ Reference something specific from their profile
+✅ Share something about yourself too
+❌ Avoid generic "hey" or "how are you"
+
+Good conversation flows both ways! 🌊`;
+};
+
+// Get attraction tips
+const getAttractionTips = (user: any): string => {
+  return `✨ **Attraction Tips That Actually Work:**
+
+**Photo Tips:**
+• Genuine smile (most important!)
+• Good lighting (natural light is best)
+• Show your hobbies and lifestyle
+• Include at least one full-body photo
+
+**Profile Tips:**
+• Be authentic, not perfect
+• Show confidence, not arrogance
+• Mention specific interests, not generic ones
+• Use humor if it comes naturally
+
+**Messaging Tips:**
+• Be genuinely interested in them
+• Ask thoughtful questions
+• Show your personality
+• Respond thoughtfully, not instantly always
+
+**Remember:** Confidence is attractive, but kindness is magnetic! The right person will appreciate the real you. 💖`;
+};
+
+// Get relationship advice
+const getRelationshipAdvice = (user: any): string => {
+  return `💕 **Dating & Relationship Wisdom:**
+
+**Early Dating:**
+• Take it slow - good things develop naturally
+• Be yourself from day one
+• Pay attention to how they treat others
+• Trust your gut feelings
+
+**Building Connection:**
+• Listen actively, don't just wait to speak
+• Share experiences together
+• Be vulnerable gradually
+• Maintain your own life and interests
+
+**Green Flags to Look For:**
+✅ Consistent communication
+✅ Respect for your boundaries
+✅ Similar values and life goals
+✅ Makes effort to understand you
+
+**Remember:** The right relationship should feel easy and natural, not like constant work. You deserve someone who chooses you every day! 🌟`;
+};
+
+// Get confidence boost
+const getConfidenceBoost = (user: any): string => {
+  const positives = [];
+  
+  if (user.interests?.hobbies?.length > 0) {
+    positives.push(`You have interesting hobbies like ${user.interests.hobbies[0]}`);
+  }
+  
+  if (user.eduJob?.educationLevel) {
+    positives.push('You\'re educated and ambitious');
+  }
+  
+  if (user.aboutMe) {
+    positives.push('You took time to write about yourself');
+  }
+
+  return `💪 **Confidence Boost for ${user.firstName}:**
+
+**Remember these truths about you:**
+${positives.length > 0 ? positives.map(p => `• ${p}`).join('\n') : '• You\'re taking steps to find love - that takes courage!'}
+• You deserve genuine love and connection
+• The right person will appreciate your authentic self
+• Every conversation is practice, not pressure
+
+**Confidence Building Tips:**
+🔸 Focus on what you bring to a relationship
+🔸 Remember past successes and compliments
+🔸 Practice self-care and do things you enjoy
+🔸 Surround yourself with supportive people
+
+You're worthy of love exactly as you are! Dating is about finding someone who sees your value. 🌟`;
+};
+
+// Get red flag advice
+const getRedFlagAdvice = (): string => {
+  return `🚩 **Important Red Flags to Watch For:**
+
+**Early Warning Signs:**
+• Pushes for personal info or meetings too quickly
+• Inconsistent stories or evasive about basic questions
+• Only available at odd hours (might be in another relationship)
+• Asks for money, gifts, or personal favors early on
+
+**Communication Red Flags:**
+• Only wants to text, avoids calls or video chats
+• Gets angry or manipulative when you set boundaries
+• Love-bombs (excessive compliments/promises too early)
+• Makes you feel like you're "walking on eggshells"
+
+**Dating Red Flags:**
+• Rude to service staff or others
+• Talks negatively about all their exes
+• Pressures you physically or emotionally
+• Tries to isolate you from friends/family
+
+**Trust your instincts!** If something feels off, it probably is. You deserve respect and kindness from day one. 💖`;
+};
+
+// Get first date tips
+const getFirstDateTips = (): string => {
+  return `🥂 **First Date Success Tips:**
+
+**Before the Date:**
+• Choose a public place for safety
+• Pick something that allows conversation
+• Dress comfortably but appropriately
+• Arrive on time (not too early, not late)
+
+**During the Date:**
+• Put your phone away
+• Ask open-ended questions
+• Listen actively and show genuine interest
+• Share appropriately about yourself
+• Be present in the moment
+
+**Topics to Explore:**
+✅ Travel experiences and dreams
+✅ Hobbies and passions
+✅ Family and friends (generally)
+✅ Fun life experiences
+
+**Topics to Avoid:**
+❌ Ex relationships in detail
+❌ Heavy personal problems
+❌ Money or financial issues
+❌ Future relationship expectations
+
+**Remember:** First dates are about seeing if there's mutual interest and compatibility. Have fun and be yourself! ✨`;
+};
+
+// Get advice for users not getting matches
+const getNoMatchesAdvice = (user: any): string => {
+  const suggestions = [];
+  
+  if (!user.image || user.image.length < 3) {
+    suggestions.push('Add more high-quality photos (aim for 4-6)');
+  }
+  
+  if (!user.aboutMe || user.aboutMe.length < 30) {
+    suggestions.push('Write a more engaging bio that shows your personality');
+  }
+  
+  if (!user.likeToMeet || user.likeToMeet.length === 0) {
+    suggestions.push('Make sure your preferences aren\'t too restrictive');
+  }
+
+  return `🎯 **Why You Might Not Be Getting Matches:**
+
+**Common Issues:**
+${suggestions.length > 0 ? suggestions.map(s => `• ${s}`).join('\n') : '• Your profile might need small adjustments'}
+• Photos might not be showing your best self
+• Bio might be too short or generic
+• Preferences might be too narrow
+
+**Quick Fixes:**
+✅ Use recent, clear photos with good lighting
+✅ Show variety - face shots, full body, doing activities
+✅ Write a bio that gives conversation starters
+✅ Be active on the app - engagement matters
+✅ Consider expanding your age or distance range
+
+**Pro Tip:** Quality over quantity! It's better to get fewer matches with people genuinely interested in you. Stay patient and authentic! 💫`;
+};
+
+// Get list of quick questions for frontend
+const getQuickQuestions = (): string[] => {
+  return [
+    "What's my love compatibility?",
+    "Give me a romantic date idea!",
+    "How can I improve my profile?",
+    "What are good conversation starters?",
+    "How to be more attractive?",
+    "Give me dating advice",
+    "I'm feeling nervous about dating",
+    "What are dating red flags?",
+    "First date tips please",
+    "Why am I not getting matches?"
+  ];
+};
+
+// Calculate distance between two points (Haversine formula)
+const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+  const R = 6371; // Earth's radius in kilometers
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    Math.sin(dLon/2) * Math.sin(dLon/2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  return R * c;
+};
+
+
 export const AIChatService = {
-  startChatSession,
-  sendMessage,
-  getChatHistory,
-  getChatSessions,
-  endChatSession,
-  handleUserAction, // New method for handling Interest/Pass actions
-  getPhotoRankingSuggestions,
-  getConversationStarters,
-  getCoachingTips,
-  processFeedback,
-  getDatingAnalysis,
+  getMatchmaking,
+  handleAction,
 };
