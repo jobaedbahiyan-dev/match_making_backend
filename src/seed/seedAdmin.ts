@@ -4,7 +4,7 @@ import config from '../config';
 import { USER_ROLES } from '../enums/user';
 import { logger } from '../shared/logger';
 import colors from 'colors';
-import bcrypt from 'bcrypt';
+
 
 const usersData = [
      {
@@ -25,11 +25,7 @@ const usersData = [
      },
 ];
 
-// Function to hash passwords
-const hashPassword = async (password: string) => {
-     const salt = await bcrypt.hash(password, Number(config.bcrypt_salt_rounds));
-     return await bcrypt.hash(password, salt);
-};
+
 
 // Function to seed users
 const seedUsers = async () => {

@@ -3,9 +3,11 @@ import AppError from '../../../errors/AppError';
 import { IUser } from '../user/user.interface';
 import { User } from '../user/user.model';
 import { USER_ROLES } from '../../../enums/user';
+import { hashPassword } from '../../../seed/seedAdmin';
 
 const createAdminToDB = async (payload: IUser): Promise<IUser> => {
      payload.role = USER_ROLES.ADMIN;
+     payload.password = await hashPassword(payload.password as string);
      const createAdmin: any = await User.create(payload);
      if (!createAdmin) {
           throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to create Admin');
