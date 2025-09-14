@@ -11,5 +11,8 @@ export enum FOLDER_NAMES {
      VIDEO = 'video',
      DOCUMENT = 'document',
      THUMBNAIL = 'thumbnail',
+     PERSONALITY_IMAGE = 'personalityImage',
+     BODY_IMAGE = 'bodyImage',
+     HEAD_SHOT_IMAGE = 'headShotImage',
      OTHERS = 'others',
 }

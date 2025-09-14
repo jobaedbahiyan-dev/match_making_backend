@@ -28,6 +28,15 @@ const fileUploadHandler = () => {
                     case 'image':
                          uploadDir = path.join(baseUploadDir, 'image');
                          break;
+                    case 'personalityImage':
+                         uploadDir = path.join(baseUploadDir, 'personalityImage');
+                         break;
+                    case 'bodyImage':
+                         uploadDir = path.join(baseUploadDir, 'bodyImage');
+                         break;
+                    case 'headShotImage':
+                         uploadDir = path.join(baseUploadDir, 'headShotImage');
+                         break;
                     case 'images':
                          uploadDir = path.join(baseUploadDir, 'images');
                          break;
@@ -76,6 +85,9 @@ const fileUploadHandler = () => {
      const filterFilter = (req: Request, file: any, cb: FileFilterCallback) => {
           if (
                file.fieldname === 'image' ||
+               file.fieldname === 'personalityImage' ||
+               file.fieldname === 'bodyImage' ||
+               file.fieldname === 'headShotImage' ||
                file.fieldname === 'images' ||
                file.fieldname === 'thumbnail' || // Added the 'thumbnail' field here
                file.fieldname === 'logo' ||
@@ -158,6 +170,9 @@ const fileUploadHandler = () => {
           fileFilter: filterFilter,
      }).fields([
           { name: 'image', maxCount: 10 },
+          { name: 'personalityImage', maxCount: 10 },
+          { name: 'bodyImage', maxCount: 10 },
+          { name: 'headShotImage', maxCount: 10 },
           { name: 'images', maxCount: 10 },
           { name: 'thumbnail', maxCount: 5 }, // Added this line for thumbnail
           { name: 'logo', maxCount: 5 },

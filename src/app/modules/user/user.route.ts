@@ -7,6 +7,7 @@ import fileUploadHandler from '../../middleware/fileUploadHandler';
 import validateRequest from '../../middleware/validateRequest';
 import parseFileData from '../../middleware/parseFileData';
 import { FOLDER_NAMES } from '../../../enums/files';
+import parseMultipleFileData from '../../middleware/parseMultipleFiledata';
 const router = express.Router();
 
 router
@@ -22,7 +23,19 @@ router
 
 router.route('/').post(validateRequest(UserValidation.createUserZodSchema), UserController.createUser);
 // Complete profile (requires authentication)
-router.post('/complete-profile', auth(USER_ROLES.USER), validateRequest(UserValidation.createUserZodSchema), UserController.completeProfile);
+router.post(
+     '/complete-profile',
+     auth(USER_ROLES.USER),
+     fileUploadHandler(),
+     parseFileData(
+          { fieldName: FOLDER_NAMES.IMAGE, forceMultiple: true },
+          { fieldName: FOLDER_NAMES.PERSONALITY_IMAGE, forceSingle: true },
+          { fieldName: FOLDER_NAMES.BODY_IMAGE, forceSingle: true },
+          { fieldName: FOLDER_NAMES.HEAD_SHOT_IMAGE, forceSingle: true },
+     ),
+     validateRequest(UserValidation.createUserZodSchema),
+     UserController.completeProfile
+);
 // User update routes
 router.route('/update-details').patch(
      auth(USER_ROLES.USER, USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN),
