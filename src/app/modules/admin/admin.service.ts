@@ -9,7 +9,7 @@ const createAdminToDB = async (payload: IUser): Promise<IUser> => {
           throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to create Admin');
      }
      if (createAdmin) {
-          await User.findByIdAndUpdate({ _id: createAdmin?._id }, { verified: true }, { new: true });
+          await User.findByIdAndUpdate({ _id: createAdmin?._id }, { isVerified: true }, { new: true });
      }
      return createAdmin;
 };
