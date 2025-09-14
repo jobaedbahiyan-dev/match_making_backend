@@ -41,37 +41,7 @@ const createUserToDB = async (payload: IUser): Promise<IUser> => {
 
 
 
-// create Admin
-const createAdminToDB = async (payload: Partial<IUser>): Promise<IUser> => {
-     //set role
-     payload.role = USER_ROLES.ADMIN;
-     const createAdmin = await User.create(payload);
-     if (!createAdmin) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to create admin');
-     }
 
-     //send email
-     const otp = generateOTP(4);
-     const values = {
-          name: `${createAdmin.firstName} ${createAdmin.lastName}`,
-          otp: otp,
-          email: createAdmin.email!,
-     };
-     const createAccountTemplate = emailTemplate.createAccount(values);
-     emailHelper.sendEmail(createAccountTemplate);
-
-     //save to DB
-     const authentication = {
-          oneTimeCode: otp,
-          expireAt: new Date(Date.now() + 3 * 60000),
-     };
-     await User.findOneAndUpdate(
-          { _id: createAdmin._id },
-          { $set: { authentication } }
-     );
-
-     return createAdmin;
-};
 
 // get user profile
 const getUserProfileFromDB = async (user: JwtPayload): Promise<Partial<IUser>> => {
@@ -528,7 +498,6 @@ export const UserService = {
      getUserProfileFromDB,
      updateProfileToDB,
      completeProfileToDB,
-     createAdminToDB,
      deleteUser,
      verifyUserPassword,
      // New search and management methods

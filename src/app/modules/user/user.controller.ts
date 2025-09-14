@@ -61,17 +61,6 @@ const updateUserLocation = catchAsync(async (req, res) => {
 });
 
 
-const createAdmin = catchAsync(async (req, res) => {
-     const { ...userData } = req.body;
-     const result = await UserService.createAdminToDB(userData);
-     sendResponse(res, {
-          success: true,
-          statusCode: StatusCodes.OK,
-          message: 'Admin created successfully',
-          data: result,
-     });
-});
-
 const getUserProfile = catchAsync(async (req, res) => {
      const user: any = req.user;
      const result = await UserService.getUserProfileFromDB(user);
@@ -364,7 +353,6 @@ export const UserController = {
      createUser,
      getUserProfile,
      updateProfile,
-     createAdmin,
      deleteProfile,
      completeProfile,
      // New search and management methods

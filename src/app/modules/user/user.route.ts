@@ -7,7 +7,6 @@ import fileUploadHandler from '../../middleware/fileUploadHandler';
 import validateRequest from '../../middleware/validateRequest';
 import parseFileData from '../../middleware/parseFileData';
 import { FOLDER_NAMES } from '../../../enums/files';
-import parseMultipleFileData from '../../middleware/parseMultipleFiledata';
 const router = express.Router();
 
 router
@@ -16,7 +15,12 @@ router
      .patch(
           auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN, USER_ROLES.USER),
           fileUploadHandler(),
-          parseFileData(FOLDER_NAMES.IMAGE),
+          parseFileData(
+               { fieldName: FOLDER_NAMES.IMAGE, forceMultiple: true },
+               { fieldName: FOLDER_NAMES.PERSONALITY_IMAGE, forceSingle: true },
+               { fieldName: FOLDER_NAMES.BODY_IMAGE, forceSingle: true },
+               { fieldName: FOLDER_NAMES.HEAD_SHOT_IMAGE, forceSingle: true },
+          ),
           validateRequest(UserValidation.updateUserZodSchema),
           UserController.updateProfile,
      );
@@ -48,12 +52,7 @@ router.route('/update-location').patch(
      validateRequest(UserValidation.updateLocationZodSchema),
      UserController.updateUserLocation
 );
-// Admin routes for user management
-router.route('/admin').post(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     validateRequest(UserValidation.createUserZodSchema),
-     UserController.createAdmin
-);
+
 // User search and management routes
 router.route('/find/id/:id').get(
      auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
