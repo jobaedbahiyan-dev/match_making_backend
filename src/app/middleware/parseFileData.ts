@@ -3,8 +3,8 @@ import { getSingleFilePath, getMultipleFilesPath, IFolderName } from '../../shar
 
 interface FileFieldConfig {
      fieldName: IFolderName;
-     forceMultiple?: boolean; // Force multiple file processing
-     forceSingle?: boolean;   // Force single file processing
+     forceMultiple?: boolean; 
+     forceSingle?: boolean;
 }
 
 type FieldInput = IFolderName | FileFieldConfig;
@@ -14,8 +14,6 @@ const parseFileData = (...fields: FieldInput[]) => {
           try {
                const fileData: Record<string, string | string[] | null> = {};
                let fieldsToProcess: FileFieldConfig[] = [];
-
-               // Normalize input to FileFieldConfig array
                fields.forEach(field => {
                     if (typeof field === 'string') {
                          fieldsToProcess.push({ fieldName: field });
@@ -26,23 +24,16 @@ const parseFileData = (...fields: FieldInput[]) => {
 
                fieldsToProcess.forEach(({ fieldName, forceMultiple, forceSingle }) => {
                     try {
-                         // Check if files exist for this field - with proper type checking
                          if (!req.files) {
                               fileData[fieldName] = null;
                               console.log(`No files found for field: ${fieldName}`);
                               return;
                          }
-
-                         // Handle both File[] and {[fieldname: string]: File[]} cases
                          let filesForField: Express.Multer.File[] | undefined;
 
                          if (Array.isArray(req.files)) {
-                              // If req.files is File[], we can't access by fieldName
-                              // This case usually happens with upload.array() middleware
                               filesForField = req.files;
                          } else {
-                              // If req.files is {[fieldname: string]: File[]}
-                              // This case happens with upload.fields() middleware
                               filesForField = req.files[fieldName];
                          }
 
@@ -51,10 +42,7 @@ const parseFileData = (...fields: FieldInput[]) => {
                               console.log(`No files found for field: ${fieldName}`);
                               return;
                          }
-
-                         // Check force options first
                          if (forceSingle) {
-                              // Force single file processing
                               try {
                                    const filePath = getSingleFilePath(req.files, fieldName);
                                    fileData[fieldName] = filePath || null;
@@ -64,7 +52,6 @@ const parseFileData = (...fields: FieldInput[]) => {
                                    console.log(`Error in forced single file processing for field: ${fieldName}`);
                               }
                          } else if (forceMultiple) {
-                              // Force multiple file processing
                               try {
                                    const filePaths = getMultipleFilesPath(req.files, fieldName);
                                    fileData[fieldName] = filePaths || null;
@@ -74,8 +61,6 @@ const parseFileData = (...fields: FieldInput[]) => {
                                    console.log(`Error in forced multiple file processing for field: ${fieldName}`);
                               }
                          } else {
-                              // Auto-detect: if it's an array with multiple files, use getMultipleFilesPath
-                              // if it's single file or array with one file, use getSingleFilePath
                               if (Array.isArray(filesForField) && filesForField.length > 1) {
                                    // Multiple files detected
                                    try {
