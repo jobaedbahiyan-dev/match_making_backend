@@ -94,3 +94,19 @@ Sun Sep 14 2025 15:21:2 [SERVER-NAME] info: [46m♻️  Application listening o
 Sun Sep 14 2025 15:21:2 [SERVER-NAME] error: [31m💥 Error seeding users: 💥[39m hashPassword is not defined
 Sun Sep 14 2025 15:21:2 [SERVER-NAME] info: [32m🎉 --------------> Database seeding completed <--------------- 🎉[39m
 Sun Sep 14 2025 15:21:2 [SERVER-NAME] warn: [33mMongoDB disconnected. Attempting to reconnect...[39m
+Sun Sep 14 2025 15:21:49 [SERVER-NAME] info: [36m🎨 --------------> Database seeding start <--------------- 🎨[39m
+Sun Sep 14 2025 15:21:49 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 14 2025 15:21:49 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 14 2025 15:21:49 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 14 2025 15:21:49 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 14 2025 15:21:49 [SERVER-NAME] info: [32m✨ --------------> Users seeded successfully <-------------- ✨[39m
+Sun Sep 14 2025 15:21:49 [SERVER-NAME] info: [32m🎉 --------------> Database seeding completed <--------------- 🎉[39m
+Sun Sep 14 2025 15:21:49 [SERVER-NAME] warn: [33mMongoDB disconnected. Attempting to reconnect...[39m
+Sun Sep 14 2025 15:21:59 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 14 2025 15:22:0 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 14 2025 15:22:0 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 14 2025 15:22:0 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 14 2025 15:22:3 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 14 2025 15:22:3 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 14 2025 15:22:3 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 14 2025 15:22:3 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m

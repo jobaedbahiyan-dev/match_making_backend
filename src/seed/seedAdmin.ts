@@ -4,6 +4,7 @@ import config from '../config';
 import { USER_ROLES } from '../enums/user';
 import { logger } from '../shared/logger';
 import colors from 'colors';
+import { hashPassword } from '../utils/hashPassword';
 
 
 const usersData = [

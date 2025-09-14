@@ -3,7 +3,7 @@ import AppError from '../../../errors/AppError';
 import { IUser } from '../user/user.interface';
 import { User } from '../user/user.model';
 import { USER_ROLES } from '../../../enums/user';
-import { hashPassword } from '../../../seed/seedAdmin';
+import { hashPassword } from '../../../utils/hashPassword';
 
 const createAdminToDB = async (payload: IUser): Promise<IUser> => {
      payload.role = USER_ROLES.ADMIN;
