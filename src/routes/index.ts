@@ -8,6 +8,7 @@ import { AIChatRoutes } from '../app/modules/ai-chat/ai-chat.route';
 import { MatchRouter } from '../app/modules/matching/matching.routes';
 import { ChatRoutes } from '../app/modules/chat/chat.route';
 import { MessageRoutes } from '../app/modules/message/message.route';
+import { AdminRoutes } from '../app/modules/admin/admin.route';
 
 const router = express.Router();
 const routes = [
@@ -47,7 +48,11 @@ const routes = [
      {
           path: '/messages',
           route: MessageRoutes,
-     }
+     },
+     {
+          path: '/admins',
+          route: AdminRoutes,
+     },
 ];
 
 routes.forEach((element) => {
