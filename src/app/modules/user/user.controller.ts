@@ -5,7 +5,7 @@ import { UserService } from './user.service';
 import config from '../../../config';
 import bcrypt from 'bcrypt';
 import { USER_ROLES } from '../../../enums/user';
-import auth from '../../middleware/auth';
+
 
 const createUser = catchAsync(async (req, res) => {
      const { ...userData } = req.body;
@@ -36,12 +36,12 @@ const updateUserDetails = catchAsync(async (req, res) => {
 const completeProfile = catchAsync(async (req, res) => {
      const { id } = req.user as { id: string };
      console.log(req.body, "request body to update account");
-     // const result = await UserService.completeProfileToDB(id, req.body);
+     const result = await UserService.completeProfileToDB(id, req.body);
      sendResponse(res, {
           statusCode: StatusCodes.OK,
           success: true,
           message: 'Profile completed successfully',
-          // data: result,
+          data: result,
      });
 });
 // Update user location coordinates
