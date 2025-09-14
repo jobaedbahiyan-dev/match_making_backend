@@ -129,3 +129,31 @@ Sun Sep 14 2025 15:28:46 [SERVER-NAME] info: [32mConfig validation successful.
 Sun Sep 14 2025 15:28:46 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
 Sun Sep 14 2025 15:28:46 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
 Sun Sep 14 2025 15:28:46 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 14 2025 15:29:47 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/admins/get-admin 200 - 15.296 ms
+Sun Sep 14 2025 15:30:4 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 14 2025 15:30:4 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 14 2025 15:30:4 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 14 2025 15:30:4 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 14 2025 15:30:5 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/admins/get-admin 200 - 26.147 ms
+Sun Sep 14 2025 15:30:50 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 14 2025 15:30:50 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 14 2025 15:30:50 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 14 2025 15:30:50 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 14 2025 15:30:52 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/admins/get-admin 200 - 25.786 ms
+Sun Sep 14 2025 15:31:21 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 14 2025 15:31:21 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 14 2025 15:31:21 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 14 2025 15:31:21 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 14 2025 15:31:25 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/admins/get-admin 200 - 22.886 ms
+Sun Sep 14 2025 15:31:25 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/admins/get-admin 200 - 6.460 ms
+Sun Sep 14 2025 15:31:26 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/admins/get-admin 200 - 4.042 ms
+Sun Sep 14 2025 15:31:50 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 14 2025 15:31:50 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 14 2025 15:31:50 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 14 2025 15:31:50 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 14 2025 15:31:53 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Sep 14 2025 15:31:53 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Sep 14 2025 15:31:53 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Sep 14 2025 15:31:53 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Sep 14 2025 15:46:3 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/admins/get-admin 200 - 36.787 ms
+Sun Sep 14 2025 15:46:51 [SERVER-NAME] info: 10.10.7.62 - DELETE /api/v1/admins/68c68a6a6ada362c9a267755 200 - 12.471 ms

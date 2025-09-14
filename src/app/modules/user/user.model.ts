@@ -189,6 +189,7 @@ const userSchema = new Schema<IUser, UserModel>(
           address: {
                type: String,
                required: false,
+               default: '',
           },
           traitsOtherText: {
                type: String,
