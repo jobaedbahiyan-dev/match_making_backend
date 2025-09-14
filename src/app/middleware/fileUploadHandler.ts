@@ -6,185 +6,186 @@ import path from 'path';
 import AppError from '../../errors/AppError';
 import getUploadDirectory from '../../utils/getUploadDirectory';
 
-const fileUploadHandler = () => {
+// File type configurations
+interface FileTypeConfig {
+     mimeTypes: string[];
+     errorMessage: string;
+}
+
+const FILE_TYPES: Record<string, FileTypeConfig> = {
+     image: {
+          mimeTypes: [
+               'image/png',
+               'image/jpg', 
+               'image/jpeg',
+               'image/svg',
+               'image/webp',
+               'image/svg+xml',
+               'application/octet-stream'
+          ],
+          errorMessage: 'Only .jpeg, .png, .jpg .svg .webp .octet-stream .svg+xml file supported'
+     },
+     audio: {
+          mimeTypes: [
+               'audio/mpeg',
+               'audio/mp3',
+               'audio/wav',
+               'audio/ogg',
+               'audio/webm'
+          ],
+          errorMessage: 'Only .mp3, .wav, .ogg, .webm audio files are supported'
+     },
+     video: {
+          mimeTypes: [
+               'video/mp4',
+               'video/webm',
+               'video/quicktime',
+               'video/x-msvideo',
+               'video/x-matroska',
+               'video/mpeg'
+          ],
+          errorMessage: 'Only .mp4, .webm, .mov, .avi, .mkv, .mpeg video files are supported'
+     },
+     document: {
+          mimeTypes: [
+               'application/pdf',
+               'application/msword',
+               'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+               'application/vnd.ms-excel',
+               'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+               'application/vnd.ms-powerpoint',
+               'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+               'text/plain',
+               'application/rtf',
+               'application/zip',
+               'application/x-7z-compressed',
+               'application/x-rar-compressed'
+          ],
+          errorMessage: 'Only PDF, Word, Excel, PowerPoint, text, RTF, zip, 7z, and rar files are supported'
+     }
+};
+
+// Field configurations - Add new fields here easily!
+interface FieldConfig {
+     fieldName: string;
+     folderName: string;
+     fileType: keyof typeof FILE_TYPES;
+     maxCount: number;
+}
+
+const FIELD_CONFIGS: FieldConfig[] = [
+     // Image fields
+     { fieldName: 'image', folderName: 'image', fileType: 'image', maxCount: 10 },
+     { fieldName: 'personalityImage', folderName: 'personalityImage', fileType: 'image', maxCount: 10 },
+     { fieldName: 'bodyImage', folderName: 'bodyImage', fileType: 'image', maxCount: 10 },
+     { fieldName: 'headShotImage', folderName: 'headShotImage', fileType: 'image', maxCount: 10 },
+     { fieldName: 'images', folderName: 'images', fileType: 'image', maxCount: 10 },
+     { fieldName: 'thumbnail', folderName: 'thumbnail', fileType: 'image', maxCount: 5 },
+     { fieldName: 'logo', folderName: 'logo', fileType: 'image', maxCount: 5 },
+     { fieldName: 'banner', folderName: 'banner', fileType: 'image', maxCount: 5 },
+     { fieldName: 'permits', folderName: 'permits', fileType: 'image', maxCount: 1 },
+     { fieldName: 'insurance', folderName: 'insurance', fileType: 'image', maxCount: 1 },
+     { fieldName: 'driverLicense', folderName: 'driverLicense', fileType: 'image', maxCount: 1 },
+     
+     // Media fields
+     { fieldName: 'audio', folderName: 'audio', fileType: 'audio', maxCount: 5 },
+     { fieldName: 'video', folderName: 'video', fileType: 'video', maxCount: 5 },
+     
+     // Document fields  
+     { fieldName: 'document', folderName: 'document', fileType: 'document', maxCount: 10 },
+];
+
+const fileUploadHandler = (customFields?: FieldConfig[]) => {
+     // Use custom fields if provided, otherwise use default
+     const fieldsToUse = customFields || FIELD_CONFIGS;
+     
      // Create upload folder
      const baseUploadDir = getUploadDirectory();
      if (!fs.existsSync(baseUploadDir)) {
-          fs.mkdirSync(baseUploadDir);
+          fs.mkdirSync(baseUploadDir, { recursive: true });
      }
 
-     // Folder create for different file types
+     // Helper function to create directories
      const createDir = (dirPath: string) => {
           if (!fs.existsSync(dirPath)) {
-               fs.mkdirSync(dirPath);
+               fs.mkdirSync(dirPath, { recursive: true });
           }
      };
 
-     // Create filename
+     // Create a map for quick lookup
+     const fieldConfigMap = new Map(
+          fieldsToUse.map(config => [config.fieldName, config])
+     );
+
      const storage = multer.diskStorage({
           destination: (req, file, cb) => {
+               const fieldConfig = fieldConfigMap.get(file.fieldname);
+               
                let uploadDir;
-               switch (file.fieldname) {
-                    case 'image':
-                         uploadDir = path.join(baseUploadDir, 'image');
-                         break;
-                    case 'personalityImage':
-                         uploadDir = path.join(baseUploadDir, 'personalityImage');
-                         break;
-                    case 'bodyImage':
-                         uploadDir = path.join(baseUploadDir, 'bodyImage');
-                         break;
-                    case 'headShotImage':
-                         uploadDir = path.join(baseUploadDir, 'headShotImage');
-                         break;
-                    case 'images':
-                         uploadDir = path.join(baseUploadDir, 'images');
-                         break;
-                    case 'thumbnail':
-                         uploadDir = path.join(baseUploadDir, 'thumbnail');
-                         break;
-                    case 'banner':
-                         uploadDir = path.join(baseUploadDir, 'banner');
-                         break;
-                    case 'permits':
-                         uploadDir = path.join(baseUploadDir, 'permits');
-                         break;
-                    case 'insurance':
-                         uploadDir = path.join(baseUploadDir, 'insurance');
-                         break;
-                    case 'driverLicense':
-                         uploadDir = path.join(baseUploadDir, 'driverLicense');
-                         break;
-                    case 'logo':
-                         uploadDir = path.join(baseUploadDir, 'logo');
-                         break;
-                    case 'audio':
-                         uploadDir = path.join(baseUploadDir, 'audio');
-                         break;
-                    case 'video':
-                         uploadDir = path.join(baseUploadDir, 'video');
-                         break;
-                    case 'document':
-                         uploadDir = path.join(baseUploadDir, 'document');
-                         break;
-                    default:
-                         uploadDir = path.join(baseUploadDir, 'others');
+               if (fieldConfig) {
+                    uploadDir = path.join(baseUploadDir, fieldConfig.folderName);
+               } else {
+                    // Fallback for unknown fields
+                    uploadDir = path.join(baseUploadDir, 'others');
                }
+               
                createDir(uploadDir);
                cb(null, uploadDir);
           },
 
           filename: (req, file, cb) => {
                const fileExt = path.extname(file.originalname);
-               const fileName = file.originalname.replace(fileExt, '').toLowerCase().split(' ').join('-') + '-' + Date.now();
+               const fileName = file.originalname
+                    .replace(fileExt, '')
+                    .toLowerCase()
+                    .split(' ')
+                    .join('-') + '-' + Date.now();
                cb(null, fileName + fileExt);
           },
      });
 
-     // File filter
-     const filterFilter = (req: Request, file: any, cb: FileFilterCallback) => {
-          if (
-               file.fieldname === 'image' ||
-               file.fieldname === 'personalityImage' ||
-               file.fieldname === 'bodyImage' ||
-               file.fieldname === 'headShotImage' ||
-               file.fieldname === 'images' ||
-               file.fieldname === 'thumbnail' || // Added the 'thumbnail' field here
-               file.fieldname === 'logo' ||
-               file.fieldname === 'banner' ||
-               file.fieldname === 'permits' ||
-               file.fieldname === 'insurance' ||
-               file.fieldname === 'driverLicense'
-          ) {
-               if (
-                    file.fieldname === 'images/png' ||
-                    file.mimetype === 'images/jpg' ||
-                    file.mimetype === 'images/jpeg' ||
-                    file.mimetype === 'images/svg' ||
-                    file.mimetype === 'images/webp' ||
-                    file.mimetype === 'image/png' ||
-                    file.mimetype === 'image/jpg' ||
-                    file.mimetype === 'image/jpeg' ||
-                    file.mimetype === 'image/svg' ||
-                    file.mimetype === 'image/webp' ||
-                    file.mimetype === 'application/octet-stream' ||
-                    file.mimetype === 'image/svg+xml'
-               ) {
-                    cb(null, true);
-               } else {
-                    cb(new AppError(StatusCodes.BAD_REQUEST, 'Only .jpeg, .png, .jpg .svg .webp .octet-stream .svg+xml file supported'));
-               }
-          } else if (file.fieldname === 'audio') {
-               if (file.mimetype === 'audio/mpeg' || file.mimetype === 'audio/mp3' || file.mimetype === 'audio/wav' || file.mimetype === 'audio/ogg' || file.mimetype === 'audio/webm') {
-                    cb(null, true);
-               } else {
-                    cb(new AppError(StatusCodes.BAD_REQUEST, 'Only .mp3, .wav, .ogg, .webm audio files are supported'));
-               }
-          } else if (file.fieldname === 'video') {
-               if (
-                    file.mimetype === 'video/mp4' ||
-                    file.mimetype === 'video/webm' ||
-                    file.mimetype === 'video/quicktime' ||
-                    file.mimetype === 'video/x-msvideo' ||
-                    file.mimetype === 'video/x-matroska' ||
-                    file.mimetype === 'video/mpeg'
-               ) {
-                    cb(null, true);
-               } else {
-                    cb(new AppError(StatusCodes.BAD_REQUEST, 'Only .mp4, .webm, .mov, .avi, .mkv, .mpeg video files are supported'));
-               }
-          } else if (file.fieldname === 'document') {
-               if (
-                    file.mimetype === 'application/pdf' ||
-                    file.mimetype === 'application/msword' ||
-                    file.mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
-                    file.mimetype === 'application/vnd.ms-excel' ||
-                    file.mimetype === 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
-                    file.mimetype === 'application/vnd.ms-powerpoint' ||
-                    file.mimetype === 'application/vnd.openxmlformats-officedocument.presentationml.presentation' ||
-                    file.mimetype === 'text/plain' ||
-                    file.mimetype === 'application/rtf' ||
-                    file.mimetype === 'application/zip' ||
-                    file.mimetype === 'application/x-7z-compressed' ||
-                    file.mimetype === 'application/x-rar-compressed'
-               ) {
-                    cb(null, true);
-               } else {
-                    cb(new AppError(StatusCodes.BAD_REQUEST, 'Only PDF, Word, Excel, PowerPoint, text, RTF, zip, 7z, and rar files are supported'));
-               }
-          } else {
-               // Allow PDF files for all other field types
+     // Dynamic file filter
+     const fileFilter = (req: Request, file: any, cb: FileFilterCallback) => {
+          const fieldConfig = fieldConfigMap.get(file.fieldname);
+          
+          if (!fieldConfig) {
+               // Allow PDF for unknown fields as fallback
                if (file.mimetype === 'application/pdf') {
                     cb(null, true);
                } else {
                     cb(new AppError(StatusCodes.BAD_REQUEST, 'This file type is not supported'));
                }
+               return;
+          }
+
+          const fileTypeConfig = FILE_TYPES[fieldConfig.fileType];
+          
+          if (fileTypeConfig.mimeTypes.includes(file.mimetype)) {
+               cb(null, true);
+          } else {
+               cb(new AppError(StatusCodes.BAD_REQUEST, fileTypeConfig.errorMessage));
           }
      };
+
+     // Generate fields array dynamically
+     const multerFields = fieldsToUse.map(config => ({
+          name: config.fieldName,
+          maxCount: config.maxCount
+     }));
 
      const upload = multer({
           storage: storage,
           limits: {
                fileSize: 100 * 1024 * 1024, // 100MB file size limit
           },
-          fileFilter: filterFilter,
-     }).fields([
-          { name: 'image', maxCount: 10 },
-          { name: 'personalityImage', maxCount: 10 },
-          { name: 'bodyImage', maxCount: 10 },
-          { name: 'headShotImage', maxCount: 10 },
-          { name: 'images', maxCount: 10 },
-          { name: 'thumbnail', maxCount: 5 }, // Added this line for thumbnail
-          { name: 'logo', maxCount: 5 },
-          { name: 'banner', maxCount: 5 },
-          { name: 'audio', maxCount: 5 },
-          { name: 'video', maxCount: 5 },
-          { name: 'document', maxCount: 10 },
-          { name: 'driverLicense', maxCount: 1 },
-          { name: 'insurance', maxCount: 1 },
-          { name: 'permits', maxCount: 1 },
-     ]);
+          fileFilter: fileFilter,
+     }).fields(multerFields);
+
      return upload;
 };
 
 export default fileUploadHandler;
+
+// Export field configs for use in other files
+export { FIELD_CONFIGS, FILE_TYPES };
+export type { FieldConfig, FileTypeConfig };

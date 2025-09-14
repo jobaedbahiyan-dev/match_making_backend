@@ -212,38 +212,6 @@ const findLocalUsers = async () => {
      }).select('-password');
 };
 
-// Search users by name or email
-const searchUsers = async (searchTerm: string, page: number = 1, limit: number = 10) => {
-     const skip = (page - 1) * limit;
-     const regex = new RegExp(searchTerm, 'i');
-
-     const users = await User.find({
-          $or: [
-               { name: regex },
-               { email: regex }
-          ],
-          isDeleted: { $ne: true }
-     })
-          .skip(skip)
-          .limit(limit)
-          .select('-password');
-
-     const total = await User.countDocuments({
-          $or: [
-               { name: regex },
-               { email: regex }
-          ],
-          isDeleted: { $ne: true }
-     });
-
-     return {
-          users,
-          total,
-          page,
-          limit,
-          totalPages: Math.ceil(total / limit)
-     };
-};
 
 // Get user statistics
 const getUserStats = async () => {
@@ -509,7 +477,6 @@ export const UserService = {
      findUsersByRole,
      findOAuthUsers,
      findLocalUsers,
-     searchUsers,
      getUserStats,
      linkOAuthAccount,
      unlinkOAuthAccount,

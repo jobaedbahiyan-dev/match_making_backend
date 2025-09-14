@@ -267,30 +267,6 @@ const getLocalUsers = catchAsync(async (req, res) => {
      });
 });
 
-// Search users
-const searchUsers = catchAsync(async (req, res) => {
-     const { q } = req.query;
-     const page = parseInt(req.query.page as string) || 1;
-     const limit = parseInt(req.query.limit as string) || 10;
-     
-     if (!q) {
-          return sendResponse(res, {
-               success: false,
-               statusCode: StatusCodes.BAD_REQUEST,
-               message: 'Search term is required',
-          });
-     }
-     
-     const result = await UserService.searchUsers(q as string, page, limit);
-
-     sendResponse(res, {
-          success: true,
-          statusCode: StatusCodes.OK,
-          message: 'Search completed successfully',
-          data: result,
-     });
-});
-
 // Get user statistics
 const getUserStats = catchAsync(async (req, res) => {
      const result = await UserService.getUserStats();
@@ -364,7 +340,6 @@ export const UserController = {
      getUsersByRole,
      getOAuthUsers,
      getLocalUsers,
-     searchUsers,
      getUserStats,
      linkOAuthAccount,
      unlinkOAuthAccount,

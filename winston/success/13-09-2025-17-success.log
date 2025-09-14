@@ -1,6 +1,0 @@
-Sat Sep 13 2025 17:4:9 [SERVER-NAME] info: [32mConfig validation successful.[39m
-Sat Sep 13 2025 17:4:9 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
-Sat Sep 13 2025 17:4:9 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
-Sat Sep 13 2025 17:4:9 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
-Sat Sep 13 2025 17:4:16 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/ai-chat/matchmaking 200 - 95.075 ms
-Sat Sep 13 2025 17:54:58 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/ai-chat/matchmaking 200 - 111.814 ms

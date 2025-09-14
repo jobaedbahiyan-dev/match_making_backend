@@ -94,11 +94,6 @@ router.route('/local').get(
      UserController.getLocalUsers
 );
 
-router.route('/search').get(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.searchUsers
-);
-
 router.route('/stats').get(
      auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
      UserController.getUserStats
