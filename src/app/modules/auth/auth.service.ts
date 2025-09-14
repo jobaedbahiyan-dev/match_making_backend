@@ -281,36 +281,7 @@ const resetPasswordToDB = async (token: string, payload: IAuthResetPassword) => 
 
      await User.findOneAndUpdate({ _id: isExistToken.user }, updateData, { new: true });
 };
-// reset password by url
-const resetPasswordByUrl = async (token: string, payload: IAuthResetPassword) => {
-     const { newPassword, confirmPassword } = payload;
-     let decodedToken;
-     try {
-          decodedToken = await verifyToken(token, config.jwt.jwt_secret as Secret);
-     } catch (error) {
-          throw new AppError(StatusCodes.UNAUTHORIZED, 'Invalid or expired token.');
-     }
-     const { id } = decodedToken;
-     // Check if user exists
-     const user = await User.findById(id);
-     if (!user) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'User not found.');
-     }
 
-     // Check if passwords match
-     if (newPassword !== confirmPassword) {
-          throw new AppError(StatusCodes.BAD_REQUEST, "New password and Confirm password don't match!");
-     }
-
-     // Hash New Password
-     const hashPassword = await bcrypt.hash(newPassword, Number(config.bcrypt_salt_rounds));
-
-     // Update Password
-     await User.findByIdAndUpdate(id, { password: hashPassword, authentication: { isResetPassword: false } }, { new: true, runValidators: true });
-
-     // Return Success Response
-     return { message: 'Password reset successful. You can now log in with your new password.' };
-};
 
 const changePasswordToDB = async (user: JwtPayload, payload: IChangePassword) => {
      const { currentPassword, newPassword, confirmPassword } = payload;
