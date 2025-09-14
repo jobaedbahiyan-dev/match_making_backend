@@ -4,6 +4,7 @@ import { IUser } from '../user/user.interface';
 import { User } from '../user/user.model';
 import { USER_ROLES } from '../../../enums/user';
 import { hashPassword } from '../../../utils/hashPassword';
+import QueryBuilder from '../../builder/QueryBuilder';
 
 const createAdminToDB = async (payload: IUser): Promise<IUser> => {
      payload.role = USER_ROLES.ADMIN;
@@ -26,9 +27,14 @@ const deleteAdminFromDB = async (id: any): Promise<IUser | undefined> => {
      return;
 };
 
-const getAdminFromDB = async (): Promise<IUser[]> => {
-     const admins = await User.find({ role: 'ADMIN' }).select('firstName lastName email image phone role address');
-     return admins;
+const getAdminFromDB = async (query: Record<string, unknown>)=> {
+     const queryBuilder = new QueryBuilder(User.find({ role: 'ADMIN' }).select('firstName lastName email image phone role address'), query);
+     const admins = await queryBuilder.fields().filter().paginate().sort().modelQuery.exec();
+     const meta = await queryBuilder.countTotal();
+     return {
+          meta,
+          admins,
+     };
 };
 
 export const AdminService = {

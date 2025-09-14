@@ -25,12 +25,13 @@ const deleteAdmin = catchAsync(async (req, res) => {
 });
 
 const getAdmin = catchAsync(async (req, res) => {
-     const result = await AdminService.getAdminFromDB();
+     const result = await AdminService.getAdminFromDB(req.query);
      sendResponse(res, {
           statusCode: StatusCodes.OK,
           success: true,
           message: 'Admin Retrieved Successfully',
-          data: result,
+          data: result.admins,
+          meta: result.meta,
      });
 });
 
