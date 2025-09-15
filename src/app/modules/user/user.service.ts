@@ -46,7 +46,7 @@ const createUserToDB = async (payload: IUser): Promise<IUser> => {
 // get user profile
 const getUserProfileFromDB = async (user: JwtPayload): Promise<Partial<IUser>> => {
      const { id } = user;
-     const isExistUser = await User.isExistUserById(id);
+     const isExistUser = await User.isExistUserById(id).select('firstName lastName email image phone role address gender status');
      if (!isExistUser) {
           throw new AppError(StatusCodes.BAD_REQUEST, "User doesn't exist!");
      }
@@ -56,7 +56,7 @@ const getUserProfileFromDB = async (user: JwtPayload): Promise<Partial<IUser>> =
      await User.findByIdAndUpdate(id, { profileCompletionPercentage: completionPercentage });
 
      // Return user with updated completion percentage
-     const updatedUser = await User.findById(id);
+     const updatedUser = await User.findById(id).select('firstName lastName email image phone role address gender status');
      return updatedUser || isExistUser;
 };
 
