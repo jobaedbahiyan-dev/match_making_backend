@@ -9,6 +9,7 @@ import { ChatRoutes } from '../app/modules/chat/chat.route';
 import { MessageRoutes } from '../app/modules/message/message.route';
 import { AdminRoutes } from '../app/modules/admin/admin.route';
 import { UserManagementsRouter } from '../app/modules/userManagements/userManagements.router';
+import { DashboardRouter } from '../app/modules/dashboard/dashboard.routes';
 
 const router = express.Router();
 const routes = [
@@ -52,6 +53,10 @@ const routes = [
      {
           path: '/user-managements',
           route: UserManagementsRouter,
+     },
+     {
+          path: '/dashboard',
+          route: DashboardRouter,
      },
 ];
 
