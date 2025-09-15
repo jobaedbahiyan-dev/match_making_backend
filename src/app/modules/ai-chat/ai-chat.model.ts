@@ -1,4 +1,4 @@
-import { Schema, model, Types } from 'mongoose';
+import { Schema, model } from 'mongoose';
 
 // Simple Chat Session Schema
 const ChatSessionSchema = new Schema({
