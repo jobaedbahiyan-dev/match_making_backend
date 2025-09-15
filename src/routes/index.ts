@@ -5,7 +5,6 @@ import SettingsRouter from '../app/modules/settings/settings.route';
 import { PhotoRankingRoutes } from '../app/modules/photo-ranking/photo-ranking.route';
 import { OnboardingRoutes } from '../app/modules/onboarding/onboarding.route';
 import { AIChatRoutes } from '../app/modules/ai-chat/ai-chat.route';
-import { MatchRouter } from '../app/modules/dashboard/dashboard.routes';
 import { ChatRoutes } from '../app/modules/chat/chat.route';
 import { MessageRoutes } from '../app/modules/message/message.route';
 import { AdminRoutes } from '../app/modules/admin/admin.route';
@@ -37,10 +36,6 @@ const routes = [
      {
           path: '/ai-chat',
           route: AIChatRoutes,
-     },
-     {
-          path: '/matching',
-          route: MatchRouter,
      },
      {
           path: '/chats',
