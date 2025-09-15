@@ -16,3 +16,10 @@ export enum FOLDER_NAMES {
      HEAD_SHOT_IMAGE = 'headShotImage',
      OTHERS = 'others',
 }
+export enum Gender {
+     Male = 'male',
+     Female = 'female',
+     NonBinary = 'non-binary',
+     Trans = 'trans',
+     Other = 'other',
+}

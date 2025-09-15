@@ -13,5 +13,5 @@ const getAnalysisStats = catchAsync(async (req, res) => {
 })
 
 export const DashboardController = {
-
+    getAnalysisStats
 }

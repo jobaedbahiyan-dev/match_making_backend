@@ -5,6 +5,7 @@ import config from '../../../config';
 import { USER_ROLES } from '../../../enums/user';
 import AppError from '../../../errors/AppError';
 import { IUser, UserModel, BodyStats, EduJob, Lifestyle, Habits, Interests } from './user.interface';
+import { Gender } from '../../../enums/files';
 
 // Nested schemas for complex fields
 const BodyStatsSchema = new Schema<BodyStats>({
@@ -101,7 +102,7 @@ const userSchema = new Schema<IUser, UserModel>(
           },
           gender: {
                type: String,
-               enum: ['male', 'female', 'non-binary', 'trans', 'other'],
+               enum: Object.values(Gender),
                default: null,
           },
           location: {
