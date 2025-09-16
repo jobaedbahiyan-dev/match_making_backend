@@ -12,6 +12,17 @@ const getAnalysisStats = catchAsync(async (req, res) => {
     })
 })
 
+const getMonthlyUserStatistics = catchAsync(async (req, res) => {
+    const stats = await DashboardService.getMonthlyUserStatistics(req.query)
+    sendResponse(res, {
+        success: true,
+        statusCode: 200,
+        message: "Dashboard analysis retrieved successfully",
+        data: stats
+    })
+})
+
 export const DashboardController = {
-    getAnalysisStats
+    getAnalysisStats,
+    getMonthlyUserStatistics
 }

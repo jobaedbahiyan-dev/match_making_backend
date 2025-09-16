@@ -64,9 +64,188 @@ const getAnalysisStats = async () => {
         totalMatch,
     };
 };
+const getMonthlyUserStatistics = async (query: Record<string, unknown>) => {
+    try {
+        // Base match condition
+        const matchCondition: any = {
+            status: { $ne: ['inactive', 'blocked'] },  // Adjust the status condition if needed
+        };
 
+        // Extract yearFilter from query object
+        const yearFilter = query?.yearFilter as string;
 
+        // If yearFilter is provided (e.g., "2025")
+        if (yearFilter) {
+            const year = Number(yearFilter);
+
+            // Set date range for the specific year
+            const startDate = new Date(year, 0, 1); // January 1st of the year
+            const endDate = new Date(year + 1, 0, 1); // January 1st of next year
+
+            matchCondition.createdAt = {
+                $gte: startDate,
+                $lt: endDate,
+            };
+        } else {
+            // Default: current year range
+            matchCondition.createdAt = {
+                $gte: new Date(new Date().getFullYear(), 0, 1),
+                $lt: new Date(new Date().getFullYear() + 1, 0, 1),
+            };
+        }
+
+        const userStatistics = await User.aggregate([
+            {
+                $match: matchCondition,
+            },
+            {
+                $group: {
+                    _id: {
+                        month: { $month: '$createdAt' },
+                        gender: '$gender',  // Group by gender
+                    },
+                    totalUsers: { $sum: 1 },  // Count the number of users for each gender per month
+                },
+            },
+            {
+                $project: {
+                    _id: 0,
+                    month: '$_id.month',
+                    gender: '$_id.gender',
+                    totalUsers: 1,
+                },
+            },
+        ]);
+
+        // Full months array for yearly view
+        const months = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December',
+        ];
+
+        // Initialize result with 0 counts for all genders in each month
+        const fullUserStatistics = months.map((monthName, index) => {
+            const monthNumber = index + 1;
+            const monthData = {
+                month: monthName,
+                [Gender.Male]: 0,
+                [Gender.Female]: 0,
+                [Gender.NonBinary]: 0,
+                [Gender.Trans]: 0,
+                [Gender.Other]: 0,
+            };
+
+            userStatistics.forEach((data) => {
+                if (data.month === monthNumber) {
+                    switch (data.gender) {
+                        case Gender.Male:
+                            monthData[Gender.Male] = data.totalUsers;
+                            break;
+                        case Gender.Female:
+                            monthData[Gender.Female] = data.totalUsers;
+                            break;
+                        case Gender.NonBinary:
+                            monthData[Gender.NonBinary] = data.totalUsers;
+                            break;
+                        case Gender.Trans:
+                            monthData[Gender.Trans] = data.totalUsers;
+                            break;
+                        case Gender.Other:
+                            monthData[Gender.Other] = data.totalUsers;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            });
+
+            return monthData;
+        });
+
+        return fullUserStatistics;
+    } catch (error) {
+        console.error(error);
+        return [];
+    }
+};
+// const getMonthlyMatchStatistics = async (query: Record<string, unknown>) => {
+//     try {
+//         // Base match condition
+//         const matchCondition: any = {
+//             action: "interest",  // Filter for "interest" actions
+//         };
+
+//         // Extract yearFilter from query object
+//         const yearFilter = query?.yearFilter as string;
+
+//         // If yearFilter is provided (e.g., "2025")
+//         if (yearFilter) {
+//             const year = Number(yearFilter);
+//             // Set date range for the specific year
+//             const startDate = new Date(year, 0, 1); // January 1st of the year
+//             const endDate = new Date(year + 1, 0, 1); // January 1st of next year
+
+//             matchCondition.createdAt = {
+//                 $gte: startDate,
+//                 $lt: endDate,
+//             };
+//         } else {
+//             // Default: current year range
+//             matchCondition.createdAt = {
+//                 $gte: new Date(new Date().getFullYear(), 0, 1),
+//                 $lt: new Date(new Date().getFullYear() + 1, 0, 1),
+//             };
+//         }
+//         const matchStatistics = await Match.aggregate([
+//             {
+//                 $match: matchCondition,
+//             },
+//             {
+//                 $group: {
+//                     _id: {
+//                         month: { $month: '$createdAt' },
+//                     },
+//                     totalMatches: { $sum: 1 },
+//                 },
+//             },
+//             {
+//                 $project: {
+//                     _id: 0,
+//                     month: '$_id.month',
+//                     totalMatches: 1,
+//                 },
+//             },
+//         ]);
+//         // Full months array for yearly view
+//         const months = [
+//             'January', 'February', 'March', 'April', 'May', 'June',
+//             'July', 'August', 'September', 'October', 'November', 'December',
+//         ];
+
+//         // Create result with all months, fill missing with 0
+//         const fullMatchStatistics = months.map((monthName, index) => {
+//             const monthNumber = index + 1;
+//             const monthData = {
+//                 month: monthName,
+//                 totalMatches: 0,
+//             };
+
+//             matchStatistics.forEach((data) => {
+//                 if (data.month === monthNumber) {
+//                     monthData.totalMatches = data.totalMatches;
+//                 }
+//             });
+
+//             return monthData;
+//         });
+//         return fullMatchStatistics;
+//     } catch (error) {
+//         console.error(error);
+//         return [];
+//     }
+// };
 
 export const DashboardService = {
-    getAnalysisStats
+    getAnalysisStats,
+    getMonthlyUserStatistics,
 }
