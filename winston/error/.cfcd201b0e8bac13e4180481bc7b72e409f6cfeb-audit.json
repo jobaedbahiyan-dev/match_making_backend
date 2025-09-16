@@ -6,26 +6,6 @@
     "auditLog": "R:\\projects\\ai-match-making-backend\\winston\\error\\.cfcd201b0e8bac13e4180481bc7b72e409f6cfeb-audit.json",
     "files": [
         {
-            "date": 1757844133133,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\14-09-2025-16-error.log",
-            "hash": "8d92db45485fcd23d1bfc00e03eb1dcd5137520e315987b8b8ca9c054a0f806f"
-        },
-        {
-            "date": 1757847708094,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\14-09-2025-17-error.log",
-            "hash": "81572eb7badfbe5a0fb301b6215cfc2c3f4b8c07cd22e32baabcc0ea6f026a0f"
-        },
-        {
-            "date": 1757852159903,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\14-09-2025-18-error.log",
-            "hash": "ef15afd087444998706fd04c0e4c05c9a1d26256bf21bf2eb5f8a0ca9d6ac125"
-        },
-        {
-            "date": 1757855589047,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\14-09-2025-19-error.log",
-            "hash": "07143a1284075149ee75374408426403cb66f45c9de2ebec1637635769919ea7"
-        },
-        {
             "date": 1757912649267,
             "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\15-09-2025-11-error.log",
             "hash": "8fe24a6f23c1111d38387dbbfbbf1cab67f1467edc89f082d9e5174aa3dad57e"
@@ -34,6 +14,16 @@
             "date": 1757927641977,
             "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\15-09-2025-15-error.log",
             "hash": "1c1cbfa206c33a888d5e58c564add18d772eefe02a9a51a95427148cad0b6d03"
+        },
+        {
+            "date": 1757995253171,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\16-09-2025-10-error.log",
+            "hash": "cfbad0eb3df0e8e5cbb688e5875068f1a2adbb43b351fe487a73ff26ea13d09b"
+        },
+        {
+            "date": 1757998812477,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\16-09-2025-11-error.log",
+            "hash": "8b129c86149f1b70855b79018552e835eb0a94a14bf6e983386439f72b5dbe02"
         }
     ],
     "hashType": "sha256"

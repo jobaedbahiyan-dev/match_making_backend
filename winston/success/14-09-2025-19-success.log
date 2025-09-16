@@ -1,7 +1,0 @@
-Sun Sep 14 2025 19:13:26 [SERVER-NAME] info: [32mConfig validation successful.[39m
-Sun Sep 14 2025 19:13:26 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
-Sun Sep 14 2025 19:13:26 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
-Sun Sep 14 2025 19:13:26 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
-Sun Sep 14 2025 19:14:6 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/user-managements/ 200 - 63.254 ms
-Sun Sep 14 2025 19:14:55 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/user-managements/68c6892d3670b28e812897c8 200 - 6.513 ms
-Sun Sep 14 2025 19:17:9 [SERVER-NAME] info: 10.10.7.62 - PATCH /api/v1/user-managements/status/68c6892d3670b28e812897c8 200 - 21.950 ms
