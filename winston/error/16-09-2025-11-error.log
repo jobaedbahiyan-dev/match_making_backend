@@ -1,0 +1,2 @@
+Tue Sep 16 2025 11:25:49 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/users/complete-profile 401 - 4.113 ms
+Tue Sep 16 2025 11:28:7 [SERVER-NAME] error: 10.10.7.50 - PATCH /api/v1/users/update-location 401 - 2.688 ms

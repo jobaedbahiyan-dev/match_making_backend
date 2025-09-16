@@ -1,5 +1,6 @@
 import { Gender } from "../../../enums/files"
 import { USER_ROLES } from "../../../enums/user"
+import AppError from "../../../errors/AppError";
 import { MatchAction } from "../ai-chat/ai-chat.model"
 import { User } from "../user/user.model"
 import { MonthlyStats } from "./dashboard.interface";
@@ -66,9 +67,8 @@ const getAnalysisStats = async () => {
     };
 };
 const getMonthlyUserStatistics = async (query: Record<string, unknown>): Promise<MonthlyStats[]> => {
-    try {
         const matchCondition: any = {
-            status: { $nin: ['inactive'] },
+            status: { $nin: ['inactive', 'blocked'] },
             gender: {
                 $exists: true,  // Field must exist
                 $ne: null,      // Must not be null
@@ -82,7 +82,7 @@ const getMonthlyUserStatistics = async (query: Record<string, unknown>): Promise
         const year = yearFilter ? Number(yearFilter) : currentYear;
 
         if (isNaN(year) || year < 1900 || year > 2100) {
-            throw new Error('Invalid year filter provided');
+            throw new AppError(400, 'Invalid year filter provided');
         }
 
         matchCondition.createdAt = {
@@ -161,11 +161,8 @@ const getMonthlyUserStatistics = async (query: Record<string, unknown>): Promise
 
             return monthData;
         });
-    } catch (error) {
-        console.error('Error in getMonthlyUserStatisticsOptimized:', error);
-        throw error;
-    }
-};
+    };
+
 // const getMonthlyMatchStatistics = async (query: Record<string, unknown>) => {
 //     try {
 //         // Base match condition

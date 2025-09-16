@@ -86,3 +86,11 @@ Tue Sep 16 2025 11:9:41 [SERVER-NAME] info: [32mConfig validation successful.[
 Tue Sep 16 2025 11:9:41 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
 Tue Sep 16 2025 11:9:41 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
 Tue Sep 16 2025 11:9:41 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Tue Sep 16 2025 11:25:1 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 269.634 ms
+Tue Sep 16 2025 11:25:9 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 41.275 ms
+Tue Sep 16 2025 11:25:15 [SERVER-NAME] info: Mail send successfully
+Tue Sep 16 2025 11:32:14 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Tue Sep 16 2025 11:32:14 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Tue Sep 16 2025 11:32:14 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Tue Sep 16 2025 11:32:14 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Tue Sep 16 2025 11:32:21 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/dashboard/monthly-user-statistics 200 - 24.610 ms
