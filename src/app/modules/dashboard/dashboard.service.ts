@@ -163,84 +163,85 @@ const getMonthlyUserStatistics = async (query: Record<string, unknown>): Promise
         });
     };
 
-// const getMonthlyMatchStatistics = async (query: Record<string, unknown>) => {
-//     try {
-//         // Base match condition
-//         const matchCondition: any = {
-//             action: "interest",  // Filter for "interest" actions
-//         };
+const getMonthlyMatchStatistics = async (query: Record<string, unknown>) => {
+    try {
+        // Base match condition
+        const matchCondition: any = {
+            action: "interest",  // Filter for "interest" actions
+        };
 
-//         // Extract yearFilter from query object
-//         const yearFilter = query?.yearFilter as string;
+        // Extract yearFilter from query object
+        const yearFilter = query?.yearFilter as string;
 
-//         // If yearFilter is provided (e.g., "2025")
-//         if (yearFilter) {
-//             const year = Number(yearFilter);
-//             // Set date range for the specific year
-//             const startDate = new Date(year, 0, 1); // January 1st of the year
-//             const endDate = new Date(year + 1, 0, 1); // January 1st of next year
+        // If yearFilter is provided (e.g., "2025")
+        if (yearFilter) {
+            const year = Number(yearFilter);
+            // Set date range for the specific year
+            const startDate = new Date(year, 0, 1); // January 1st of the year
+            const endDate = new Date(year + 1, 0, 1); // January 1st of next year
 
-//             matchCondition.createdAt = {
-//                 $gte: startDate,
-//                 $lt: endDate,
-//             };
-//         } else {
-//             // Default: current year range
-//             matchCondition.createdAt = {
-//                 $gte: new Date(new Date().getFullYear(), 0, 1),
-//                 $lt: new Date(new Date().getFullYear() + 1, 0, 1),
-//             };
-//         }
-//         const matchStatistics = await Match.aggregate([
-//             {
-//                 $match: matchCondition,
-//             },
-//             {
-//                 $group: {
-//                     _id: {
-//                         month: { $month: '$createdAt' },
-//                     },
-//                     totalMatches: { $sum: 1 },
-//                 },
-//             },
-//             {
-//                 $project: {
-//                     _id: 0,
-//                     month: '$_id.month',
-//                     totalMatches: 1,
-//                 },
-//             },
-//         ]);
-//         // Full months array for yearly view
-//         const months = [
-//             'January', 'February', 'March', 'April', 'May', 'June',
-//             'July', 'August', 'September', 'October', 'November', 'December',
-//         ];
+            matchCondition.createdAt = {
+                $gte: startDate,
+                $lt: endDate,
+            };
+        } else {
+            // Default: current year range
+            matchCondition.createdAt = {
+                $gte: new Date(new Date().getFullYear(), 0, 1),
+                $lt: new Date(new Date().getFullYear() + 1, 0, 1),
+            };
+        }
+        const matchStatistics = await MatchAction.aggregate([
+            {
+                $match: matchCondition,
+            },
+            {
+                $group: {
+                    _id: {
+                        month: { $month: '$createdAt' },
+                    },
+                    totalMatches: { $sum: 1 },
+                },
+            },
+            {
+                $project: {
+                    _id: 0,
+                    month: '$_id.month',
+                    totalMatches: 1,
+                },
+            },
+        ]);
+        // Full months array for yearly view
+        const months = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December',
+        ];
 
-//         // Create result with all months, fill missing with 0
-//         const fullMatchStatistics = months.map((monthName, index) => {
-//             const monthNumber = index + 1;
-//             const monthData = {
-//                 month: monthName,
-//                 totalMatches: 0,
-//             };
+        // Create result with all months, fill missing with 0
+        const fullMatchStatistics = months.map((monthName, index) => {
+            const monthNumber = index + 1;
+            const monthData = {
+                month: monthName,
+                totalMatches: 0,
+            };
 
-//             matchStatistics.forEach((data) => {
-//                 if (data.month === monthNumber) {
-//                     monthData.totalMatches = data.totalMatches;
-//                 }
-//             });
+            matchStatistics.forEach((data) => {
+                if (data.month === monthNumber) {
+                    monthData.totalMatches = data.totalMatches;
+                }
+            });
 
-//             return monthData;
-//         });
-//         return fullMatchStatistics;
-//     } catch (error) {
-//         console.error(error);
-//         return [];
-//     }
-// };
+            return monthData;
+        });
+        return fullMatchStatistics;
+    } catch (error) {
+        console.error(error);
+        return [];
+    }
+};
 
 export const DashboardService = {
     getAnalysisStats,
     getMonthlyUserStatistics,
+    getMonthlyMatchStatistics
 }
