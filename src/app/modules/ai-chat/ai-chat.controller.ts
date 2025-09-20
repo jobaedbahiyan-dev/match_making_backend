@@ -59,7 +59,27 @@ const handleAction = catchAsync(async (req: Request, res: Response) => {
     data: result,
   });
 });
+
+// Handle quick questions
+const handleQuickQuestions = catchAsync(async (req: Request, res: Response) => {
+  const { id } = req.user as { id: string };
+  const { question } = req.body; // Optional: user's preferences/message
+
+  const result = await AIChatService.handleQuickQuestions(
+    question,
+    id
+  );
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: 'Quick question processed successfully',
+    data: result,
+  });
+});
+
 export const AIChatController = {
   getMatchmaking,
   handleAction,
+  handleQuickQuestions,
 };

@@ -37,7 +37,6 @@ router.post(
           { fieldName: FOLDER_NAMES.BODY_IMAGE, forceSingle: true },
           { fieldName: FOLDER_NAMES.HEAD_SHOT_IMAGE, forceSingle: true },
      ),
-     validateRequest(UserValidation.createUserZodSchema),
      UserController.completeProfile
 );
 // User update routes

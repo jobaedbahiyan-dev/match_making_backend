@@ -4,9 +4,7 @@ export const createUserZodSchema = z.object({
      body: z.object({
           firstName: z.string(),
           lastName: z.string(),
-          phone: z.string().regex(/^\+?[0-9]+$/, "Invalid phone number"),
           age: z.number().int().positive(),
-          gender: z.enum(['male', 'female', 'non-binary', 'trans', 'other']),
           bodyImage: z.string(),
           headShotImage: z.string(),
           personalityImage: z.string(),
@@ -75,7 +73,6 @@ const updateUserDetailsZodSchema = z.object({
           lastName: z.string().optional(),
           phone: z.string().optional(),
           age: z.number().min(18).max(100).optional(),
-          gender: z.enum(['male', 'female', 'non-binary', 'trans', 'other']).optional(),
           relationType: z.string().optional(),
           religion: z.string().optional(),
           zodiacSign: z.enum(["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]).optional(),

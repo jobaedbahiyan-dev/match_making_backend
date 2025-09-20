@@ -27,6 +27,18 @@ router.post(
   AIChatController.handleAction
 );
 
+
+
+
+// Handle quick questions
+router.post(
+  '/quick-questions',
+  auth(USER_ROLES.USER),
+  AIChatController.handleQuickQuestions
+);
+
+
+
 // // Process user feedback on AI responses
 // router.post(
 //   '/sessions/:session_id/messages/:message_id/feedback',

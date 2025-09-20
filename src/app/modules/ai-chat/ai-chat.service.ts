@@ -25,9 +25,9 @@ const getMatchmaking = async (
   }
 
   // Get or create active session
-  let session = await ChatSession.findOne({ 
-    user_id: userId, 
-    status: 'active' 
+  let session = await ChatSession.findOne({
+    user_id: userId,
+    status: 'active'
   });
 
   if (!session) {
@@ -53,7 +53,7 @@ const getMatchmaking = async (
   await ChatMessage.create({
     session_id: session._id,
     user_id: userId,
-    message: match ? 
+    message: match ?
       `${greeting}\n\nI found someone special for you! Meet ${match.user.firstName}, ${match.user.age}. You both share ${match.commonInterests.slice(0, 2).join(' and ')}. What do you think?` :
       `${greeting}\n\nI'm still looking for perfect matches for you. Tell me more about what you're looking for in a partner.`,
     message_type: 'ai',
@@ -77,7 +77,7 @@ const getMatchmaking = async (
   const hasMoreMatches = await checkForMoreMatches(userId, session);
 
   return {
-    greeting: match ? 
+    greeting: match ?
       `${greeting}\n\nI found someone special for you! Meet ${match.user.firstName}, ${match.user.age}. You both share ${match.commonInterests.slice(0, 2).join(' and ')}. What do you think?` :
       `${greeting}\n\nI'm still looking for perfect matches for you. Tell me more about what you're looking for in a partner.`,
     currentMatch: match,
@@ -101,9 +101,9 @@ const handleAction = async (
     throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
   }
 
-  const session = await ChatSession.findOne({ 
-    user_id: userId, 
-    status: 'active' 
+  const session = await ChatSession.findOne({
+    user_id: userId,
+    status: 'active'
   });
 
   if (!session) {
@@ -113,7 +113,7 @@ const handleAction = async (
   // Save the action
   await MatchAction.findOneAndUpdate(
     { user_id: userId, target_user_id: new Types.ObjectId(targetUserId) },
-    { 
+    {
       user_id: userId,
       target_user_id: new Types.ObjectId(targetUserId),
       action,
@@ -149,10 +149,10 @@ const handleAction = async (
 
   // Find next match
   const nextMatch = await findBestMatch(userId, session);
-  
+
   if (nextMatch) {
     responseMessage += `\n\nHere's another match: ${nextMatch.user.firstName}, ${nextMatch.user.age}. You both enjoy ${nextMatch.commonInterests.slice(0, 2).join(' and ')}.`;
-    
+
     // Update session with new current match
     session.current_match_user_id = nextMatch.user._id;
     await session.save();
@@ -208,15 +208,15 @@ const findBestMatch = async (userId: Types.ObjectId, session: any) => {
 
   // Filter by age range (simple: ±5 years)
   if (user.age) {
-    matchQuery.age = { 
-      $gte: Math.max(18, user.age - 5), 
-      $lte: user.age + 5 
+    matchQuery.age = {
+      $gte: Math.max(18, user.age - 5),
+      $lte: user.age + 5
     };
   }
 
   // Find potential matches
   const potentialMatches = await User.find(matchQuery).limit(20);
-  
+
   if (potentialMatches.length === 0) return null;
 
   // Calculate match scores
@@ -277,7 +277,7 @@ const calculateMatchScore = (user: any, candidate: any, preferences: string = ''
     const educationLevels = ["High School", "Diploma", "Bachelors", "Masters", "PhD"];
     const userEduIndex = educationLevels.indexOf(user.eduJob.educationLevel);
     const candidateEduIndex = educationLevels.indexOf(candidate.eduJob.educationLevel);
-    
+
     if (Math.abs(userEduIndex - candidateEduIndex) <= 1) {
       score += 15;
       reasons.push('Compatible education level');
@@ -287,31 +287,31 @@ const calculateMatchScore = (user: any, candidate: any, preferences: string = ''
   // Lifestyle compatibility (max 15 points)
   let lifestyleMatches = 0;
   if (user.lifestyle?.weekends && candidate.lifestyle?.weekends &&
-      user.lifestyle.weekends === candidate.lifestyle.weekends) {
+    user.lifestyle.weekends === candidate.lifestyle.weekends) {
     lifestyleMatches += 5;
   }
   if (user.habits?.workout && candidate.habits?.workout &&
-      user.habits.workout === candidate.habits.workout) {
+    user.habits.workout === candidate.habits.workout) {
     lifestyleMatches += 5;
   }
   if (user.lifestyle?.traveling && candidate.lifestyle?.traveling &&
-      user.lifestyle.traveling === candidate.lifestyle.traveling) {
+    user.lifestyle.traveling === candidate.lifestyle.traveling) {
     lifestyleMatches += 5;
   }
-  
+
   score += lifestyleMatches;
   if (lifestyleMatches >= 10) {
     reasons.push('Similar lifestyle preferences');
   }
 
   // Location proximity (max 10 points) - if both have location
-  if (user.location && candidate.location && 
-      user.location.coordinates && candidate.location.coordinates) {
+  if (user.location && candidate.location &&
+    user.location.coordinates && candidate.location.coordinates) {
     distance = calculateDistance(
       user.location.coordinates[1], user.location.coordinates[0],
       candidate.location.coordinates[1], candidate.location.coordinates[0]
     );
-    
+
     if (distance <= 10) {
       score += 10;
       reasons.push('Lives nearby');
@@ -336,7 +336,7 @@ const calculateMatchScore = (user: any, candidate: any, preferences: string = ''
         prefMatches += 2;
       }
     });
-    
+
     score += Math.min(prefMatches, 10);
     if (prefMatches >= 4) {
       reasons.push('Matches your preferences');
@@ -380,7 +380,7 @@ const checkForMoreMatches = async (userId: Types.ObjectId, session: any): Promis
 const generateGreeting = (firstName: string): string => {
   const hour = new Date().getHours();
   let timeGreeting = '';
-  
+
   if (hour < 12) {
     timeGreeting = 'Good morning';
   } else if (hour < 17) {
@@ -393,7 +393,12 @@ const generateGreeting = (firstName: string): string => {
 };
 
 // Handle quick questions
-const handleQuickQuestions = async (message: string, user: any, session: any): Promise<string | null> => {
+const handleQuickQuestions = async (message: string, id: string): Promise<string | null> => {
+
+  const user = await User.findById(id)
+  if (!user) {
+    throw new AppError(StatusCodes.NOT_FOUND, 'User not found')
+  }
   const lowerMessage = message.toLowerCase();
 
   // Love compatibility questions
@@ -402,8 +407,8 @@ const handleQuickQuestions = async (message: string, user: any, session: any): P
   }
 
   // Date idea questions
-  if ((lowerMessage.includes('date idea') || lowerMessage.includes('romantic date')) || 
-      (lowerMessage.includes('date') && lowerMessage.includes('idea'))) {
+  if ((lowerMessage.includes('date idea') || lowerMessage.includes('romantic date')) ||
+    (lowerMessage.includes('date') && lowerMessage.includes('idea'))) {
     return getDateIdeaBasedOnUser(user);
   }
 
@@ -413,8 +418,8 @@ const handleQuickQuestions = async (message: string, user: any, session: any): P
   }
 
   // Conversation starters
-  if (lowerMessage.includes('conversation starter') || 
-      (lowerMessage.includes('what to say') || lowerMessage.includes('first message'))) {
+  if (lowerMessage.includes('conversation starter') ||
+    (lowerMessage.includes('what to say') || lowerMessage.includes('first message'))) {
     return getConversationStarterTips(user);
   }
 
@@ -429,8 +434,8 @@ const handleQuickQuestions = async (message: string, user: any, session: any): P
   }
 
   // Confidence boost
-  if (lowerMessage.includes('confidence') || lowerMessage.includes('nervous') || 
-      lowerMessage.includes('shy')) {
+  if (lowerMessage.includes('confidence') || lowerMessage.includes('nervous') ||
+    lowerMessage.includes('shy')) {
     return getConfidenceBoost(user);
   }
 
@@ -550,7 +555,7 @@ ${dateIdeas.slice(0, 4).join('\n\n')}
 // Get profile improvement tips
 const getProfileTips = (user: any): string => {
   const tips = [];
-  
+
   if (!user.image || user.image.length < 3) {
     tips.push('📸 Add 4-6 high-quality photos showing different aspects of your life');
   }
@@ -662,15 +667,15 @@ const getRelationshipAdvice = (user: any): string => {
 // Get confidence boost
 const getConfidenceBoost = (user: any): string => {
   const positives = [];
-  
+
   if (user.interests?.hobbies?.length > 0) {
     positives.push(`You have interesting hobbies like ${user.interests.hobbies[0]}`);
   }
-  
+
   if (user.eduJob?.educationLevel) {
     positives.push('You\'re educated and ambitious');
   }
-  
+
   if (user.aboutMe) {
     positives.push('You took time to write about yourself');
   }
@@ -752,15 +757,15 @@ const getFirstDateTips = (): string => {
 // Get advice for users not getting matches
 const getNoMatchesAdvice = (user: any): string => {
   const suggestions = [];
-  
+
   if (!user.image || user.image.length < 3) {
     suggestions.push('Add more high-quality photos (aim for 4-6)');
   }
-  
+
   if (!user.aboutMe || user.aboutMe.length < 30) {
     suggestions.push('Write a more engaging bio that shows your personality');
   }
-  
+
   if (!user.likeToMeet || user.likeToMeet.length === 0) {
     suggestions.push('Make sure your preferences aren\'t too restrictive');
   }
@@ -804,10 +809,10 @@ const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: numbe
   const R = 6371; // Earth's radius in kilometers
   const dLat = (lat2 - lat1) * Math.PI / 180;
   const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
     Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-    Math.sin(dLon/2) * Math.sin(dLon/2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
 };
 
@@ -815,4 +820,5 @@ const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: numbe
 export const AIChatService = {
   getMatchmaking,
   handleAction,
+  handleQuickQuestions
 };
