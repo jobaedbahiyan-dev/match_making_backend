@@ -10,7 +10,8 @@ const ChatSessionSchema = new Schema({
   current_match_user_id: { 
     type: Schema.Types.ObjectId, 
     ref: 'User',
-    default: null 
+    default: null,
+    required: false
   },
   shown_users: [{ 
     type: Schema.Types.ObjectId, 

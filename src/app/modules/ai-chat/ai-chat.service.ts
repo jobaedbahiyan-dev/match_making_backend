@@ -1,14 +1,89 @@
 import { Types } from 'mongoose';
 import { User } from '../user/user.model';
-import { PhotoFeedback } from '../photo-feedback/photo-feedback.model';
-import { TasteProfile } from '../taste-profile/taste-profile.model';
-import { Match } from '../match/match.model';
 import AppError from '../../../errors/AppError';
 import { StatusCodes } from 'http-status-codes';
-import { IChatMessage, IChatSession } from './ai-chat.interface';
-import { MatchmakingService } from '../match/MatchmakingService';
 import { ChatMessage, ChatSession, MatchAction } from './ai-chat.model';
 
+// Get current match suggestion for user
+const getCurrentMatch = async (
+  userId: Types.ObjectId
+): Promise<{
+  currentMatch: any;
+  hasMoreMatches: boolean;
+  sessionId: string;
+  message?: string;
+}> => {
+  const user = await User.findById(userId);
+  if (!user) {
+    throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
+  }
+
+  // Get or create active session
+  let session = await ChatSession.findOne({
+    user_id: userId,
+    status: 'active'
+  });
+
+  if (!session) {
+    session = await ChatSession.create({
+      user_id: userId,
+      shown_users: [],
+      user_preferences: '',
+      status: 'active'
+    });
+  }
+
+  let currentMatch = null;
+  let message = '';
+
+  // Check if there's already a current match in session
+  if (session.current_match_user_id) {
+    const matchUser = await User.findById(session.current_match_user_id);
+    if (matchUser) {
+      // Calculate match score for existing current match
+      const matchData = calculateMatchScore(user, matchUser, session.user_preferences);
+      currentMatch = {
+        user: matchUser,
+        matchScore: matchData.score,
+        commonInterests: matchData.commonInterests,
+        reasons: matchData.reasons,
+        distance: matchData.distance
+      };
+      message = `Here's your current match: ${matchUser.firstName}, ${matchUser.age}. You both share ${matchData.commonInterests.slice(0, 2).join(' and ')}.`;
+    } else {
+      // Current match user doesn't exist anymore, find new one
+      session.current_match_user_id = null;
+      await session.save();
+    }
+  }
+
+  // If no current match, find a new one
+  if (!currentMatch) {
+    currentMatch = await findBestMatch(userId, session);
+
+    if (currentMatch) {
+      // Update session with new current match
+      session.current_match_user_id = currentMatch.user._id;
+      await session.save();
+      message = `I found someone special for you! Meet ${currentMatch.user.firstName}, ${currentMatch.user.age}. You both share ${currentMatch.commonInterests.slice(0, 2).join(' and ')}.`;
+    } else {
+      // Clear current match if no matches available
+      session.current_match_user_id = null;
+      await session.save();
+      message = getNoMatchFoundMessage(user);
+    }
+  }
+
+  // Check if there are more potential matches
+  const hasMoreMatches = await checkForMoreMatches(userId, session);
+
+  return {
+    currentMatch,
+    hasMoreMatches,
+    sessionId: session._id.toString(),
+    message
+  };
+};
 
 const getMatchmaking = async (
   userId: Types.ObjectId,
@@ -55,7 +130,7 @@ const getMatchmaking = async (
     user_id: userId,
     message: match ?
       `${greeting}\n\nI found someone special for you! Meet ${match.user.firstName}, ${match.user.age}. You both share ${match.commonInterests.slice(0, 2).join(' and ')}. What do you think?` :
-      `${greeting}\n\nI'm still looking for perfect matches for you. Tell me more about what you're looking for in a partner.`,
+      `${greeting}\n\n${getNoMatchFoundMessage(user)}`,
     message_type: 'ai',
     match_data: match ? {
       user_id: match.user._id,
@@ -71,6 +146,10 @@ const getMatchmaking = async (
   if (match) {
     session.current_match_user_id = match.user._id;
     await session.save();
+  } else {
+    // Clear current match if no matches available
+    session.current_match_user_id = null;
+    await session.save();
   }
 
   // Check if there are more potential matches
@@ -79,7 +158,7 @@ const getMatchmaking = async (
   return {
     greeting: match ?
       `${greeting}\n\nI found someone special for you! Meet ${match.user.firstName}, ${match.user.age}. You both share ${match.commonInterests.slice(0, 2).join(' and ')}. What do you think?` :
-      `${greeting}\n\nI'm still looking for perfect matches for you. Tell me more about what you're looking for in a partner.`,
+      `${greeting}\n\n${getNoMatchFoundMessage(user)}`,
     currentMatch: match,
     hasMoreMatches,
     sessionId: session._id.toString()
@@ -158,6 +237,9 @@ const handleAction = async (
     await session.save();
   } else {
     responseMessage += '\n\nI\'m looking for more matches for you. Tell me more about your preferences to help me find better matches.';
+    // Clear current match if no more matches
+    session.current_match_user_id = null;
+    await session.save();
   }
 
   // Save AI response
@@ -804,6 +886,50 @@ const getQuickQuestions = (): string[] => {
   ];
 };
 
+// Generate no match found message with personalized suggestions
+const getNoMatchFoundMessage = (user: any): string => {
+  const suggestions = [];
+  const firstName = user.firstName || 'there';
+
+  // Analyze user profile to give specific suggestions
+  if (!user.image || user.image.length < 3) {
+    suggestions.push('adding more photos to your profile');
+  }
+
+  if (!user.aboutMe || user.aboutMe.length < 30) {
+    suggestions.push('writing a more detailed bio');
+  }
+
+  if (user.likeToMeet && user.likeToMeet.length === 1) {
+    suggestions.push('expanding your gender preferences');
+  }
+
+  if (user.age) {
+    const restrictiveAge = user.age < 25 || user.age > 35;
+    if (restrictiveAge) {
+      suggestions.push('considering a wider age range');
+    }
+  }
+
+  // Create personalized message based on profile completeness
+  let message = `Hey ${firstName}! 🤔 I've looked through all the available profiles, but I haven't found any perfect matches for you right now.\n\n`;
+
+  if (suggestions.length > 0) {
+    message += `💡 **Here's how we can find you better matches:**\n`;
+    message += suggestions.map(s => `• Try ${s}`).join('\n');
+    message += '\n\n';
+  }
+
+  message += `🔄 **What happens next:**\n`;
+  message += `• New users join daily, so check back soon!\n`;
+  message += `• I'll keep learning your preferences\n`;
+  message += `• Consider expanding your search criteria\n\n`;
+
+  message += `✨ **Remember:** Quality matches are worth waiting for! The right person might join tomorrow. Stay positive! 💫`;
+
+  return message;
+};
+
 // Calculate distance between two points (Haversine formula)
 const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
   const R = 6371; // Earth's radius in kilometers
@@ -816,9 +942,9 @@ const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: numbe
   return R * c;
 };
 
-
 export const AIChatService = {
   getMatchmaking,
   handleAction,
-  handleQuickQuestions
+  handleQuickQuestions,
+  getCurrentMatch // New method for getting current match
 };

@@ -6,14 +6,34 @@
     "auditLog": "R:\\projects\\ai-match-making-backend\\winston\\error\\.cfcd201b0e8bac13e4180481bc7b72e409f6cfeb-audit.json",
     "files": [
         {
-            "date": 1758345389582,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\20-09-2025-11-error.log",
-            "hash": "66c21ef2e1ad404fbce9ee91371ad80f3a175d04af5a1cee03cd4da1f32f9bbf"
+            "date": 1758363455234,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\20-09-2025-16-error.log",
+            "hash": "89284ce572fbd37850faba44a1aeadfdf56732d33de6cb2cf47a2b65f6e4aadb"
         },
         {
-            "date": 1758348250151,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\20-09-2025-12-error.log",
-            "hash": "edda4a5e04992b19ca88e0abff8e6daba1590fa9c95a27cc3c2d807b49a4ed81"
+            "date": 1758366466854,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\20-09-2025-17-error.log",
+            "hash": "69834378c0b1b6f4780f351f4e14961aea9fa1577df7391cf1c703876bd29544"
+        },
+        {
+            "date": 1758370318421,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\20-09-2025-18-error.log",
+            "hash": "fa7d7a4d05b5cc6ec387d120ed8d6a8bfa27e221a2401046c11e7f6a3c89c547"
+        },
+        {
+            "date": 1758432916387,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\21-09-2025-11-error.log",
+            "hash": "9d8f34ac034cde2c6d7b373125f1f448c7997352677b6a388402e35d31ab2de8"
+        },
+        {
+            "date": 1758447254539,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\21-09-2025-15-error.log",
+            "hash": "669475498daa6ae75a8b741db6006aaecf387860a65cffaa4d934905ba39a6ac"
+        },
+        {
+            "date": 1758448868569,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\error\\21-09-2025-16-error.log",
+            "hash": "73532b9c85ff6adc597d9bd562eead65acbdf195cbe3b7ac1ad2cb12fadc2e0e"
         }
     ],
     "hashType": "sha256"

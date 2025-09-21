@@ -5,6 +5,22 @@ import sendResponse from '../../../shared/sendResponse';
 import { AIChatService } from './ai-chat.service';
 import { Types } from 'mongoose';
 
+// Get current match suggestion - NEW API
+const getCurrentMatch = catchAsync(async (req: Request, res: Response) => {
+  const { id } = req.user as { id: string };
+
+  const result = await AIChatService.getCurrentMatch(
+    new Types.ObjectId(id)
+  );
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: 'Current match retrieved successfully',
+    data: result,
+  });
+});
+
 // Start a new chat session
 const getMatchmaking = catchAsync(async (req: Request, res: Response) => {
   const { id } = req.user as { id: string };
@@ -27,15 +43,6 @@ const getMatchmaking = catchAsync(async (req: Request, res: Response) => {
 const handleAction = catchAsync(async (req: Request, res: Response) => {
   const { id } = req.user as { id: string };
   const { action, target_user_id } = req.body; // 'pass' | 'interest' and target user ID
-
-  if (!action || !target_user_id) {
-    return sendResponse(res, {
-      statusCode: StatusCodes.BAD_REQUEST,
-      success: false,
-      message: 'Action and target_user_id are required',
-      data: null,
-    });
-  }
 
   if (!['pass', 'interest'].includes(action)) {
     return sendResponse(res, {
@@ -79,6 +86,7 @@ const handleQuickQuestions = catchAsync(async (req: Request, res: Response) => {
 });
 
 export const AIChatController = {
+  getCurrentMatch, // New controller method
   getMatchmaking,
   handleAction,
   handleQuickQuestions,
