@@ -1,0 +1,4 @@
+Tue Sep 23 2025 11:50:12 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 37.088 ms
+Tue Sep 23 2025 11:57:35 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/register 201 - 133.306 ms
+Tue Sep 23 2025 11:57:42 [SERVER-NAME] info: Mail send successfully
+Tue Sep 23 2025 11:58:5 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/verify-otp 200 - 16.982 ms

@@ -21,7 +21,6 @@ router
                { fieldName: FOLDER_NAMES.BODY_IMAGE, forceSingle: true },
                { fieldName: FOLDER_NAMES.HEAD_SHOT_IMAGE, forceSingle: true },
           ),
-          validateRequest(UserValidation.updateUserZodSchema),
           UserController.updateProfile,
      );
 

@@ -5,6 +5,7 @@ import config from '../../../config';
 import { USER_ROLES } from '../../../enums/user';
 import AppError from '../../../errors/AppError';
 import { IUser, UserModel, BodyStats, EduJob, Lifestyle, Habits, Interests } from './user.interface';
+import { Gender } from '../../../enums/files';
 
 
 // Nested schemas for complex fields
@@ -102,6 +103,7 @@ const userSchema = new Schema<IUser, UserModel>(
           },
           gender: {
                type: String,
+               enum: Object.values(Gender),
                default: null,
           },
           location: {
@@ -143,6 +145,7 @@ const userSchema = new Schema<IUser, UserModel>(
           },
           likeToMeet: {
                type: [String],
+               enum: Object.values(Gender),
                default: [],
           },
           relationType: {

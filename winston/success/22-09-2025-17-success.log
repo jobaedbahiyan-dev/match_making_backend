@@ -1,0 +1,57 @@
+Mon Sep 22 2025 17:0:12 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/matchmaking 200 - 17.602 ms
+Mon Sep 22 2025 17:0:32 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 8.073 ms
+Mon Sep 22 2025 17:0:39 [SERVER-NAME] info: Mail send successfully
+Mon Sep 22 2025 17:1:13 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/verify-otp 200 - 5.013 ms
+Mon Sep 22 2025 17:1:19 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 8.466 ms
+Mon Sep 22 2025 17:1:54 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 19.216 ms
+Mon Sep 22 2025 17:2:5 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 14.354 ms
+Mon Sep 22 2025 17:2:6 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 9.028 ms
+Mon Sep 22 2025 17:2:10 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 9.276 ms
+Mon Sep 22 2025 17:2:39 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 15.081 ms
+Mon Sep 22 2025 17:2:39 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 9.077 ms
+Mon Sep 22 2025 17:2:47 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 9.209 ms
+Mon Sep 22 2025 17:3:5 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 10.655 ms
+Mon Sep 22 2025 17:3:8 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 7.885 ms
+Mon Sep 22 2025 17:3:40 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 15.832 ms
+Mon Sep 22 2025 17:3:40 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 13.722 ms
+Mon Sep 22 2025 17:3:45 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 8.558 ms
+Mon Sep 22 2025 17:5:27 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 22 2025 17:5:27 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 22 2025 17:5:27 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 22 2025 17:5:27 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 22 2025 17:5:30 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 22 2025 17:5:30 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 22 2025 17:5:30 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 22 2025 17:5:30 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 22 2025 17:5:37 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 34.310 ms
+Mon Sep 22 2025 17:6:12 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 45.002 ms
+Mon Sep 22 2025 17:6:12 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 11.719 ms
+Mon Sep 22 2025 17:11:59 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 10.944 ms
+Mon Sep 22 2025 17:16:26 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 13.102 ms
+Mon Sep 22 2025 17:17:25 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 9.751 ms
+Mon Sep 22 2025 17:17:31 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 21.601 ms
+Mon Sep 22 2025 17:17:31 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 20.031 ms
+Mon Sep 22 2025 17:17:31 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 9.145 ms
+Mon Sep 22 2025 17:17:31 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 14.433 ms
+Mon Sep 22 2025 17:17:32 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 12.991 ms
+Mon Sep 22 2025 17:17:32 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 17.220 ms
+Mon Sep 22 2025 17:17:32 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 10.444 ms
+Mon Sep 22 2025 17:17:33 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 35.177 ms
+Mon Sep 22 2025 17:17:33 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 10.399 ms
+Mon Sep 22 2025 17:17:34 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 23.692 ms
+Mon Sep 22 2025 17:17:34 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 13.307 ms
+Mon Sep 22 2025 17:17:34 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 14.852 ms
+Mon Sep 22 2025 17:17:35 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 14.412 ms
+Mon Sep 22 2025 17:17:35 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 13.463 ms
+Mon Sep 22 2025 17:17:39 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 15.153 ms
+Mon Sep 22 2025 17:17:54 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 9.165 ms
+Mon Sep 22 2025 17:18:21 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 16.300 ms
+Mon Sep 22 2025 17:18:30 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 20.647 ms
+Mon Sep 22 2025 17:18:30 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 13.076 ms
+Mon Sep 22 2025 17:18:33 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 16.483 ms
+Mon Sep 22 2025 17:18:47 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 21.489 ms
+Mon Sep 22 2025 17:22:23 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 13.546 ms
+Mon Sep 22 2025 17:25:44 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 17.329 ms
+Mon Sep 22 2025 17:25:50 [SERVER-NAME] info: Mail send successfully
+Mon Sep 22 2025 17:26:4 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/verify-otp 200 - 11.377 ms
+Mon Sep 22 2025 17:26:10 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/update-location 200 - 22.015 ms

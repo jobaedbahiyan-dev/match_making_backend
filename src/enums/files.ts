@@ -17,9 +17,9 @@ export enum FOLDER_NAMES {
      OTHERS = 'others',
 }
 export enum Gender {
-     Male = 'male',
-     Female = 'female',
-     NonBinary = 'non-binary',
-     Trans = 'trans',
-     Other = 'other',
+     Man = 'Man',
+     Woman = 'Woman',
+     NonBinary = 'Nonbinary',
+     Trans = 'Trans',
+     Other = 'Other',
 }

@@ -1,0 +1,34 @@
+Tue Sep 23 2025 12:0:17 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 37.860 ms
+Tue Sep 23 2025 12:1:17 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 20.219 ms
+Tue Sep 23 2025 12:3:32 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 27.791 ms
+Tue Sep 23 2025 12:3:33 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 98.989 ms
+Tue Sep 23 2025 12:4:46 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/update-location 200 - 17.686 ms
+Tue Sep 23 2025 12:4:48 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/current-match 200 - 2111.520 ms
+Tue Sep 23 2025 12:7:45 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/matchmaking 200 - 44.632 ms
+Tue Sep 23 2025 12:7:52 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 200 - 2022.887 ms
+Tue Sep 23 2025 12:8:13 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 18.332 ms
+Tue Sep 23 2025 12:8:13 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 16.841 ms
+Tue Sep 23 2025 12:8:23 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 13.075 ms
+Tue Sep 23 2025 12:8:29 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/current-match 200 - 2037.969 ms
+Tue Sep 23 2025 12:8:38 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/current-match 200 - 2032.940 ms
+Tue Sep 23 2025 12:12:34 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/register 201 - 35.910 ms
+Tue Sep 23 2025 12:12:40 [SERVER-NAME] info: Mail send successfully
+Tue Sep 23 2025 12:13:13 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 34.258 ms
+Tue Sep 23 2025 12:13:16 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/login 200 - 16.140 ms
+Tue Sep 23 2025 12:13:23 [SERVER-NAME] info: Mail send successfully
+Tue Sep 23 2025 12:14:2 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 5.994 ms
+Tue Sep 23 2025 12:21:51 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/register 201 - 61.977 ms
+Tue Sep 23 2025 12:21:58 [SERVER-NAME] info: Mail send successfully
+Tue Sep 23 2025 12:22:19 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/verify-otp 200 - 20.013 ms
+Tue Sep 23 2025 12:26:10 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 33.183 ms
+Tue Sep 23 2025 12:26:11 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 107.991 ms
+Tue Sep 23 2025 12:32:13 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 57.988 ms
+Tue Sep 23 2025 12:34:36 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/register 201 - 34.926 ms
+Tue Sep 23 2025 12:34:42 [SERVER-NAME] info: Mail send successfully
+Tue Sep 23 2025 12:35:6 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 13.301 ms
+Tue Sep 23 2025 12:36:39 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/login 200 - 10.526 ms
+Tue Sep 23 2025 12:36:45 [SERVER-NAME] info: Mail send successfully
+Tue Sep 23 2025 12:37:7 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 12.446 ms
+Tue Sep 23 2025 12:44:37 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 170.924 ms
+Tue Sep 23 2025 12:48:17 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/update-location 200 - 18.088 ms
+Tue Sep 23 2025 12:48:19 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/current-match 200 - 2065.769 ms

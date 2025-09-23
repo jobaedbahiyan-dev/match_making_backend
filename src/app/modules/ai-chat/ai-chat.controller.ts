@@ -26,7 +26,24 @@ const getMatchmaking = catchAsync(async (req: Request, res: Response) => {
   const { id } = req.user as { id: string };
   const { message } = req.body; // Optional: user's preferences/message
 
-  const result = await AIChatService.getMatchmaking(
+  const result = await AIChatService.sendUserMessage(
+    new Types.ObjectId(id),
+    message
+  );
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: 'Matchmaking data retrieved successfully',
+    data: result,
+  });
+});
+// Start a new chat session
+const getHistory = catchAsync(async (req: Request, res: Response) => {
+  const { id } = req.user as { id: string };
+  const { message } = req.body; // Optional: user's preferences/message
+
+  const result = await AIChatService.getChatHistory(
     new Types.ObjectId(id),
     message
   );
@@ -90,4 +107,5 @@ export const AIChatController = {
   getMatchmaking,
   handleAction,
   handleQuickQuestions,
+  getHistory,
 };

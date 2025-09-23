@@ -1,0 +1,10 @@
+Mon Sep 22 2025 21:9:26 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 5.311 ms
+Mon Sep 22 2025 21:28:20 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 10.546 ms
+Mon Sep 22 2025 21:28:58 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/login 400 - 19.174 ms
+Mon Sep 22 2025 21:29:38 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/verify-otp 400 - 9.358 ms
+Mon Sep 22 2025 21:34:21 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 10.107 ms
+Mon Sep 22 2025 21:42:35 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/users/profile 404 - 2.606 ms
+Mon Sep 22 2025 21:42:44 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/users/profile 404 - 2.804 ms
+Mon Sep 22 2025 21:51:10 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 9.973 ms
+Mon Sep 22 2025 21:54:21 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 10.015 ms
+Mon Sep 22 2025 21:59:15 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 6.682 ms

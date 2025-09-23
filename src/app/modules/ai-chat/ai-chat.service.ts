@@ -53,19 +53,19 @@ const getRandomGreeting = (firstName: string): string => {
 // Sentiment analysis for appropriate responses
 const analyzeSentiment = (message: string): 'positive' | 'negative' | 'neutral' => {
   if (!message) return 'neutral';
-  
+
   const positiveWords = ['great', 'awesome', 'perfect', 'love', 'excited', 'happy', 'amazing', 'wonderful', 'fantastic', 'good'];
   const negativeWords = ['disappointed', 'frustrated', 'sad', 'annoyed', 'tired', 'boring', 'bad', 'terrible', 'awful', 'hate'];
-  
+
   const words = message.toLowerCase().split(' ');
   let positiveCount = 0;
   let negativeCount = 0;
-  
+
   words.forEach(word => {
     if (positiveWords.some(pw => word.includes(pw))) positiveCount++;
     if (negativeWords.some(nw => word.includes(nw))) negativeCount++;
   });
-  
+
   if (positiveCount > negativeCount) return 'positive';
   if (negativeCount > positiveCount) return 'negative';
   return 'neutral';
@@ -90,7 +90,7 @@ const getEmotionalResponse = (userMood: string): string => {
       "I'm here to help you find something special"
     ]
   };
-  
+
   const options = responses[userMood as keyof typeof responses] || responses.neutral;
   return options[Math.floor(Math.random() * options.length)];
 };
@@ -99,37 +99,37 @@ const getEmotionalResponse = (userMood: string): string => {
 const createMatchStory = (user: any, match: any, matchData: any): string => {
   const stories = [
     `So I found ${match.firstName}! Here's what caught my attention - ${match.firstName} is ${match.age} and actually shares your love for ${matchData.commonInterests[0]}. I have a feeling you two would have endless conversations about it. Plus, they seem to have that same energy you do. What do you think?`,
-    
+
     `Meet ${match.firstName}! I'm excited about this one. ${match.firstName} is ${match.age} and I noticed you both are into ${matchData.commonInterests[0]}${matchData.commonInterests[1] ? ' and ' + matchData.commonInterests[1] : ''}. Something tells me you'd really click - there's just this compatible vibe I'm picking up. Want to see what you think?`,
-    
+
     `I've got someone special for you - ${match.firstName}! What drew me to ${match.firstName} for you is the ${matchData.commonInterests[0]} connection, plus ${match.firstName} is ${match.age} which fits perfectly with what you're looking for. I honestly think you two would surprise each other in the best way. Interested?`,
-    
+
     `Found someone interesting! ${match.firstName}, ${match.age}, and here's why I think you'll like them - you both share a passion for ${matchData.commonInterests[0]}. There's something about ${match.firstName}'s profile that just screams 'compatible' with yours. Ready to take a look?`
   ];
-  
+
   return stories[Math.floor(Math.random() * stories.length)];
 };
 
 // Advanced no match messages with coaching questions
 const getAdvancedNoMatchMessage = (user: any, attempts: number = 0): string => {
   const firstName = user.firstName || 'there';
-  
+
   const firstTimeMessages = [
     `Hey ${firstName}! I've been carefully going through profiles, and honestly, I want to find you someone truly special, not just anyone. Quality matches take time to find, but that means better connections, right? While we wait for more amazing people to join, tell me - what's the most important thing you're looking for in someone?`,
-    
+
     `${firstName}, I've looked through everyone available, and here's the thing - I'd rather wait for the right person than suggest someone who's just okay. New people join every day though! Quick question: what's your idea of a perfect first conversation?`,
-    
+
     `Hi ${firstName}! So I've been selective on purpose because I can tell you deserve someone amazing. The good matches might be taking their time to join, which actually shows they're serious about finding real connections. What's something about yourself that you think people don't notice at first but absolutely should?`
   ];
 
   const multipleAttemptsMessages = [
     `${firstName}, I'm being really particular for you because I can see you're someone special. While we're building up our community of awesome people, want to tell me about a time when you felt truly understood by someone? It helps me know what to look for.`,
-    
+
     `Hey ${firstName}! Still on the hunt for your perfect match, and honestly, I love how patient you're being. Sometimes the best connections happen when we're not forcing it. In the meantime, what's one thing that always makes you smile when you think about it?`,
-    
+
     `${firstName}, you know what I've noticed? The people who are worth waiting for are usually worth the wait. New members join regularly, so I'm optimistic! Quick question - if you could share one story about yourself that would make someone want to know you better, what would it be?`
   ];
-  
+
   const messages = attempts > 2 ? multipleAttemptsMessages : firstTimeMessages;
   return messages[Math.floor(Math.random() * messages.length)];
 };
@@ -139,7 +139,7 @@ const getTimeAwareContext = (): string => {
   const now = new Date();
   const hour = now.getHours();
   const day = now.getDay();
-  
+
   if (day === 0 || day === 6) { // Weekend
     if (hour < 11) {
       return "Weekend mornings are perfect for this! Nothing like starting the weekend with some hope for romance";
@@ -148,15 +148,15 @@ const getTimeAwareContext = (): string => {
     }
     return "Weekend vibes are the best for finding connections";
   }
-  
+
   if (hour >= 22 || hour <= 6) { // Late night/early morning
     return "Late night searching? Either you're really hopeful or you can't sleep thinking about finding someone special";
   }
-  
+
   if (hour >= 12 && hour <= 14) { // Lunch time
     return "Lunch break matchmaking? I like your priorities!";
   }
-  
+
   return "";
 };
 
@@ -166,8 +166,8 @@ const simulateHumanDelay = async (messageLength: number): Promise<void> => {
   const baseTime = (wordCount / 60) * 60 * 1000; // 60 words per minute
   const variance = 0.4;
   const actualTime = baseTime * (1 + (Math.random() - 0.5) * variance);
-  const delayTime = Math.min(Math.max(actualTime, 1500), 6000); // 1.5s to 6s
-  
+  const delayTime = Math.min(Math.max(actualTime, 500), 2000); // 1s to 3s
+
   await new Promise(resolve => setTimeout(resolve, delayTime));
 };
 
@@ -191,7 +191,7 @@ const updateUserMemory = async (userId: Types.ObjectId, interaction: any): Promi
   // Update user memory based on interactions
   const session = await ChatSession.findOneAndUpdate(
     { user_id: userId, status: 'active' },
-    { 
+    {
       $inc: { interaction_count: 1 },
       $set: { last_interaction: new Date() }
     },
@@ -247,7 +247,7 @@ const getCurrentMatch = async (
         reasons: matchData.reasons,
         distance: matchData.distance
       };
-      
+
       // Create engaging story-based message
       const timeContext = getTimeAwareContext();
       const storyMessage = createMatchStory(user, matchUser, matchData);
@@ -263,14 +263,14 @@ const getCurrentMatch = async (
   if (!currentMatch) {
     // Add small delay for human-like behavior
     await simulateHumanDelay(100);
-    
+
     currentMatch = await findBestMatch(userId, session);
-    
+
     if (currentMatch) {
       // Update session with new current match
       session.current_match_user_id = currentMatch.user._id;
       await session.save();
-      
+
       // Create personalized message
       const storyMessage = createMatchStory(user, currentMatch.user, currentMatch);
       const timeContext = getTimeAwareContext();
@@ -313,7 +313,7 @@ const getMatchmaking = async (
 
   // Analyze user message sentiment for personalized response
   const userMood = userMessage ? analyzeSentiment(userMessage) : 'neutral';
-  
+
   // Add realistic delay
   await simulateHumanDelay(userMessage?.length || 50);
 
@@ -340,7 +340,7 @@ const getMatchmaking = async (
   const baseGreeting = getRandomGreeting(user.firstName || 'there');
   const emotionalResponse = getEmotionalResponse(userMood);
   const timeContext = getTimeAwareContext();
-  
+
   const greeting = `${baseGreeting} ${emotionalResponse}${timeContext ? ` ${timeContext}` : ''}`;
 
   // Find a match
@@ -395,6 +395,384 @@ const getMatchmaking = async (
     sessionId: session._id.toString()
   };
 };
+const sendUserMessage = async (
+  userId: Types.ObjectId,
+  userMessage: string
+): Promise<{
+  userMessage: any;
+  aiResponse: any;
+  currentMatch: any;
+  hasMoreMatches: boolean;
+}> => {
+  const user = await User.findById(userId);
+  if (!user) {
+    throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
+  }
+
+  // Get or create active session
+  let session = await ChatSession.findOne({
+    user_id: userId,
+    status: 'active'
+  });
+
+  if (!session) {
+    session = await ChatSession.create({
+      user_id: userId,
+      shown_users: [],
+      user_preferences: '',
+      status: 'active'
+    });
+  }
+
+  // Save user message first
+  const savedUserMessage = await ChatMessage.create({
+    session_id: session._id,
+    user_id: userId,
+    message: userMessage,
+    message_type: 'user'
+  });
+
+  // Analyze user message and determine response type
+  let aiResponseText = '';
+  let currentMatch = null;
+
+  // Check if it's a quick question first
+  const quickResponse = await handleQuickQuestions(userMessage, userId.toString());
+
+  if (quickResponse) {
+    // It's a quick question - just respond without changing match
+    aiResponseText = quickResponse;
+
+    // Keep existing current match if any
+    if (session.current_match_user_id) {
+      const matchUser = await User.findById(session.current_match_user_id);
+      if (matchUser) {
+        const matchData = calculateEnhancedMatchScore(user, matchUser, session.user_preferences);
+        currentMatch = {
+          user: matchUser,
+          matchScore: matchData.score,
+          commonInterests: matchData.commonInterests,
+          reasons: matchData.reasons,
+          distance: matchData.distance
+        };
+      }
+    }
+  } else {
+    // It's a preference/requirement message - find new match based on preferences
+
+    // UPDATE: Check if user is giving new preferences/requirements
+    const isPreferenceMessage = checkIfPreferenceMessage(userMessage);
+
+    if (isPreferenceMessage) {
+      // Update user preferences
+      session.user_preferences = userMessage;
+
+      // IMPORTANT: Clear current match to find new one based on preferences
+      session.current_match_user_id = null;
+      await session.save();
+
+      // Find NEW match based on updated preferences
+      const newMatch = await findBestMatch(userId, session);
+
+      if (newMatch) {
+        // Set as current match
+        session.current_match_user_id = newMatch.user._id;
+        await session.save();
+
+        currentMatch = newMatch;
+
+        // Generate response based on preference matching
+        const userMood = analyzeSentiment(userMessage);
+        const emotionalResponse = getEmotionalResponse(userMood);
+        const matchStory = createPreferenceBasedMatchStory(user, newMatch.user, newMatch, userMessage);
+
+        aiResponseText = `${emotionalResponse} I totally understand what you're looking for! ${matchStory}`;
+      } else {
+        // No matches found for the specific preferences
+        const memory = await getUserMemory(userId);
+        aiResponseText = `I understand your preferences! ${getAdvancedNoMatchMessage(user, memory.noMatchAttempts)} Don't worry, new people join regularly who might match exactly what you're looking for.`;
+      }
+    } else {
+      // Regular conversation - maintain current match
+      if (session.current_match_user_id) {
+        const matchUser = await User.findById(session.current_match_user_id);
+
+        if (matchUser) {
+          // Return existing match with conversational response
+          const matchData = calculateEnhancedMatchScore(user, matchUser, session.user_preferences);
+          currentMatch = {
+            user: matchUser,
+            matchScore: matchData.score,
+            commonInterests: matchData.commonInterests,
+            reasons: matchData.reasons,
+            distance: matchData.distance
+          };
+
+          // Generate conversational AI response about current match
+          const responses = [
+            `I can see you're interested in chatting! I still think ${matchUser.firstName} could be a great match for you. What do you think about them?`,
+            `Thanks for sharing that with me! Speaking of connections, how are you feeling about ${matchUser.firstName}? They seem like they'd match your energy.`,
+            `I love our conversation! By the way, I'm still excited about ${matchUser.firstName} as a potential match for you. Ready to make a decision?`
+          ];
+
+          aiResponseText = responses[Math.floor(Math.random() * responses.length)];
+        } else {
+          // Clear invalid match and find new one
+          session.current_match_user_id = null;
+          await session.save();
+        }
+      }
+
+      // If no current match, find new one and create introduction
+      if (!currentMatch) {
+        const newMatch = await findBestMatch(userId, session);
+
+        if (newMatch) {
+          // Set as current match
+          session.current_match_user_id = newMatch.user._id;
+          await session.save();
+
+          currentMatch = newMatch;
+
+          // Create engaging introduction based on user's message
+          const userMood = analyzeSentiment(userMessage);
+          const emotionalResponse = getEmotionalResponse(userMood);
+          const matchStory = createMatchStory(user, newMatch.user, newMatch);
+
+          aiResponseText = `${emotionalResponse} ${matchStory}`;
+        } else {
+          // No matches available
+          const memory = await getUserMemory(userId);
+          aiResponseText = getAdvancedNoMatchMessage(user, memory.noMatchAttempts);
+        }
+      }
+    }
+  }
+
+  // Save AI response
+  const savedAiMessage = await ChatMessage.create({
+    session_id: session._id,
+    user_id: userId,
+    message: aiResponseText,
+    message_type: 'ai',
+    match_data: currentMatch ? {
+      user_id: currentMatch.user._id,
+      user_firstName: currentMatch.user.firstName,
+      user_lastName: currentMatch.user.lastName,
+      user_age: currentMatch.user.age,
+      user_gender: currentMatch.user.gender,
+      user_image: currentMatch.user.image || [], // FIXED: Add complete user info
+      match_score: currentMatch.matchScore,
+      common_interests: currentMatch.commonInterests,
+      distance: currentMatch.distance
+    } : undefined
+  });
+
+  // Check for more matches
+  const hasMoreMatches = await checkForMoreMatches(userId, session);
+
+  return {
+    userMessage: savedUserMessage,
+    aiResponse: savedAiMessage,
+    currentMatch,
+    hasMoreMatches
+  };
+};
+
+// Helper function to check if message contains preferences/requirements
+const checkIfPreferenceMessage = (message: string): boolean => {
+  const lowerMessage = message.toLowerCase();
+
+  // Keywords that indicate user is giving preferences
+  const preferenceKeywords = [
+    'i want', 'i like', 'i prefer', 'i need', 'looking for', 'find me',
+    'interested in', 'type of', 'kind of', 'should be', 'must be',
+    'age', 'height', 'education', 'job', 'profession', 'hobby', 'interest',
+    'religion', 'lifestyle', 'personality', 'trait', 'quality',
+    'ami chai', 'amar posondo', 'khuje deo', 'ai rokom', 'ei type',
+    'boyos', 'education', 'chakri', 'hobby', 'interest'
+  ];
+
+  // Check if message contains preference keywords
+  const hasPreferenceKeywords = preferenceKeywords.some(keyword =>
+    lowerMessage.includes(keyword)
+  );
+
+  // Also check if message is longer and descriptive (likely preferences)
+  const isDescriptive = message.length > 30 && !message.includes('?');
+
+  return hasPreferenceKeywords || isDescriptive;
+};
+
+// Create match story based on user preferences
+const createPreferenceBasedMatchStory = (user: any, match: any, matchData: any, userPreferences: string): string => {
+  const firstName = user.firstName || 'there';
+  const matchName = match.firstName;
+  const matchAge = match.age;
+
+  // Analyze what user mentioned in preferences
+  const prefs = userPreferences.toLowerCase();
+  let matchingAspects = [];
+
+  if (prefs.includes('age') || prefs.includes('boyos')) {
+    matchingAspects.push(`${matchName} is ${matchAge} which fits perfectly`);
+  }
+
+  if (prefs.includes('education') || prefs.includes('educated')) {
+    if (match.eduJob?.educationLevel) {
+      matchingAspects.push(`${matchName} has ${match.eduJob.educationLevel} education`);
+    }
+  }
+
+  if (prefs.includes('job') || prefs.includes('profession') || prefs.includes('chakri')) {
+    if (match.eduJob?.jobTitle) {
+      matchingAspects.push(`works as ${match.eduJob.jobTitle}`);
+    }
+  }
+
+  if (matchData.commonInterests && matchData.commonInterests.length > 0) {
+    matchingAspects.push(`shares your interest in ${matchData.commonInterests[0]}`);
+  }
+
+  const aspects = matchingAspects.length > 0
+    ? matchingAspects.slice(0, 2).join(' and ')
+    : `has a ${matchData.score}% compatibility with what you described`;
+
+  const stories = [
+    `Based on what you told me, I found ${matchName}! ${aspects}. I think ${matchName} matches exactly what you're looking for. What do you think?`,
+
+    `Perfect! Here's ${matchName} who fits your preferences - ${aspects}. I have a really good feeling about this match for you!`,
+
+    `Found someone special based on your requirements! Meet ${matchName} - ${aspects}. This could be exactly what you're looking for!`
+  ];
+
+  return stories[Math.floor(Math.random() * stories.length)];
+};
+
+// Updated getChatHistory to include initial match and greeting for first-time users
+const getChatHistory = async (
+  userId: Types.ObjectId,
+  limit: number = 50
+): Promise<{
+  messages: any[];
+  currentMatch: any;
+  sessionId: string;
+  hasMoreMatches: boolean;
+}> => {
+  const user = await User.findById(userId);
+  if (!user) {
+    throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
+  }
+
+  let session = await ChatSession.findOne({
+    user_id: userId,
+    status: 'active'
+  });
+
+  let isNewSession = false;
+
+  if (!session) {
+    // Create new session for first-time user
+    session = await ChatSession.create({
+      user_id: userId,
+      shown_users: [],
+      user_preferences: '',
+      status: 'active'
+    });
+    isNewSession = true;
+  }
+
+  // Get existing messages
+  let messages = await ChatMessage.find({
+    session_id: session._id
+  })
+    .sort({ createdAt: -1 })
+    .limit(limit)
+    .populate('user_id', 'firstName lastName')
+    .lean();
+
+  // If new session or no messages, create initial greeting with match
+  if (isNewSession || messages.length === 0) {
+    // Find initial match for new user
+    const initialMatch = await findBestMatch(userId, session);
+
+    let greetingMessage = '';
+
+    if (initialMatch) {
+      // Set as current match
+      session.current_match_user_id = initialMatch.user._id;
+      await session.save();
+
+      // Create welcome greeting with match
+      const baseGreeting = getRandomGreeting(user.firstName || 'there');
+      const matchStory = createMatchStory(user, initialMatch.user, initialMatch);
+      greetingMessage = `${baseGreeting}\n\n${matchStory}`;
+
+      const isExist = await User.findById(initialMatch.user._id).select('images firstName lastName ');
+      // Save initial AI greeting message
+      const initialAiMessage = await ChatMessage.create({
+        session_id: session._id,
+        user_id: userId,
+        message: greetingMessage,
+        message_type: 'ai',
+        match_data: {
+          user_id: initialMatch.user._id,
+          user_firstName: isExist?.firstName || initialMatch.user.firstName,
+          user_lastName: isExist?.lastName || initialMatch.user.lastName,
+          user_image: isExist?.image || initialMatch.user.image,
+          user_age: initialMatch.user.age,
+          match_score: initialMatch.matchScore,
+          common_interests: initialMatch.commonInterests,
+          distance: initialMatch.distance
+        }
+      });
+
+      messages = [initialAiMessage];
+    } else {
+      // No matches available for new user
+      greetingMessage = `${getRandomGreeting(user.firstName || 'there')}\n\n${getAdvancedNoMatchMessage(user, 0)}`;
+
+      // Save no-match greeting
+      const initialAiMessage = await ChatMessage.create({
+        session_id: session._id,
+        user_id: userId,
+        message: greetingMessage,
+        message_type: 'ai'
+      });
+
+      messages = [initialAiMessage];
+    }
+  }
+
+  // Get current match info
+  let currentMatch = null;
+  if (session.current_match_user_id) {
+    const matchUser = await User.findById(session.current_match_user_id);
+    if (matchUser) {
+      const matchData = calculateEnhancedMatchScore(user, matchUser, session.user_preferences);
+      currentMatch = {
+        user: matchUser,
+        matchScore: matchData.score,
+        commonInterests: matchData.commonInterests,
+        reasons: matchData.reasons,
+        distance: matchData.distance
+      };
+    } else {
+      // Clear invalid match
+      session.current_match_user_id = null;
+      await session.save();
+    }
+  }
+
+  const hasMoreMatches = await checkForMoreMatches(userId, session);
+
+  return {
+    messages: messages.reverse(), // Reverse to show chronological order (oldest first)
+    currentMatch,
+    sessionId: session._id.toString(),
+    hasMoreMatches
+  };
+};
 
 // Handle pass or interest action with enhanced responses
 const handleAction = async (
@@ -421,7 +799,7 @@ const handleAction = async (
   }
 
   // Add human-like delay
-  await simulateHumanDelay(80);
+  await simulateHumanDelay(30);
 
   // Save the action
   await MatchAction.findOneAndUpdate(
@@ -570,14 +948,14 @@ const findBestMatch = async (userId: Types.ObjectId, session: any) => {
 
   // Sort by score and add some randomness to top matches for variety
   scoredMatches.sort((a, b) => b.matchScore - a.matchScore);
-  
+
   // Add some randomness to top 5 matches to avoid always showing the same person first
   const topMatches = scoredMatches.slice(0, Math.min(5, scoredMatches.length));
   if (topMatches.length > 1) {
     const randomIndex = Math.floor(Math.random() * Math.min(3, topMatches.length));
     return topMatches[randomIndex];
   }
-  
+
   return scoredMatches[0] || null;
 };
 
@@ -649,10 +1027,10 @@ const calculateEnhancedMatchScore = (user: any, candidate: any, preferences: str
   const lifestyleFactors = [
     'weekends', 'traveling', 'sleepingStyle', 'loveStyle'
   ];
-  
+
   lifestyleFactors.forEach(factor => {
     if (user.lifestyle?.[factor] && candidate.lifestyle?.[factor] &&
-        user.lifestyle[factor] === candidate.lifestyle[factor]) {
+      user.lifestyle[factor] === candidate.lifestyle[factor]) {
       lifestyleMatches += 5;
     }
   });
@@ -1001,7 +1379,7 @@ ${tips.join('\n')}
 const getSmartConversationStarters = (user: any, mood: string): string => {
   const firstName = user.firstName || 'there';
   const interests = user.interests?.hobbies || [];
-  
+
   const moodIntros = {
     positive: `${firstName}, your enthusiasm is perfect for great conversations! Here are some starters that work:`,
     negative: `${firstName}, I know starting conversations can feel daunting, but you've got this:`,
@@ -1009,7 +1387,7 @@ const getSmartConversationStarters = (user: any, mood: string): string => {
   };
 
   let personalizedStarters = [];
-  
+
   if (interests.length > 0) {
     personalizedStarters.push(`"I noticed we both love ${interests[0]} - what got you into that?"`);
     personalizedStarters.push(`"Your profile shows you're into ${interests[0]} - I'd love to hear about your favorite experience with that"`);
@@ -1077,5 +1455,7 @@ export const AIChatService = {
   getCurrentMatch,
   getMatchmaking,
   handleAction,
-  handleQuickQuestions
+  handleQuickQuestions,
+  sendUserMessage,
+  getChatHistory,
 };

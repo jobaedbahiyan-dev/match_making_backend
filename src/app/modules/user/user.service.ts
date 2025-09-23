@@ -60,7 +60,7 @@ const getUserProfileFromDB = async (user: JwtPayload): Promise<Partial<IUser>> =
      return updatedUser || isExistUser;
 };
 
-// update user profile
+
 const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Promise<Partial<IUser | null>> => {
      const { id } = user;
      const isExistUser = await User.isExistUserById(id);
@@ -68,22 +68,100 @@ const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Pro
           throw new AppError(StatusCodes.BAD_REQUEST, "User doesn't exist!");
      }
 
-     //unlink file here
-     if (payload.image && isExistUser.image) {
+     // Handle image unlinking only if new images are provided
+     if (payload.image && payload.image !== null && isExistUser.image) {
           unlinkFile(isExistUser.image);
      }
 
-     const updateDoc = await User.findOneAndUpdate({ _id: id }, payload, {
-          new: true,
-     });
+     // Clean payload - remove null and undefined values, but keep empty strings and 0 values
+     const cleanPayload = JSON.parse(JSON.stringify(payload, (key, value) => {
+          // Only remove null values, keep undefined, empty strings, 0, false, etc.
+          return value === null ? undefined : value;
+     }));
 
-     // Update profile completion percentage
-     if (updateDoc) {
-          await updateProfileCompletionPercentage(id);
+     // Remove undefined values completely
+     const removeUndefined = (obj: any): any => {
+          if (Array.isArray(obj)) {
+               return obj.map(removeUndefined);
+          } else if (obj !== null && typeof obj === 'object') {
+               const cleaned: any = {};
+               Object.keys(obj).forEach(key => {
+                    const value = obj[key];
+                    if (value !== undefined) {
+                         cleaned[key] = removeUndefined(value);
+                    }
+               });
+               return cleaned;
+          }
+          return obj;
+     };
+
+     const finalPayload = removeUndefined(cleanPayload);
+
+     // Helper function to create dot notation for MongoDB
+     const createDotNotation = (obj: any, prefix = ''): any => {
+          const dotNotation: any = {};
+
+          Object.keys(obj).forEach(key => {
+               const value = obj[key];
+               const newKey = prefix ? `${prefix}.${key}` : key;
+
+               if (value !== undefined) {
+                    if (value !== null && typeof value === 'object' && !Array.isArray(value) && !(value instanceof Date)) {
+                         // It's a nested object (but not Date, Array, or null) - create dot notation
+                         const nestedDotNotation = createDotNotation(value, newKey);
+                         Object.assign(dotNotation, nestedDotNotation);
+                    } else {
+                         // It's a direct value, array, Date, or null
+                         dotNotation[newKey] = value;
+                    }
+               }
+          });
+
+          return dotNotation;
+     };
+
+     // Create update query with dot notation
+     const updateQuery = createDotNotation(finalPayload);
+
+     console.log('Original Payload:', payload);
+     console.log('Final Payload after cleaning:', finalPayload);
+     console.log('Final Update Query with dot notation:', updateQuery);
+
+     // If no fields to update, return existing user
+     if (Object.keys(updateQuery).length === 0) {
+          console.log('No fields to update, returning existing user');
+          return isExistUser;
      }
 
-     return updateDoc;
+     try {
+          // Perform the update
+          const updateDoc = await User.findOneAndUpdate(
+               { _id: id },
+               { $set: updateQuery },
+               {
+                    new: true,
+                    runValidators: true,
+                    // Add this to help with debugging
+                    upsert: false
+               }
+          );
+
+          console.log('Update successful:', !!updateDoc);
+
+          // Update profile completion percentage
+          if (updateDoc) {
+               await updateProfileCompletionPercentage(id);
+          }
+
+          return updateDoc;
+     } catch (error) {
+          console.error('Update error:', error);
+          throw error;
+     }
 };
+
+
 // Complete user profile after email verification
 const completeProfileToDB = async (userId: string, profileData: any) => {
      const user = await User.findById(userId);
@@ -91,7 +169,9 @@ const completeProfileToDB = async (userId: string, profileData: any) => {
      if (!user) {
           throw new AppError(StatusCodes.NOT_FOUND, 'User not found!');
      }
-
+     if (profileData.isVerified) {
+          delete profileData.isVerified;
+     }
      if (!user.isVerified) {
           throw new AppError(StatusCodes.BAD_REQUEST, 'Please verify your email first!');
      }
@@ -329,7 +409,7 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
      requiredFields.forEach(field => {
           if (field === 'image') {
                const value = user[field as keyof IUser] as string[];
-               const hasValidImages = value && Array.isArray(value) && value.length > 0 && 
+               const hasValidImages = value && Array.isArray(value) && value.length > 0 &&
                     value.some(img => img && typeof img === 'string' && img.trim().replace(/`/g, '') !== '');
                if (hasValidImages) {
                     completedFields++;
@@ -351,7 +431,7 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
                }
           } else if (field === 'likeToMeet' || field === 'personalTraitsInspire') {
                const value = user[field as keyof IUser] as string[];
-               const hasValidItems = value && Array.isArray(value) && value.length > 0 && 
+               const hasValidItems = value && Array.isArray(value) && value.length > 0 &&
                     value.some(item => item && typeof item === 'string' && item.trim().replace(/`/g, '') !== '');
                if (hasValidItems) {
                     completedFields++;
@@ -362,7 +442,7 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
                     // Convert Mongoose document to plain object
                     const plainInterests = toPlainObject(interests);
                     if (plainInterests && typeof plainInterests === 'object') {
-                         const hasAnyInterest = Object.values(plainInterests).some(arr => 
+                         const hasAnyInterest = Object.values(plainInterests).some(arr =>
                               Array.isArray(arr) && arr.length > 0
                          );
                          if (hasAnyInterest) {
@@ -376,7 +456,7 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
                     const plainValue = toPlainObject(value);
                     const hasValidData = Object.values(plainValue).some(val => {
                          if (Array.isArray(val)) {
-                              return val.length > 0 && val.some(item => 
+                              return val.length > 0 && val.some(item =>
                                    item && typeof item === 'string' && item.trim() !== ''
                               );
                          }

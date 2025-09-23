@@ -15,7 +15,7 @@ router.get(
 router.get(
   '/matchmaking',
   auth(USER_ROLES.USER),
-  AIChatController.getMatchmaking
+  AIChatController.getHistory
 );
 
 // Also allow POST for sending preferences/message

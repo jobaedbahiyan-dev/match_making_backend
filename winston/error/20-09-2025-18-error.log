@@ -1,7 +1,0 @@
-Sat Sep 20 2025 18:21:20 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 22.682 ms
-Sat Sep 20 2025 18:29:10 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 7.707 ms
-Sat Sep 20 2025 18:35:47 [SERVER-NAME] error: 10.10.7.47 - GET //src/assets/blankImg.png 404 - 0.726 ms
-Sat Sep 20 2025 18:55:2 [SERVER-NAME] error: 10.10.7.47 - GET //src/assets/blankImg.png 404 - 0.956 ms
-Sat Sep 20 2025 18:55:8 [SERVER-NAME] error: 10.10.7.47 - GET //src/assets/blankImg.png 404 - 2.803 ms
-Sat Sep 20 2025 18:55:19 [SERVER-NAME] error: 10.10.7.47 - GET //src/assets/blankImg.png 404 - 0.706 ms
-Sat Sep 20 2025 18:57:45 [SERVER-NAME] error: 10.10.7.47 - GET //src/assets/blankImg.png 404 - 2.480 ms
