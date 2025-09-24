@@ -1,0 +1,27 @@
+Wed Sep 24 2025 17:1:34 [SERVER-NAME] info: [31mA user disconnect[39m
+Wed Sep 24 2025 17:23:45 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 30.788 ms
+Wed Sep 24 2025 17:23:51 [SERVER-NAME] info: Mail send successfully
+Wed Sep 24 2025 17:24:23 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/verify-otp 200 - 8.463 ms
+Wed Sep 24 2025 17:24:30 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/update-location 200 - 16.388 ms
+Wed Sep 24 2025 17:24:31 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/current-match 200 - 18.613 ms
+Wed Sep 24 2025 17:24:35 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 14.221 ms
+Wed Sep 24 2025 17:24:35 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 11.611 ms
+Wed Sep 24 2025 17:24:35 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 10.782 ms
+Wed Sep 24 2025 17:24:52 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 28.894 ms
+Wed Sep 24 2025 17:24:52 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 19.090 ms
+Wed Sep 24 2025 17:25:26 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 64.854 ms
+Wed Sep 24 2025 17:25:26 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 11.525 ms
+Wed Sep 24 2025 17:25:36 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 46.754 ms
+Wed Sep 24 2025 17:25:36 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 11.162 ms
+Wed Sep 24 2025 17:26:10 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 8.526 ms
+Wed Sep 24 2025 17:35:40 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/current-match 200 - 15.686 ms
+Wed Sep 24 2025 17:43:12 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/current-match 200 - 13.241 ms
+Wed Sep 24 2025 17:45:33 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 15.175 ms
+Wed Sep 24 2025 17:45:33 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 12.404 ms
+Wed Sep 24 2025 17:45:33 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 15.591 ms
+Wed Sep 24 2025 17:47:3 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 13.060 ms
+Wed Sep 24 2025 17:50:21 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/register 201 - 73.215 ms
+Wed Sep 24 2025 17:50:27 [SERVER-NAME] info: Mail send successfully
+Wed Sep 24 2025 17:50:44 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/verify-otp 200 - 15.173 ms
+Wed Sep 24 2025 17:53:3 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 110.047 ms
+Wed Sep 24 2025 17:57:3 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/users/complete-profile 200 - 113.321 ms

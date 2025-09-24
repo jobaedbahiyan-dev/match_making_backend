@@ -38,6 +38,7 @@ router.post(
      ),
      UserController.completeProfile
 );
+router.get("user-profile/:id", auth(USER_ROLES.USER), )
 // User update routes
 router.route('/update-details').patch(
      auth(USER_ROLES.USER, USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN),

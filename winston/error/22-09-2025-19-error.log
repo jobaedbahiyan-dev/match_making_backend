@@ -1,7 +1,0 @@
-Mon Sep 22 2025 19:7:24 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/users/profile 401 - 3.544 ms
-Mon Sep 22 2025 19:14:5 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/users/profile 401 - 6.140 ms
-Mon Sep 22 2025 19:42:7 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/users/profile 401 - 2.104 ms
-Mon Sep 22 2025 19:45:47 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/users/profile 401 - 1.710 ms
-Mon Sep 22 2025 19:46:11 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/verify-otp 400 - 8.636 ms
-Mon Sep 22 2025 19:57:17 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 16.784 ms
-Mon Sep 22 2025 19:59:10 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 8.428 ms

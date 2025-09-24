@@ -6,74 +6,64 @@
     "auditLog": "R:\\projects\\ai-match-making-backend\\winston\\success\\.434707d4f448a61004d844bb7cff49e82401a818-audit.json",
     "files": [
         {
-            "date": 1758535960762,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\22-09-2025-16-success.log",
-            "hash": "3062943344cc6dd3f6b7601810e00f19f38d664304dbea87a5770f5e21a9d010"
+            "date": 1758636129174,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\23-09-2025-20-success.log",
+            "hash": "624bfb9d702878cf818883c0399e097b30947b8bb78e6f802c0b4ee0808cf83d"
         },
         {
-            "date": 1758538812578,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\22-09-2025-17-success.log",
-            "hash": "d1abd97e57deff1a0351e6db472047cfb047659c99de7b7d94cd497f8d4a9587"
+            "date": 1758686275592,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-09-success.log",
+            "hash": "2641695d98dedad8d9d3067146e7f60d090cfb3b07ffd36a83a9ce6bf336323e"
         },
         {
-            "date": 1758544283661,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\22-09-2025-18-success.log",
-            "hash": "612c50175fa199a17f8b078506c6864d31ddfdbe52f2f25e6387e110bdcba734"
+            "date": 1758686499081,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-10-success.log",
+            "hash": "d47fb5fd943948a8eec8f65f55bdef1fc9f7a176e7d4471e97f0a7785a8d0d3c"
         },
         {
-            "date": 1758546074122,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\22-09-2025-19-success.log",
-            "hash": "91ee819dc70a056986d1c5f9309c2d2df30d17932466f0cb7e274b7047517d57"
+            "date": 1758690027066,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-11-success.log",
+            "hash": "7fac1a899c0311da020c3bb6806fc0994800982f199b6226f4514905df41a945"
         },
         {
-            "date": 1758549709196,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\22-09-2025-20-success.log",
-            "hash": "77436024439ccab54fbaba3407c6c15afeeed34a68f52af92e0f7d3d075de279"
+            "date": 1758693621144,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-12-success.log",
+            "hash": "bff3b12dddbc8a62b7a991f620fbfa33dfca15f81f842b28f3a6d70ca4c8ef30"
         },
         {
-            "date": 1758553766681,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\22-09-2025-21-success.log",
-            "hash": "dfb2d0df683eabb092b7b922f12ce9fd6ec20c19dfac67d9a9476977aef24da3"
+            "date": 1758697477076,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-13-success.log",
+            "hash": "95aab6430a8d7da74e6ce5af56f0e16af793b083c49f03f8f9ea5e09ab36912c"
         },
         {
-            "date": 1758557101038,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\22-09-2025-22-success.log",
-            "hash": "a7cae53d4015a5891151a8c096543d9becfcc983c453bf3f89f72c8603db4674"
+            "date": 1758703626955,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-14-success.log",
+            "hash": "00f1e240a440514e77959f62ed557f3d18e88c44dc2f9a7e4e5b7bcfb74e190d"
         },
         {
-            "date": 1758600328452,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\23-09-2025-10-success.log",
-            "hash": "bfcb97a23847baa692435dd4e17795225641eda60d4cf242342486d715d0eb83"
+            "date": 1758705071463,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-15-success.log",
+            "hash": "b78c26fa120fd7eda9e70f6beb2c30ae984906d71e0bd5259ef241351730bf31"
         },
         {
-            "date": 1758606612278,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\23-09-2025-11-success.log",
-            "hash": "4d09380155ae9d4b35ad9601736d03f0041b44fd9afa0a0839238429b8b5e22b"
+            "date": 1758708097075,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-16-success.log",
+            "hash": "f11baa0d04e7e24613712b22d061cc29783aa1541e31181419286bd1969595c0"
         },
         {
-            "date": 1758607217486,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\23-09-2025-12-success.log",
-            "hash": "4c93fc6c485baaf07632d98dc400b3f968462e440016891718d4c3e1c8304074"
+            "date": 1758711694306,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-17-success.log",
+            "hash": "27d4131e5d1f041cea9b0d73fcc92dc9214d523aaf701c901b578fcc09ae5939"
         },
         {
-            "date": 1758611904997,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\23-09-2025-13-success.log",
-            "hash": "45645f3723a9d9f975c28cfde60d79c0d710cbdcd433a66a9c10cb2185e95e65"
+            "date": 1758717104797,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-18-success.log",
+            "hash": "127992d09ee2a4db772527f1e1195e20a2df5a0b9288ac564b800caed9df0a37"
         },
         {
-            "date": 1758617027419,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\23-09-2025-14-success.log",
-            "hash": "521e9a40c6e2c0e7af2c94b236c6e727db9203886e4f8f5a1c78635e0bca05fb"
-        },
-        {
-            "date": 1758618225565,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\23-09-2025-15-success.log",
-            "hash": "1f2aba1addc444550ddc6543c729f05acfd9d5077223c3e4d8d69ef02aa6b5e1"
-        },
-        {
-            "date": 1758621617619,
-            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\23-09-2025-16-success.log",
-            "hash": "ded4578b4deb349de3d2d9a1d61c6be07a93e2e6b72c63fa6b3aed746fe0eb5b"
+            "date": 1758719133836,
+            "name": "R:\\projects\\ai-match-making-backend\\winston\\success\\24-09-2025-19-success.log",
+            "hash": "c6fb0a6d36df45b343bf72306f0303f0b939e0600b4769e0c5c43e1eab77bed3"
         }
     ],
     "hashType": "sha256"

@@ -1,5 +1,6 @@
 import { Model } from 'mongoose';
 import { USER_ROLES } from '../../../enums/user';
+import { Gender } from '../../../enums/files';
 
 export interface ILocation {
      type: 'Point';
@@ -86,7 +87,7 @@ export type IUser = {
      bodyImage: string;
      headShotImage: string;
      personalityImage: string;
-     gender?: "male" | "female" | "non-binary" | "trans" | "other";
+     gender?: Gender;
      location?: ILocation;
      status: 'active' | 'blocked';
      isVerified: boolean;

@@ -1,0 +1,27 @@
+Wed Sep 24 2025 10:1:39 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/login 200 - 36.844 ms
+Wed Sep 24 2025 10:1:46 [SERVER-NAME] info: Mail send successfully
+Wed Sep 24 2025 10:2:15 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 8.855 ms
+Wed Sep 24 2025 10:3:2 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 35.841 ms
+Wed Sep 24 2025 10:3:10 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/ai-chat/matchmaking 200 - 61.345 ms
+Wed Sep 24 2025 10:4:20 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/login 200 - 11.362 ms
+Wed Sep 24 2025 10:4:30 [SERVER-NAME] info: Mail send successfully
+Wed Sep 24 2025 10:4:58 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 3.574 ms
+Wed Sep 24 2025 10:5:1 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/ai-chat/matchmaking 200 - 14.236 ms
+Wed Sep 24 2025 10:5:6 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/ai-chat/matchmaking 200 - 14.796 ms
+Wed Sep 24 2025 10:5:7 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/ai-chat/matchmaking 200 - 10.925 ms
+Wed Sep 24 2025 10:6:19 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/users/profile 200 - 12.468 ms
+Wed Sep 24 2025 10:23:48 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Wed Sep 24 2025 10:23:48 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Wed Sep 24 2025 10:23:48 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Wed Sep 24 2025 10:23:48 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Wed Sep 24 2025 10:42:12 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/login 200 - 36.459 ms
+Wed Sep 24 2025 10:42:21 [SERVER-NAME] info: Mail send successfully
+Wed Sep 24 2025 10:42:41 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/auth/verify-otp 200 - 6.334 ms
+Wed Sep 24 2025 10:43:24 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/ai-chat/matchmaking 200 - 77.764 ms
+Wed Sep 24 2025 10:58:46 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 24.785 ms
+Wed Sep 24 2025 10:58:52 [SERVER-NAME] info: Mail send successfully
+Wed Sep 24 2025 10:59:11 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/verify-otp 200 - 8.088 ms
+Wed Sep 24 2025 10:59:21 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/update-location 200 - 18.101 ms
+Wed Sep 24 2025 10:59:21 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/current-match 200 - 20.791 ms
+Wed Sep 24 2025 10:59:49 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 9.273 ms
+Wed Sep 24 2025 10:59:55 [SERVER-NAME] info: Mail send successfully

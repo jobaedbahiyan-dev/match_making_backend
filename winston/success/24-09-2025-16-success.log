@@ -1,0 +1,24 @@
+Wed Sep 24 2025 16:1:37 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 10.312 ms
+Wed Sep 24 2025 16:2:20 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 19.178 ms
+Wed Sep 24 2025 16:2:26 [SERVER-NAME] info: Mail send successfully
+Wed Sep 24 2025 16:2:38 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/verify-otp 200 - 3.906 ms
+Wed Sep 24 2025 16:2:44 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/update-location 200 - 11.645 ms
+Wed Sep 24 2025 16:2:45 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/current-match 200 - 22.953 ms
+Wed Sep 24 2025 16:2:52 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 13.041 ms
+Wed Sep 24 2025 16:2:52 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 11.059 ms
+Wed Sep 24 2025 16:2:52 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 10.582 ms
+Wed Sep 24 2025 16:6:24 [SERVER-NAME] info: [34mA user connected[39m
+Wed Sep 24 2025 16:7:37 [SERVER-NAME] info: [31mA user disconnect[39m
+Wed Sep 24 2025 16:8:33 [SERVER-NAME] info: [34mA user connected[39m
+Wed Sep 24 2025 16:8:35 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/matchmaking 200 - 47.088 ms
+Wed Sep 24 2025 16:8:39 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 13.701 ms
+Wed Sep 24 2025 16:8:39 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 15.806 ms
+Wed Sep 24 2025 16:8:39 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 12.347 ms
+Wed Sep 24 2025 16:15:55 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/ai-chat/current-match 200 - 11.825 ms
+Wed Sep 24 2025 16:16:28 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 11.874 ms
+Wed Sep 24 2025 16:16:28 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 14.398 ms
+Wed Sep 24 2025 16:16:28 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 14.988 ms
+Wed Sep 24 2025 16:17:53 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 26.079 ms
+Wed Sep 24 2025 16:17:53 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 9.156 ms
+Wed Sep 24 2025 16:17:55 [SERVER-NAME] info: 10.10.7.50 - PATCH /api/v1/users/profile 200 - 18.374 ms
+Wed Sep 24 2025 16:17:55 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 8.049 ms

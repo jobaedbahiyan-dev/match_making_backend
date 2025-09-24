@@ -540,6 +540,14 @@ const unlinkOAuthAccount = async (userId: string, provider: 'google' | 'facebook
 
      return await User.findByIdAndUpdate(userId, updateData, { new: true });
 };
+const getOtherUserProfileFromDB = async (id: string) => {
+     const isExistUser = await User.isExistUserById(id);
+     if (!isExistUser) {
+          throw new AppError(StatusCodes.BAD_REQUEST, "User doesn't exist!");
+     }
+     return isExistUser;
+};
+
 
 export const UserService = {
      createUserToDB,
@@ -548,6 +556,7 @@ export const UserService = {
      completeProfileToDB,
      deleteUser,
      verifyUserPassword,
+     getOtherUserProfileFromDB,
      // New search and management methods
      findUserById,
      findUserByEmail,

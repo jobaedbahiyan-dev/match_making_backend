@@ -1,6 +1,0 @@
-Mon Sep 22 2025 17:0:12 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/ai-chat/quick-questions 400 - 6.381 ms
-Mon Sep 22 2025 17:4:39 [SERVER-NAME] error: 10.10.7.50 - PATCH /api/v1/users/profile 400 - 5.366 ms
-Mon Sep 22 2025 17:12:7 [SERVER-NAME] error: 10.10.7.50 - PATCH /api/v1/users/profile 401 - 4.206 ms
-Mon Sep 22 2025 17:12:19 [SERVER-NAME] error: 10.10.7.50 - PATCH /api/v1/users/profile 401 - 2.733 ms
-Mon Sep 22 2025 17:21:16 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/users/profile 401 - 2.479 ms
-Mon Sep 22 2025 17:21:59 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/users/profile 401 - 2.605 ms
