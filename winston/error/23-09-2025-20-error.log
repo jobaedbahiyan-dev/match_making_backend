@@ -1,2 +1,0 @@
-Tue Sep 23 2025 20:2:16 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/messages/:chatId 400 - 11.054 ms
-Tue Sep 23 2025 20:2:21 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/messages/:chatId 400 - 7.821 ms

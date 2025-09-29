@@ -1,0 +1,2 @@
+Mon Sep 29 2025 11:48:46 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 235.161 ms
+Mon Sep 29 2025 11:48:53 [SERVER-NAME] info: Mail send successfully

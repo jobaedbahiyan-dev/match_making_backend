@@ -1,0 +1,10 @@
+Sun Sep 28 2025 14:33:57 [SERVER-NAME] error: 119.148.20.81 - GET /api/v1/user/profile 404 - 0.736 ms
+Sun Sep 28 2025 14:35:33 [SERVER-NAME] error: 119.148.20.81 - POST /api/v1/ai-chat/quick-questions 400 - 9.504 ms
+Sun Sep 28 2025 14:37:56 [SERVER-NAME] error: 119.148.20.81 - POST /api/v1/ai-chat/quick-questions 400 - 8.466 ms
+Sun Sep 28 2025 14:38:24 [SERVER-NAME] error: 119.148.20.81 - POST /api/v1/ai-chat/quick-questions 400 - 5.502 ms
+Sun Sep 28 2025 14:39:19 [SERVER-NAME] error: 119.148.20.81 - POST /api/v1/ai-chat/quick-questions 400 - 6.392 ms
+Sun Sep 28 2025 14:39:49 [SERVER-NAME] error: 119.148.20.81 - POST /api/v1/ai-chat/quick-questions 400 - 12.802 ms
+Sun Sep 28 2025 14:39:49 [SERVER-NAME] error: 119.148.20.81 - POST /api/v1/ai-chat/quick-questions 400 - 10.083 ms
+Sun Sep 28 2025 14:52:13 [SERVER-NAME] error: 119.148.20.81 - POST /api/v1/ai-chat/quick-questions 400 - 6.946 ms
+Sun Sep 28 2025 14:54:42 [SERVER-NAME] error: 119.148.20.81 - GET /api/v1/user/profile 404 - 0.453 ms
+Sun Sep 28 2025 14:56:28 [SERVER-NAME] error: 119.148.20.81 - POST /api/v1/ai-chat/quick-questions 400 - 14.173 ms

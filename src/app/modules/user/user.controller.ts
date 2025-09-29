@@ -35,8 +35,6 @@ const updateUserDetails = catchAsync(async (req, res) => {
 // Complete user profile
 const completeProfile = catchAsync(async (req, res) => {
      const { id } = req.user as { id: string };
-
-     console.log(req.body, "request body to update account");
      const result = await UserService.completeProfileToDB(id, req.body);
      sendResponse(res, {
           statusCode: StatusCodes.OK,

@@ -1,2 +1,0 @@
-Wed Sep 24 2025 17:53:7 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/users/complete-profile 400 - 99.865 ms
-Wed Sep 24 2025 17:57:9 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/users/complete-profile 400 - 123.629 ms

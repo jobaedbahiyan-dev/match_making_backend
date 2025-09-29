@@ -5,6 +5,7 @@ import auth from '../../middleware/auth';
 import fileUploadHandler from '../../middleware/fileUploadHandler';
 import parseMultipleFileData from '../../middleware/parseMultipleFiledata';
 import { FOLDER_NAMES } from '../../../enums/files';
+import parseFileData from '../../middleware/parseFileData';
 
 
 const router = express.Router();
@@ -13,7 +14,7 @@ const router = express.Router();
 router.post(
   '/send-message/:chatId',
   fileUploadHandler(),
-  parseMultipleFileData(FOLDER_NAMES.IMAGES),
+  parseFileData(FOLDER_NAMES.IMAGES),
   auth(
     USER_ROLES.USER,
     USER_ROLES.SUPER_ADMIN,
@@ -25,8 +26,8 @@ router.post(
 router.post(
   '/:chatId/reply/:messageId',
   fileUploadHandler(),
-  parseMultipleFileData(FOLDER_NAMES.IMAGES),
   auth(USER_ROLES.USER),
+  parseFileData(FOLDER_NAMES.IMAGES),
   MessageController.replyToMessage,
 );
 router.get(

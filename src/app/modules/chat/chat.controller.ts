@@ -2,10 +2,14 @@ import { StatusCodes } from 'http-status-codes';
 import catchAsync from '../../../shared/catchAsync';
 import sendResponse from '../../../shared/sendResponse';
 import { ChatService } from './chat.service';
+import AppError from '../../../errors/AppError';
 
 const createChat = catchAsync(async (req, res) => {
-  const participant = req.body.participant;
+  const { participant } = req.body;
   const { id }: any = req.user;
+  if (!participant) {
+    throw new AppError(StatusCodes.BAD_REQUEST, 'Participant is required');
+  }
   const participants = [id, participant];
   const result = await ChatService.createChatIntoDB(participants);
 
@@ -29,7 +33,7 @@ const markChatAsRead = catchAsync(async (req, res) => {
     data: result,
   });
 });
-const markMessagesAsIconViewed  = catchAsync(async (req, res) => {
+const markMessagesAsIconViewed = catchAsync(async (req, res) => {
   const user: any = req?.user;
   const result = await ChatService.markMessagesAsIconViewed(user.id);
   sendResponse(res, {
@@ -42,6 +46,7 @@ const markMessagesAsIconViewed  = catchAsync(async (req, res) => {
 
 const getChats = catchAsync(async (req, res) => {
   const { id } = req.user as { id: string };
+
   const result = await ChatService.getAllChatsFromDB(id, req.query);
 
   sendResponse(res, {

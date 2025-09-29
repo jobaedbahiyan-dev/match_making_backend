@@ -1,2 +1,0 @@
-Wed Sep 24 2025 10:0:53 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/login 400 - 14.899 ms
-Wed Sep 24 2025 10:0:55 [SERVER-NAME] error: 10.10.7.62 - POST /api/v1/auth/login 400 - 2.918 ms

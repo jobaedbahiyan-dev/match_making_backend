@@ -1,0 +1,34 @@
+Sun Sep 28 2025 13:4:22 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 37.537 ms
+Sun Sep 28 2025 13:4:38 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/ai-chat/actions 200 - 2084.729 ms
+Sun Sep 28 2025 13:4:38 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 16.593 ms
+Sun Sep 28 2025 13:4:50 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/ai-chat/actions 200 - 2050.564 ms
+Sun Sep 28 2025 13:4:50 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 9.560 ms
+Sun Sep 28 2025 13:4:56 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 23.818 ms
+Sun Sep 28 2025 13:4:56 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 26.187 ms
+Sun Sep 28 2025 13:6:12 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 11.481 ms
+Sun Sep 28 2025 13:6:14 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 14.218 ms
+Sun Sep 28 2025 13:6:15 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 8.965 ms
+Sun Sep 28 2025 13:6:15 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 11.495 ms
+Sun Sep 28 2025 13:6:16 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 8.330 ms
+Sun Sep 28 2025 13:8:16 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 12.009 ms
+Sun Sep 28 2025 13:8:17 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 17.340 ms
+Sun Sep 28 2025 13:8:17 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 8.539 ms
+Sun Sep 28 2025 13:8:18 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 11.221 ms
+Sun Sep 28 2025 13:13:44 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 10.367 ms
+Sun Sep 28 2025 13:17:22 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/auth/login 200 - 12.390 ms
+Sun Sep 28 2025 13:17:29 [SERVER-NAME] info: Mail send successfully
+Sun Sep 28 2025 13:17:50 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/auth/login 200 - 6.820 ms
+Sun Sep 28 2025 13:17:57 [SERVER-NAME] info: Mail send successfully
+Sun Sep 28 2025 13:18:49 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/auth/verify-otp 200 - 6.778 ms
+Sun Sep 28 2025 13:18:52 [SERVER-NAME] info: 119.148.20.81 - PATCH /api/v1/users/update-location 200 - 34.204 ms
+Sun Sep 28 2025 13:18:52 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 28.544 ms
+Sun Sep 28 2025 13:18:52 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 29.984 ms
+Sun Sep 28 2025 13:18:59 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 16.128 ms
+Sun Sep 28 2025 13:19:8 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/ai-chat/actions 200 - 2043.160 ms
+Sun Sep 28 2025 13:19:9 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 9.630 ms
+Sun Sep 28 2025 13:19:9 [SERVER-NAME] info: 119.148.20.81 - GET /headShotImage/scaled_39-1758713126467.jpg 200 - 16.029 ms
+Sun Sep 28 2025 13:19:12 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 21.778 ms
+Sun Sep 28 2025 13:19:12 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 24.105 ms
+Sun Sep 28 2025 13:24:1 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 9.069 ms
+Sun Sep 28 2025 13:24:2 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 16.065 ms
+Sun Sep 28 2025 13:24:9 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 30.233 ms

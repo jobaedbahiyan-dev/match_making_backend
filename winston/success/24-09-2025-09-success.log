@@ -1,2 +1,0 @@
-Wed Sep 24 2025 9:57:55 [SERVER-NAME] info: 10.10.7.62 - POST /api/v1/users/complete-profile 200 - 310.783 ms
-Wed Sep 24 2025 9:58:32 [SERVER-NAME] info: 10.10.7.62 - GET /api/v1/ai-chat/matchmaking 200 - 74.227 ms

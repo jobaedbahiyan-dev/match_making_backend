@@ -1,0 +1,184 @@
+Sun Sep 28 2025 21:0:25 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 13.745 ms
+Sun Sep 28 2025 21:0:25 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:2:4 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:2:7 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/auth/login 200 - 19.666 ms
+Sun Sep 28 2025 21:2:14 [SERVER-NAME] info: Mail send successfully
+Sun Sep 28 2025 21:2:22 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/auth/login 200 - 6.552 ms
+Sun Sep 28 2025 21:2:29 [SERVER-NAME] info: Mail send successfully
+Sun Sep 28 2025 21:2:43 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/auth/verify-otp 200 - 8.512 ms
+Sun Sep 28 2025 21:2:45 [SERVER-NAME] info: 119.148.20.81 - PATCH /api/v1/users/update-location 200 - 10.817 ms
+Sun Sep 28 2025 21:2:46 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 15.348 ms
+Sun Sep 28 2025 21:2:46 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 17.828 ms
+Sun Sep 28 2025 21:2:49 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 11.416 ms
+Sun Sep 28 2025 21:2:49 [SERVER-NAME] info: 119.148.20.81 - GET /personalityImage/scaled_37-1758713136717.jpg 200 - 1.612 ms
+Sun Sep 28 2025 21:2:49 [SERVER-NAME] info: 119.148.20.81 - GET /bodyImage/scaled_40-1758713092514.jpg 200 - 1.649 ms
+Sun Sep 28 2025 21:2:49 [SERVER-NAME] info: 119.148.20.81 - GET /headShotImage/scaled_39-1758713126467.jpg 200 - 1.883 ms
+Sun Sep 28 2025 21:3:9 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 10.220 ms
+Sun Sep 28 2025 21:3:9 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:3:11 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 14.869 ms
+Sun Sep 28 2025 21:3:13 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 13.435 ms
+Sun Sep 28 2025 21:3:13 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 16.718 ms
+Sun Sep 28 2025 21:3:14 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 11.153 ms
+Sun Sep 28 2025 21:3:17 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 19.579 ms
+Sun Sep 28 2025 21:3:17 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 17.120 ms
+Sun Sep 28 2025 21:3:17 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 17.412 ms
+Sun Sep 28 2025 21:3:25 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 21.309 ms
+Sun Sep 28 2025 21:3:25 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 20.806 ms
+Sun Sep 28 2025 21:10:3 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:18:15 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/auth/login 200 - 14.285 ms
+Sun Sep 28 2025 21:18:22 [SERVER-NAME] info: Mail send successfully
+Sun Sep 28 2025 21:19:1 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/auth/verify-otp 200 - 8.078 ms
+Sun Sep 28 2025 21:19:6 [SERVER-NAME] info: 119.148.20.81 - PATCH /api/v1/users/update-location 200 - 31.606 ms
+Sun Sep 28 2025 21:19:6 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 68.403 ms
+Sun Sep 28 2025 21:19:6 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 69.754 ms
+Sun Sep 28 2025 21:19:10 [SERVER-NAME] info: 119.148.20.81 - GET /headShotImage/scaled_39-1758713126467.jpg 200 - 1.508 ms
+Sun Sep 28 2025 21:19:17 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:19:17 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 23.915 ms
+Sun Sep 28 2025 21:19:20 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 13.424 ms
+Sun Sep 28 2025 21:19:20 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 14.564 ms
+Sun Sep 28 2025 21:19:20 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 14.261 ms
+Sun Sep 28 2025 21:19:27 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:19:27 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 21.345 ms
+Sun Sep 28 2025 21:19:30 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 26.633 ms
+Sun Sep 28 2025 21:19:31 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:19:31 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 77.721 ms
+Sun Sep 28 2025 21:19:31 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759067783936.webp 200 - 2.026 ms
+Sun Sep 28 2025 21:19:42 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 425.308 ms
+Sun Sep 28 2025 21:19:43 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 49.982 ms
+Sun Sep 28 2025 21:19:43 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759072782534.webp 200 - 0.662 ms
+Sun Sep 28 2025 21:19:46 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 36.604 ms
+Sun Sep 28 2025 21:19:46 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 27.246 ms
+Sun Sep 28 2025 21:19:51 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 229.572 ms
+Sun Sep 28 2025 21:19:51 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 66.833 ms
+Sun Sep 28 2025 21:19:51 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759072790999.webp 200 - 1.980 ms
+Sun Sep 28 2025 21:20:3 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759065260058.webp 200 - 9.890 ms
+Sun Sep 28 2025 21:20:3 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759065263978.webp 200 - 9.963 ms
+Sun Sep 28 2025 21:20:3 [SERVER-NAME] info: 119.148.20.81 - GET /images/scaled_f49d9336-b2b8-44a1-871a-cec8d527d3b16362248546248047986-1759063228964.jpg 200 - 21.286 ms
+Sun Sep 28 2025 21:20:3 [SERVER-NAME] info: 119.148.20.81 - GET /images/scaled_ef197044-5b7b-4384-9216-2841ef3c17c15268725673121300806-1759065121040.jpg 200 - 10.111 ms
+Sun Sep 28 2025 21:20:3 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759067022576.webp 200 - 1.410 ms
+Sun Sep 28 2025 21:20:3 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759067278669.webp 200 - 2.942 ms
+Sun Sep 28 2025 21:20:3 [SERVER-NAME] info: 119.148.20.81 - GET /images/scaled_1fecd8c0-8218-4586-bfcc-a745cea0b3fd8562532180902536249-1759067384827.jpg 200 - 2.450 ms
+Sun Sep 28 2025 21:20:4 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:20:6 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:20:6 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8f365c644469ee3039ca4?page=1&limit=50 200 - 23.366 ms
+Sun Sep 28 2025 21:20:8 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:20:9 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:20:9 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 23.392 ms
+Sun Sep 28 2025 21:20:18 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 23.604 ms
+Sun Sep 28 2025 21:20:18 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 24.335 ms
+Sun Sep 28 2025 21:20:38 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:20:40 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 46.874 ms
+Sun Sep 28 2025 21:20:53 [SERVER-NAME] info: 119.148.20.81 - GET /personalityImage/scaled_37-1758713136717.jpg 200 - 4.198 ms
+Sun Sep 28 2025 21:20:53 [SERVER-NAME] info: 119.148.20.81 - GET /bodyImage/scaled_40-1758713092514.jpg 200 - 1.568 ms
+Sun Sep 28 2025 21:20:58 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:21:3 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:21:15 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 38.544 ms
+Sun Sep 28 2025 21:21:15 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 46.011 ms
+Sun Sep 28 2025 21:21:18 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:21:18 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 14.948 ms
+Sun Sep 28 2025 21:21:18 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 14.438 ms
+Sun Sep 28 2025 21:21:18 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 13.935 ms
+Sun Sep 28 2025 21:21:18 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 19.982 ms
+Sun Sep 28 2025 21:21:24 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 14.913 ms
+Sun Sep 28 2025 21:21:24 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 17.121 ms
+Sun Sep 28 2025 21:21:27 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/chats/create 200 - 6.763 ms
+Sun Sep 28 2025 21:21:27 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8f365c644469ee3039ca4?page=1&limit=50 200 - 13.317 ms
+Sun Sep 28 2025 21:21:32 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8f365c644469ee3039ca4 200 - 25.543 ms
+Sun Sep 28 2025 21:21:32 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8f365c644469ee3039ca4?page=1&limit=50 200 - 9.385 ms
+Sun Sep 28 2025 21:21:34 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:21:41 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 24.127 ms
+Sun Sep 28 2025 21:21:41 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 25.646 ms
+Sun Sep 28 2025 21:21:43 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 10.839 ms
+Sun Sep 28 2025 21:21:43 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 16.539 ms
+Sun Sep 28 2025 21:21:43 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 16.688 ms
+Sun Sep 28 2025 21:21:44 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:21:44 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 11.107 ms
+Sun Sep 28 2025 21:21:47 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 21.312 ms
+Sun Sep 28 2025 21:21:51 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 16.369 ms
+Sun Sep 28 2025 21:21:51 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 20.862 ms
+Sun Sep 28 2025 21:21:54 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 19.821 ms
+Sun Sep 28 2025 21:21:58 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 18.393 ms
+Sun Sep 28 2025 21:22:3 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759067012053.webp 200 - 1.403 ms
+Sun Sep 28 2025 21:22:3 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759066429266.webp 200 - 1.190 ms
+Sun Sep 28 2025 21:22:4 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:22:6 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 14.728 ms
+Sun Sep 28 2025 21:22:8 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 16.367 ms
+Sun Sep 28 2025 21:22:15 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 14.717 ms
+Sun Sep 28 2025 21:22:15 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 11.950 ms
+Sun Sep 28 2025 21:22:15 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 14.295 ms
+Sun Sep 28 2025 21:22:16 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 14.730 ms
+Sun Sep 28 2025 21:22:16 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 17.097 ms
+Sun Sep 28 2025 21:22:18 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 15.185 ms
+Sun Sep 28 2025 21:22:18 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 15.701 ms
+Sun Sep 28 2025 21:22:18 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 10.244 ms
+Sun Sep 28 2025 21:22:19 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/settings?key=privacyPolicy 200 - 8.549 ms
+Sun Sep 28 2025 21:22:19 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/settings?key=termsOfService 200 - 10.006 ms
+Sun Sep 28 2025 21:22:27 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 11.100 ms
+Sun Sep 28 2025 21:22:29 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 10.412 ms
+Sun Sep 28 2025 21:23:7 [SERVER-NAME] info: 119.148.20.81 - PATCH /api/v1/users/profile 200 - 33.683 ms
+Sun Sep 28 2025 21:23:7 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 7.933 ms
+Sun Sep 28 2025 21:23:27 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 13.592 ms
+Sun Sep 28 2025 21:23:29 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 10.110 ms
+Sun Sep 28 2025 21:23:29 [SERVER-NAME] info: 119.148.20.81 - GET /headShotImage/scaled_39-1758713126467.jpg 200 - 1.475 ms
+Sun Sep 28 2025 21:23:40 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:23:40 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 11.788 ms
+Sun Sep 28 2025 21:23:41 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 25.802 ms
+Sun Sep 28 2025 21:23:41 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 26.816 ms
+Sun Sep 28 2025 21:23:44 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:23:44 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 23.851 ms
+Sun Sep 28 2025 21:23:44 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 15.193 ms
+Sun Sep 28 2025 21:23:44 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 16.614 ms
+Sun Sep 28 2025 21:23:44 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 17.686 ms
+Sun Sep 28 2025 21:23:45 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 18.596 ms
+Sun Sep 28 2025 21:23:45 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 21.909 ms
+Sun Sep 28 2025 21:23:46 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:23:46 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 12.930 ms
+Sun Sep 28 2025 21:23:47 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 14.068 ms
+Sun Sep 28 2025 21:23:47 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 16.556 ms
+Sun Sep 28 2025 21:23:47 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 16.130 ms
+Sun Sep 28 2025 21:23:49 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 11.932 ms
+Sun Sep 28 2025 21:23:49 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 14.105 ms
+Sun Sep 28 2025 21:23:51 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 13.656 ms
+Sun Sep 28 2025 21:23:51 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 21.102 ms
+Sun Sep 28 2025 21:23:51 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 14.017 ms
+Sun Sep 28 2025 21:23:51 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 14.502 ms
+Sun Sep 28 2025 21:23:52 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 12.959 ms
+Sun Sep 28 2025 21:23:52 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 14.485 ms
+Sun Sep 28 2025 21:24:56 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/ai-chat/matchmaking 200 - 2050.772 ms
+Sun Sep 28 2025 21:24:59 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 11.248 ms
+Sun Sep 28 2025 21:25:4 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 19.486 ms
+Sun Sep 28 2025 21:25:4 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759072782534.webp 200 - 0.886 ms
+Sun Sep 28 2025 21:25:4 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759072790999.webp 200 - 2.352 ms
+Sun Sep 28 2025 21:25:10 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 21.404 ms
+Sun Sep 28 2025 21:25:10 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 16.002 ms
+Sun Sep 28 2025 21:25:24 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 25.392 ms
+Sun Sep 28 2025 21:25:24 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 16.895 ms
+Sun Sep 28 2025 21:25:24 [SERVER-NAME] info: 119.148.20.81 - GET /images/portrait-smiling-young-woman-arab-260nw-2176533955-1759073124362.webp 200 - 1.202 ms
+Sun Sep 28 2025 21:25:34 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 19.060 ms
+Sun Sep 28 2025 21:25:34 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 14.703 ms
+Sun Sep 28 2025 21:25:49 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 20.814 ms
+Sun Sep 28 2025 21:25:49 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 14.921 ms
+Sun Sep 28 2025 21:25:53 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:26:4 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 15.656 ms
+Sun Sep 28 2025 21:26:4 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 16.963 ms
+Sun Sep 28 2025 21:26:8 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 18.358 ms
+Sun Sep 28 2025 21:26:8 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 15.066 ms
+Sun Sep 28 2025 21:26:8 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 15.494 ms
+Sun Sep 28 2025 21:26:12 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 13.085 ms
+Sun Sep 28 2025 21:26:12 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:26:12 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 13.569 ms
+Sun Sep 28 2025 21:26:13 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 11.450 ms
+Sun Sep 28 2025 21:27:19 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 14.393 ms
+Sun Sep 28 2025 21:27:20 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 17.927 ms
+Sun Sep 28 2025 21:27:20 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 20.213 ms
+Sun Sep 28 2025 21:27:23 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 14.805 ms
+Sun Sep 28 2025 21:27:23 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 17.331 ms
+Sun Sep 28 2025 21:27:23 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/users/profile 200 - 18.882 ms
+Sun Sep 28 2025 21:27:33 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 18.631 ms
+Sun Sep 28 2025 21:27:36 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 10.864 ms
+Sun Sep 28 2025 21:27:39 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 15.856 ms
+Sun Sep 28 2025 21:27:39 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 17.744 ms
+Sun Sep 28 2025 21:28:18 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:28:38 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 21:37:49 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 21:39:0 [SERVER-NAME] info: [31mA user disconnect[39m

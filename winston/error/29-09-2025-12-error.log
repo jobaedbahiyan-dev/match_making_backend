@@ -1,0 +1,11 @@
+Mon Sep 29 2025 12:6:14 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/verify-otp 400 - 18.063 ms
+Mon Sep 29 2025 12:8:51 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/resend-otp 400 - 20.490 ms
+Mon Sep 29 2025 12:8:56 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/resend-otp 400 - 1.622 ms
+Mon Sep 29 2025 12:12:30 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/resend-otp 400 - 5.553 ms
+Mon Sep 29 2025 12:12:36 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/resend-otp 400 - 1.064 ms
+Mon Sep 29 2025 12:14:25 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/resend-otp 400 - 21.841 ms
+Mon Sep 29 2025 12:15:58 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/resend-otp 400 - 1.833 ms
+Mon Sep 29 2025 12:17:31 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/resend-otp 400 - 1.768 ms
+Mon Sep 29 2025 12:17:36 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/resend-otp 400 - 2.184 ms
+Mon Sep 29 2025 12:18:19 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/resend-otp 400 - 2.675 ms
+Mon Sep 29 2025 12:19:30 [SERVER-NAME] error: 10.10.7.50 - POST /api/v1/auth/resend-otp 400 - 1.514 ms

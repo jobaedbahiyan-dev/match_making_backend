@@ -1,0 +1,80 @@
+Sun Sep 28 2025 16:0:1 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/chats 200 - 29.334 ms
+Sun Sep 28 2025 16:0:17 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 26.806 ms
+Sun Sep 28 2025 16:0:17 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 16.132 ms
+Sun Sep 28 2025 16:0:34 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 61.116 ms
+Sun Sep 28 2025 16:0:34 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 26.742 ms
+Sun Sep 28 2025 16:1:0 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 38.614 ms
+Sun Sep 28 2025 16:1:1 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 17.505 ms
+Sun Sep 28 2025 16:1:42 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 38.310 ms
+Sun Sep 28 2025 16:1:42 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 17.520 ms
+Sun Sep 28 2025 16:1:56 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 28.889 ms
+Sun Sep 28 2025 16:1:56 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 16.274 ms
+Sun Sep 28 2025 16:5:31 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 25.093 ms
+Sun Sep 28 2025 16:5:32 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 9.968 ms
+Sun Sep 28 2025 16:5:40 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 19.246 ms
+Sun Sep 28 2025 16:5:40 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 11.898 ms
+Sun Sep 28 2025 16:13:41 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 16:13:43 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 11.986 ms
+Sun Sep 28 2025 16:13:43 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 16:13:52 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 37.049 ms
+Sun Sep 28 2025 16:13:52 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 12.849 ms
+Sun Sep 28 2025 16:17:9 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 24.432 ms
+Sun Sep 28 2025 16:17:10 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 17.676 ms
+Sun Sep 28 2025 16:18:49 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 16.383 ms
+Sun Sep 28 2025 16:18:49 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 11.257 ms
+Sun Sep 28 2025 16:19:13 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 16:19:14 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 11.076 ms
+Sun Sep 28 2025 16:19:14 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 16:21:8 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 16:21:10 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 16:21:10 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 16.868 ms
+Sun Sep 28 2025 16:21:30 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 23.650 ms
+Sun Sep 28 2025 16:21:30 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 20.466 ms
+Sun Sep 28 2025 16:21:48 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 22.358 ms
+Sun Sep 28 2025 16:21:48 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 12.934 ms
+Sun Sep 28 2025 16:23:24 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759054629856.jpg 200 - 5.209 ms
+Sun Sep 28 2025 16:23:27 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759053716356.jpg 200 - 1.343 ms
+Sun Sep 28 2025 16:23:28 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759053702484.jpg 200 - 1.224 ms
+Sun Sep 28 2025 16:23:28 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759053660909.jpg 200 - 1.545 ms
+Sun Sep 28 2025 16:23:28 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759053634409.jpg 200 - 1.501 ms
+Sun Sep 28 2025 16:23:29 [SERVER-NAME] info: 119.148.20.81 - GET / 200 - 19.714 ms
+Sun Sep 28 2025 16:25:15 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 16:25:17 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 16:25:17 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 15.855 ms
+Sun Sep 28 2025 16:26:30 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 16:26:31 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 16:26:31 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 12.976 ms
+Sun Sep 28 2025 16:27:16 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 21.214 ms
+Sun Sep 28 2025 16:27:16 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 12.652 ms
+Sun Sep 28 2025 16:29:47 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 49.939 ms
+Sun Sep 28 2025 16:29:47 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 27.286 ms
+Sun Sep 28 2025 16:29:47 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759055387151.jpg 200 - 8.632 ms
+Sun Sep 28 2025 16:30:3 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 50.290 ms
+Sun Sep 28 2025 16:30:3 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 18.360 ms
+Sun Sep 28 2025 16:30:4 [SERVER-NAME] info: 119.148.20.81 - GET /images/momo-dandadan-ken-3840x1080-23854-1759055403717.png 200 - 9.108 ms
+Sun Sep 28 2025 16:31:52 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 37.600 ms
+Sun Sep 28 2025 16:31:52 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 24.867 ms
+Sun Sep 28 2025 16:33:13 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 16:52:31 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/auth/login 200 - 20.159 ms
+Sun Sep 28 2025 16:52:38 [SERVER-NAME] info: Mail send successfully
+Sun Sep 28 2025 16:52:51 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/auth/verify-otp 200 - 4.623 ms
+Sun Sep 28 2025 16:52:54 [SERVER-NAME] info: 119.148.20.81 - PATCH /api/v1/users/update-location 200 - 34.121 ms
+Sun Sep 28 2025 16:52:54 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/matchmaking 200 - 50.384 ms
+Sun Sep 28 2025 16:52:54 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/ai-chat/current-match 200 - 47.170 ms
+Sun Sep 28 2025 16:53:10 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/chats 200 - 16.159 ms
+Sun Sep 28 2025 16:54:31 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 16:54:31 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 27.498 ms
+Sun Sep 28 2025 16:54:31 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759055387151.jpg 200 - 3.380 ms
+Sun Sep 28 2025 16:54:31 [SERVER-NAME] info: 119.148.20.81 - GET /images/momo-dandadan-ken-3840x1080-23854-1759055403717.png 200 - 2.879 ms
+Sun Sep 28 2025 16:54:33 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759054629856.jpg 200 - 5.175 ms
+Sun Sep 28 2025 16:54:34 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759053716356.jpg 200 - 1.516 ms
+Sun Sep 28 2025 16:54:34 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759053702484.jpg 200 - 1.370 ms
+Sun Sep 28 2025 16:54:34 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759053660909.jpg 200 - 1.862 ms
+Sun Sep 28 2025 16:54:34 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759053634409.jpg 200 - 0.950 ms
+Sun Sep 28 2025 16:54:35 [SERVER-NAME] info: 119.148.20.81 - GET / 200 - 2.330 ms
+Sun Sep 28 2025 16:54:37 [SERVER-NAME] info: 119.148.20.81 - GET /images/tanjiro-kamado-3840x1080-23649-1759055387151.jpg 200 - 1.762 ms
+Sun Sep 28 2025 16:57:52 [SERVER-NAME] info: [31mA user disconnect[39m
+Sun Sep 28 2025 16:57:54 [SERVER-NAME] info: [34mA user connected[39m
+Sun Sep 28 2025 16:57:54 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 18.551 ms
+Sun Sep 28 2025 16:58:0 [SERVER-NAME] info: 119.148.20.81 - POST /api/v1/messages/send-message/68d8b44e0668d16c3fc65e32 200 - 28.896 ms
+Sun Sep 28 2025 16:58:0 [SERVER-NAME] info: 119.148.20.81 - GET /api/v1/messages/68d8b44e0668d16c3fc65e32?page=1&limit=50 200 - 11.423 ms

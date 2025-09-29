@@ -1,0 +1,12 @@
+Mon Sep 29 2025 12:2:43 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 64.701 ms
+Mon Sep 29 2025 12:2:50 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:8:5 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 50.388 ms
+Mon Sep 29 2025 12:8:12 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:12:34 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 61.234 ms
+Mon Sep 29 2025 12:12:41 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:15:56 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 83.916 ms
+Mon Sep 29 2025 12:16:3 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:17:28 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 10.561 ms
+Mon Sep 29 2025 12:17:36 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:18:9 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 8.481 ms
+Mon Sep 29 2025 12:18:17 [SERVER-NAME] info: Mail send successfully
