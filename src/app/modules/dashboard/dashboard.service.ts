@@ -2,6 +2,7 @@ import { Gender } from "../../../enums/files"
 import { USER_ROLES } from "../../../enums/user"
 import AppError from "../../../errors/AppError";
 import { MatchAction } from "../ai-chat/ai-chat.model"
+import { Chat } from "../chat/chat.model";
 import { User } from "../user/user.model"
 import { MonthlyStats } from "./dashboard.interface";
 
@@ -67,108 +68,106 @@ const getAnalysisStats = async () => {
     };
 };
 const getMonthlyUserStatistics = async (query: Record<string, unknown>): Promise<MonthlyStats[]> => {
-        const matchCondition: any = {
-            status: { $nin: ['inactive', 'blocked'] },
-            gender: {
-                $exists: true,  // Field must exist
-                $ne: null,      // Must not be null
-                $in: Object.values(Gender)  // Must be valid gender enum value
+    const matchCondition: any = {
+        status: { $nin: ['inactive', 'blocked'] },
+        gender: {
+            $exists: true,  // Field must exist
+            $ne: null,      // Must not be null
+            $in: Object.values(Gender)  // Must be valid gender enum value
+        },
+    };
+
+
+    const yearFilter = query?.yearFilter as string;
+    const currentYear = new Date().getFullYear();
+    const year = yearFilter ? Number(yearFilter) : currentYear;
+
+    if (isNaN(year) || year < 1900 || year > 2100) {
+        throw new AppError(400, 'Invalid year filter provided');
+    }
+
+    matchCondition.createdAt = {
+        $gte: new Date(year, 0, 1),
+        $lt: new Date(year + 1, 0, 1),
+    };
+    await User.updateMany(
+        {
+            $or: [
+                { gender: null },
+                { gender: { $exists: false } },
+                { gender: '' },
+                { gender: { $nin: Object.values(Gender) } }
+            ]
+        },
+        { $set: { gender: Gender.Other } }
+    );
+    // More efficient aggregation that handles the reshaping in MongoDB
+    const result = await User.aggregate([
+        { $match: matchCondition },
+        {
+            $group: {
+                _id: {
+                    month: { $month: '$createdAt' },
+                    gender: '$gender',
+                },
+                totalUsers: { $sum: 1 },
             },
+        },
+        {
+            $group: {
+                _id: '$_id.month',
+                genderStats: {
+                    $push: {
+                        gender: '$_id.gender',
+                        count: '$totalUsers',
+                    },
+                },
+            },
+        },
+        {
+            $project: {
+                _id: 0,
+                month: '$_id',
+                genderStats: 1,
+            },
+        },
+        { $sort: { month: 1 } },
+    ]);
+    console.log(result[0], 'result');
+    // Transform to desired format
+    const months = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December',
+    ];
+
+    return months.map((monthName, index) => {
+        const monthNumber = index + 1;
+        const monthData: MonthlyStats = {
+            month: monthName,
+            [Gender.Man]: 0,
+            [Gender.Woman]: 0,
+            [Gender.NonBinary]: 0,
+            [Gender.Trans]: 0,
+            [Gender.Other]: 0,
         };
-       
 
-        const yearFilter = query?.yearFilter as string;
-        const currentYear = new Date().getFullYear();
-        const year = yearFilter ? Number(yearFilter) : currentYear;
-
-        if (isNaN(year) || year < 1900 || year > 2100) {
-            throw new AppError(400, 'Invalid year filter provided');
+        const monthResult = result.find(r => r.month === monthNumber);
+        if (monthResult) {
+            monthResult.genderStats.forEach(({ gender, count }: { gender: string; count: number }) => {
+                if (gender && Object.values(Gender).includes(gender as Gender)) {
+                    monthData[gender as keyof typeof Gender] = count;
+                }
+            });
         }
 
-        matchCondition.createdAt = {
-            $gte: new Date(year, 0, 1),
-            $lt: new Date(year + 1, 0, 1),
-        };
-        await User.updateMany(
-            {
-                $or: [
-                    { gender: null },
-                    { gender: { $exists: false } },
-                    { gender: '' },
-                    { gender: { $nin: Object.values(Gender) } }
-                ]
-            },
-            { $set: { gender: Gender.Other } }
-        );
-        // More efficient aggregation that handles the reshaping in MongoDB
-        const result = await User.aggregate([
-            { $match: matchCondition },
-            {
-                $group: {
-                    _id: {
-                        month: { $month: '$createdAt' },
-                        gender: '$gender',
-                    },
-                    totalUsers: { $sum: 1 },
-                },
-            },
-            {
-                $group: {
-                    _id: '$_id.month',
-                    genderStats: {
-                        $push: {
-                            gender: '$_id.gender',
-                            count: '$totalUsers',
-                        },
-                    },
-                },
-            },
-            {
-                $project: {
-                    _id: 0,
-                    month: '$_id',
-                    genderStats: 1,
-                },
-            },
-            { $sort: { month: 1 } },
-        ]);
-        console.log(result[0], 'result');
-        // Transform to desired format
-        const months = [
-            'January', 'February', 'March', 'April', 'May', 'June',
-            'July', 'August', 'September', 'October', 'November', 'December',
-        ];
-
-        return months.map((monthName, index) => {
-            const monthNumber = index + 1;
-            const monthData: MonthlyStats = {
-                month: monthName,
-                [Gender.Man]: 0,
-                [Gender.Woman]: 0,
-                [Gender.NonBinary]: 0,
-                [Gender.Trans]: 0,
-                [Gender.Other]: 0,
-            };
-
-            const monthResult = result.find(r => r.month === monthNumber);
-            if (monthResult) {
-                monthResult.genderStats.forEach(({ gender, count }: { gender: string; count: number }) => {
-                    if (gender && Object.values(Gender).includes(gender as Gender)) {
-                        monthData[gender as keyof typeof Gender] = count;
-                    }
-                });
-            }
-
-            return monthData;
-        });
-    };
+        return monthData;
+    });
+};
 
 const getMonthlyMatchStatistics = async (query: Record<string, unknown>) => {
     try {
         // Base match condition
-        const matchCondition: any = {
-            action: "interest",  // Filter for "interest" actions
-        };
+        const matchCondition: any = {};
 
         // Extract yearFilter from query object
         const yearFilter = query?.yearFilter as string;
@@ -191,7 +190,7 @@ const getMonthlyMatchStatistics = async (query: Record<string, unknown>) => {
                 $lt: new Date(new Date().getFullYear() + 1, 0, 1),
             };
         }
-        const matchStatistics = await MatchAction.aggregate([
+        const matchStatistics = await Chat.aggregate([
             {
                 $match: matchCondition,
             },

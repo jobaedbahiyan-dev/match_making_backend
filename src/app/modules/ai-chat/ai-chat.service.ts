@@ -900,6 +900,17 @@ const handleAction = async (
   };
 };
 
+const getInterest = async (targetUserId: Types.ObjectId, userId: Types.ObjectId) => {
+  const interest = await MatchAction.findOneAndUpdate(
+    { user_id: userId, target_user_id: targetUserId },
+    { user_id: userId, target_user_id: targetUserId, action: 'interest' },
+    { upsert: true, new: true }
+  );
+  if (!interest) {
+    throw new AppError(StatusCodes.NOT_FOUND, 'Interest not found');
+  }
+  return interest
+};
 // Enhanced find best match with more sophisticated scoring
 const findBestMatch = async (userId: Types.ObjectId, session: any) => {
   const user = await User.findById(userId);
@@ -1459,4 +1470,5 @@ export const AIChatService = {
   handleQuickQuestions,
   sendUserMessage,
   getChatHistory,
+  getInterest
 };

@@ -102,10 +102,28 @@ const handleQuickQuestions = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+// Get user interest
+const getInterest = catchAsync(async (req: Request, res: Response) => {
+  const { targetUserId } = req.params;
+  const { id } = req.user as { id: string };
+  const result = await AIChatService.getInterest(
+    new Types.ObjectId(targetUserId),
+    new Types.ObjectId(id)
+  );
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: 'Interest retrieved successfully',
+    data: result,
+  });
+});
+
 export const AIChatController = {
   getCurrentMatch, // New controller method
   getMatchmaking,
   handleAction,
   handleQuickQuestions,
   getHistory,
+  getInterest
 };

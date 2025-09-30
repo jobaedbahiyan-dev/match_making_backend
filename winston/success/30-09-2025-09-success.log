@@ -126,3 +126,7 @@ Tue Sep 30 2025 9:55:1 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/dashboard/mo
 Tue Sep 30 2025 9:55:1 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/dashboard/analysis 200 - 20.993 ms
 Tue Sep 30 2025 9:55:1 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/users/profile 200 - 25.698 ms
 Tue Sep 30 2025 9:55:1 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/dashboard/monthly-user-statistics 200 - 22.821 ms
+Tue Sep 30 2025 9:57:1 [SERVER-NAME] info: [34mA user connected[39m
+Tue Sep 30 2025 9:57:18 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/chats 200 - 22.552 ms
+Tue Sep 30 2025 9:57:25 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/messages/68d8f405c644469ee3039d12?page=1&limit=50 200 - 14.735 ms
+Tue Sep 30 2025 9:57:27 [SERVER-NAME] info: [31mA user disconnect[39m

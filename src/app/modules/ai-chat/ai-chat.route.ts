@@ -31,7 +31,11 @@ router.post(
   auth(USER_ROLES.USER),
   AIChatController.handleAction
 );
-
+router.patch(
+  '/interest/:targetUserId',
+  auth(USER_ROLES.USER),
+  AIChatController.getInterest
+);
 // Handle quick questions
 router.post(
   '/quick-questions',

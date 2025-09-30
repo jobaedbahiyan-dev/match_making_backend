@@ -1,0 +1,8 @@
+Tue Sep 30 2025 12:36:20 [SERVER-NAME] error: 10.10.7.47 - GET /api/v1/users/profile 401 - 5.461 ms
+Tue Sep 30 2025 12:36:20 [SERVER-NAME] error: 10.10.7.47 - GET /api/v1/dashboard/analysis 401 - 2.619 ms
+Tue Sep 30 2025 12:36:20 [SERVER-NAME] error: 10.10.7.47 - GET /api/v1/dashboard/monthly-user-statistics 401 - 3.089 ms
+Tue Sep 30 2025 12:36:20 [SERVER-NAME] error: 10.10.7.47 - GET /api/v1/dashboard/monthly-match-statistics 401 - 4.373 ms
+Tue Sep 30 2025 12:36:20 [SERVER-NAME] error: 10.10.7.47 - POST /api/v1/auth/refresh-token 400 - 21.454 ms
+Tue Sep 30 2025 12:36:20 [SERVER-NAME] error: 10.10.7.47 - POST /api/v1/auth/refresh-token 400 - 1.700 ms
+Tue Sep 30 2025 12:36:20 [SERVER-NAME] error: 10.10.7.47 - POST /api/v1/auth/refresh-token 400 - 0.803 ms
+Tue Sep 30 2025 12:36:20 [SERVER-NAME] error: 10.10.7.47 - POST /api/v1/auth/refresh-token 400 - 0.606 ms
