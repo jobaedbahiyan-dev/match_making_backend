@@ -10,3 +10,51 @@ Mon Sep 29 2025 12:17:28 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/logi
 Mon Sep 29 2025 12:17:36 [SERVER-NAME] info: Mail send successfully
 Mon Sep 29 2025 12:18:9 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 8.481 ms
 Mon Sep 29 2025 12:18:17 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:20:30 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 29 2025 12:20:30 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 29 2025 12:20:30 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 29 2025 12:20:30 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 29 2025 12:20:32 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 29 2025 12:20:32 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 29 2025 12:20:32 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 29 2025 12:20:32 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 29 2025 12:21:15 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 29 2025 12:21:15 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 29 2025 12:21:15 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 29 2025 12:21:15 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 29 2025 12:21:18 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 47.501 ms
+Mon Sep 29 2025 12:21:26 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:21:53 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 29 2025 12:21:53 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 29 2025 12:21:53 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 29 2025 12:21:53 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 29 2025 12:22:7 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 25.217 ms
+Mon Sep 29 2025 12:22:15 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:23:20 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 29 2025 12:23:20 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 29 2025 12:23:20 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 29 2025 12:23:20 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 29 2025 12:23:22 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 29 2025 12:23:22 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 29 2025 12:23:22 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 29 2025 12:23:22 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 29 2025 12:23:25 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 29 2025 12:23:26 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Mon Sep 29 2025 12:23:26 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Mon Sep 29 2025 12:23:26 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Mon Sep 29 2025 12:23:26 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Mon Sep 29 2025 12:23:30 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 34.022 ms
+Mon Sep 29 2025 12:23:37 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:28:39 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 57.390 ms
+Mon Sep 29 2025 12:28:46 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:36:42 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 27.080 ms
+Mon Sep 29 2025 12:36:50 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:47:21 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/resend-otp 200 - 394.390 ms
+Mon Sep 29 2025 12:47:27 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/resend-otp 200 - 29.515 ms
+Mon Sep 29 2025 12:47:28 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:47:34 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:48:59 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/login 200 - 39.788 ms
+Mon Sep 29 2025 12:49:5 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:49:14 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/resend-otp 200 - 15.987 ms
+Mon Sep 29 2025 12:49:21 [SERVER-NAME] info: Mail send successfully
+Mon Sep 29 2025 12:49:34 [SERVER-NAME] info: 10.10.7.50 - POST /api/v1/auth/verify-otp 200 - 19.966 ms

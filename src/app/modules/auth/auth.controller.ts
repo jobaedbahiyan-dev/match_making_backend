@@ -178,6 +178,7 @@ const emailOnlyRegistration = catchAsync(async (req, res) => {
 // resend Otp
 const resendOtp = catchAsync(async (req: Request, res: Response) => {
      const { email } = req.body;
+     console.log(email);
      await AuthService.resendOtpFromDb(email);
      sendResponse(res, {
           statusCode: StatusCodes.OK,

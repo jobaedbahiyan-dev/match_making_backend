@@ -23,7 +23,7 @@ const getAnalysisStats = async () => {
                     },
                     {
                         $match: {
-                            _id: { $in: [Gender.Male, Gender.Female, Gender.NonBinary, Gender.Trans, Gender.Other] },
+                            _id: { $in: [Gender.Man, Gender.Woman, Gender.NonBinary, Gender.Trans, Gender.Other] },
                         },
                     },
                 ],
@@ -53,8 +53,8 @@ const getAnalysisStats = async () => {
     // Count the actions with "interest" in MatchAction
     const totalMatch = await MatchAction.countDocuments({ action: "interest" });
     const gender = {
-        male: genderStats[Gender.Male] || 0,
-        female: genderStats[Gender.Female] || 0,
+        man: genderStats[Gender.Man] || 0,
+        woman: genderStats[Gender.Woman] || 0,
         nonBinary: genderStats[Gender.NonBinary] || 0,
         trans: genderStats[Gender.Trans] || 0,
         other: genderStats[Gender.Other] || 0,
@@ -143,8 +143,8 @@ const getMonthlyUserStatistics = async (query: Record<string, unknown>): Promise
             const monthNumber = index + 1;
             const monthData: MonthlyStats = {
                 month: monthName,
-                [Gender.Male]: 0,
-                [Gender.Female]: 0,
+                [Gender.Man]: 0,
+                [Gender.Woman]: 0,
                 [Gender.NonBinary]: 0,
                 [Gender.Trans]: 0,
                 [Gender.Other]: 0,

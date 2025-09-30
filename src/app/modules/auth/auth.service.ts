@@ -185,6 +185,8 @@ const forgetPasswordToDB = async (email: string) => {
 const resendOtpFromDb = async (email: string) => {
      // Check if the user exists
      const isExistUser = await User.isExistUserByEmail(email);
+
+     console.log(isExistUser);
      if (!isExistUser || !isExistUser._id) {
           throw new AppError(StatusCodes.BAD_REQUEST, "User doesn't exist!");
      }
@@ -194,7 +196,7 @@ const resendOtpFromDb = async (email: string) => {
      const values = { name: isExistUser.name, otp: otp, email: isExistUser.email! };
      const createAccountTemplate = emailTemplate.createAccount(values);
      emailHelper.sendEmail(createAccountTemplate);
-
+     console.log(otp);
      //save to DB
      const authentication = { oneTimeCode: otp, expireAt: new Date(Date.now() + 3 * 60000) };
      await User.findOneAndUpdate({ _id: isExistUser._id }, { $set: { authentication } });

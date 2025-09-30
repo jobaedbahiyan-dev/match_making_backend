@@ -124,10 +124,6 @@ const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Pro
      // Create update query with dot notation
      const updateQuery = createDotNotation(finalPayload);
 
-     console.log('Original Payload:', payload);
-     console.log('Final Payload after cleaning:', finalPayload);
-     console.log('Final Update Query with dot notation:', updateQuery);
-
      // If no fields to update, return existing user
      if (Object.keys(updateQuery).length === 0) {
           console.log('No fields to update, returning existing user');
@@ -146,8 +142,6 @@ const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Pro
                     upsert: false
                }
           );
-
-          console.log('Update successful:', !!updateDoc);
 
           // Update profile completion percentage
           if (updateDoc) {
