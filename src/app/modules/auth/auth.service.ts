@@ -24,9 +24,9 @@ const loginUserFromDB = async (payload: ILoginData) => {
           throw new AppError(StatusCodes.BAD_REQUEST, "User doesn't exist!");
      }
 
-     // Only super admin can login with password
-     if (isExistUser.role !== USER_ROLES.SUPER_ADMIN) {
-          throw new AppError(StatusCodes.BAD_REQUEST, 'Password login is only available for super admin!');
+     // Only super admin and admin can login with password
+     if (isExistUser.role !== USER_ROLES.SUPER_ADMIN && isExistUser.role !== USER_ROLES.ADMIN) {
+          throw new AppError(StatusCodes.BAD_REQUEST, 'Password login is only available for super admin and admin!');
      }
 
      if (!password) {
