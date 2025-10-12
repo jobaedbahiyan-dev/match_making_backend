@@ -23,7 +23,7 @@ app.use(Morgan.errorHandler);
 //body parser
 app.use(
      cors({
-          origin: config.node_env === 'production' ? ['https://www.web.yogawithjen.life'] : true,
+          origin: config.node_env === 'production' ? ['http://146.190.126.8:4178'] : true,
           credentials: true, // Allow credentials like cookies
      }),
 );
