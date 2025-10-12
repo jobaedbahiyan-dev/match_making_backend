@@ -1,3 +1,0 @@
-Tue Sep 30 2025 10:14:9 [SERVER-NAME] error: 10.10.7.47 - GET //src/assets/blankImg.png 404 - 2.668 ms
-Tue Sep 30 2025 10:21:50 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/user/profile 404 - 0.760 ms
-Tue Sep 30 2025 10:32:41 [SERVER-NAME] error: 10.10.7.50 - GET /api/v1/user/profile 404 - 0.671 ms

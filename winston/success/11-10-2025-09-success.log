@@ -1,0 +1,5 @@
+Sat Oct 11 2025 9:32:28 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sat Oct 11 2025 9:32:28 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sat Oct 11 2025 9:32:28 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sat Oct 11 2025 9:32:28 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sat Oct 11 2025 9:32:35 [SERVER-NAME] info: 10.10.7.50 - GET /api/v1/users/profile 200 - 56.148 ms
