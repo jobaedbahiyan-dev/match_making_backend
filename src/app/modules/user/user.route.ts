@@ -36,80 +36,37 @@ router.post(
           { fieldName: FOLDER_NAMES.BODY_IMAGE, forceSingle: true },
           { fieldName: FOLDER_NAMES.HEAD_SHOT_IMAGE, forceSingle: true },
      ),
-     UserController.completeProfile
+     UserController.completeProfile,
 );
-router.get("/profile/:id", auth(USER_ROLES.USER), UserController.getOtherUserProfile)
+router.get('/profile/:id', auth(USER_ROLES.USER), UserController.getOtherUserProfile);
 
 // User update routes
 
-router.route('/update-details').patch(
-     auth(USER_ROLES.USER, USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN),
-     validateRequest(UserValidation.updateUserDetailsZodSchema),
-     UserController.updateUserDetails
-);
+router.route('/update-details').patch(auth(USER_ROLES.USER, USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN), validateRequest(UserValidation.updateUserDetailsZodSchema), UserController.updateUserDetails);
 
-router.route('/update-location').patch(
-     auth(USER_ROLES.USER, USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN),
-     validateRequest(UserValidation.updateLocationZodSchema),
-     UserController.updateUserLocation
-);
+router.route('/update-location').patch(auth(USER_ROLES.USER, USER_ROLES.ADMIN, USER_ROLES.SUPER_ADMIN), validateRequest(UserValidation.updateLocationZodSchema), UserController.updateUserLocation);
 
 // User search and management routes
-router.route('/find/id/:id').get(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.findUserById
-);
+router.route('/find/id/:id').get(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.findUserById);
 
-router.route('/find/email/:email').get(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.findUserByEmail
-);
+router.route('/find/email/:email').get(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.findUserByEmail);
 
-router.route('/find/google/:googleId').get(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.findUserByGoogleId
-);
+router.route('/find/google/:googleId').get(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.findUserByGoogleId);
 
-router.route('/find/facebook/:facebookId').get(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.findUserByFacebookId
-);
+router.route('/find/facebook/:facebookId').get(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.findUserByFacebookId);
 
-router.route('/all').get(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.getAllUsers
-);
+router.route('/all').get(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.getAllUsers);
 
-router.route('/role/:role').get(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.getUsersByRole
-);
+router.route('/role/:role').get(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.getUsersByRole);
 
-router.route('/oauth').get(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.getOAuthUsers
-);
+router.route('/oauth').get(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.getOAuthUsers);
 
-router.route('/local').get(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.getLocalUsers
-);
+router.route('/local').get(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.getLocalUsers);
 
-router.route('/stats').get(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.getUserStats
-);
+router.route('/stats').get(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.getUserStats);
 
-router.route('/:userId/link-oauth').post(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.linkOAuthAccount
-);
+router.route('/:userId/link-oauth').post(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.linkOAuthAccount);
 
-router.route('/:userId/unlink-oauth').post(
-     auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN),
-     UserController.unlinkOAuthAccount
-);
-
-
+router.route('/:userId/unlink-oauth').post(auth(USER_ROLES.SUPER_ADMIN, USER_ROLES.ADMIN), UserController.unlinkOAuthAccount);
 
 export const UserRouter = router;

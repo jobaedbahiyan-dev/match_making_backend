@@ -27,7 +27,7 @@ const deleteAdminFromDB = async (id: any): Promise<IUser | undefined> => {
      return;
 };
 
-const getAdminFromDB = async (query: Record<string, unknown>)=> {
+const getAdminFromDB = async (query: Record<string, unknown>) => {
      const queryBuilder = new QueryBuilder(User.find({ role: 'ADMIN' }).select('firstName lastName email image phone role address'), query);
      const admins = await queryBuilder.fields().filter().paginate().sort().modelQuery.exec();
      const meta = await queryBuilder.countTotal();

@@ -39,10 +39,6 @@ const createUserToDB = async (payload: IUser): Promise<IUser> => {
      return createUser;
 };
 
-
-
-
-
 // get user profile
 const getUserProfileFromDB = async (user: JwtPayload): Promise<Partial<IUser>> => {
      const { id } = user;
@@ -60,7 +56,6 @@ const getUserProfileFromDB = async (user: JwtPayload): Promise<Partial<IUser>> =
      return updatedUser || isExistUser;
 };
 
-
 const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Promise<Partial<IUser | null>> => {
      const { id } = user;
      const isExistUser = await User.isExistUserById(id);
@@ -74,10 +69,12 @@ const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Pro
      }
 
      // Clean payload - remove null and undefined values, but keep empty strings and 0 values
-     const cleanPayload = JSON.parse(JSON.stringify(payload, (key, value) => {
-          // Only remove null values, keep undefined, empty strings, 0, false, etc.
-          return value === null ? undefined : value;
-     }));
+     const cleanPayload = JSON.parse(
+          JSON.stringify(payload, (key, value) => {
+               // Only remove null values, keep undefined, empty strings, 0, false, etc.
+               return value === null ? undefined : value;
+          }),
+     );
 
      // Remove undefined values completely
      const removeUndefined = (obj: any): any => {
@@ -85,7 +82,7 @@ const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Pro
                return obj.map(removeUndefined);
           } else if (obj !== null && typeof obj === 'object') {
                const cleaned: any = {};
-               Object.keys(obj).forEach(key => {
+               Object.keys(obj).forEach((key) => {
                     const value = obj[key];
                     if (value !== undefined) {
                          cleaned[key] = removeUndefined(value);
@@ -102,7 +99,7 @@ const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Pro
      const createDotNotation = (obj: any, prefix = ''): any => {
           const dotNotation: any = {};
 
-          Object.keys(obj).forEach(key => {
+          Object.keys(obj).forEach((key) => {
                const value = obj[key];
                const newKey = prefix ? `${prefix}.${key}` : key;
 
@@ -139,8 +136,8 @@ const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Pro
                     new: true,
                     runValidators: true,
                     // Add this to help with debugging
-                    upsert: false
-               }
+                    upsert: false,
+               },
           );
 
           // Update profile completion percentage
@@ -154,7 +151,6 @@ const updateProfileToDB = async (user: JwtPayload, payload: Partial<IUser>): Pro
           throw error;
      }
 };
-
 
 // Complete user profile after email verification
 const completeProfileToDB = async (userId: string, profileData: any) => {
@@ -171,11 +167,7 @@ const completeProfileToDB = async (userId: string, profileData: any) => {
      }
 
      // Update user profile
-     const updatedUser = await User.findByIdAndUpdate(
-          userId,
-          { ...profileData },
-          { new: true, runValidators: true }
-     );
+     const updatedUser = await User.findByIdAndUpdate(userId, { ...profileData }, { new: true, runValidators: true });
      if (updatedUser) {
           await updateProfileCompletionPercentage(userId);
      }
@@ -241,7 +233,7 @@ const findAllUsers = async (page: number = 1, limit: number = 10) => {
           total,
           page,
           limit,
-          totalPages: Math.ceil(total / limit)
+          totalPages: Math.ceil(total / limit),
      };
 };
 
@@ -260,7 +252,7 @@ const findUsersByRole = async (role: USER_ROLES, page: number = 1, limit: number
           total,
           page,
           limit,
-          totalPages: Math.ceil(total / limit)
+          totalPages: Math.ceil(total / limit),
      };
 };
 
@@ -268,7 +260,7 @@ const findUsersByRole = async (role: USER_ROLES, page: number = 1, limit: number
 const findOAuthUsers = async (provider?: 'google' | 'facebook') => {
      const query = {
           oauthProvider: { $exists: true, $ne: null },
-          isDeleted: { $ne: true }
+          isDeleted: { $ne: true },
      };
 
      if (provider) {
@@ -282,10 +274,9 @@ const findOAuthUsers = async (provider?: 'google' | 'facebook') => {
 const findLocalUsers = async () => {
      return await User.find({
           oauthProvider: { $exists: false },
-          isDeleted: { $ne: true }
+          isDeleted: { $ne: true },
      }).select('-password');
 };
-
 
 // Get user statistics
 const getUserStats = async () => {
@@ -294,7 +285,7 @@ const getUserStats = async () => {
      const facebookUsers = await User.countDocuments({ facebookId: { $exists: true, $ne: null } });
      const localUsers = await User.countDocuments({
           oauthProvider: { $exists: false },
-          isDeleted: { $ne: true }
+          isDeleted: { $ne: true },
      });
      const verifiedUsers = await User.countDocuments({ verified: true, isDeleted: { $ne: true } });
      const blockedUsers = await User.countDocuments({ status: 'blocked', isDeleted: { $ne: true } });
@@ -305,7 +296,7 @@ const getUserStats = async () => {
           facebookUsers,
           localUsers,
           verifiedUsers,
-          blockedUsers
+          blockedUsers,
      };
 };
 
@@ -318,7 +309,7 @@ const linkOAuthAccount = async (userId: string, provider: 'google' | 'facebook',
 
      const updateData: any = {
           oauthProvider: provider,
-          verified: true
+          verified: true,
      };
 
      if (provider === 'google') {
@@ -337,11 +328,7 @@ const updateUserDetailsToDB = async (userId: string, payload: Partial<IUser>): P
           throw new AppError(StatusCodes.NOT_FOUND, 'User not found');
      }
 
-     const updatedUser = await User.findByIdAndUpdate(
-          userId,
-          { $set: payload },
-          { new: true, runValidators: true }
-     );
+     const updatedUser = await User.findByIdAndUpdate(userId, { $set: payload }, { new: true, runValidators: true });
 
      if (!updatedUser) {
           throw new AppError(StatusCodes.BAD_REQUEST, 'Failed to update user details');
@@ -355,20 +342,7 @@ const updateUserDetailsToDB = async (userId: string, payload: Partial<IUser>): P
 
 // Calculate profile completion percentage
 const calculateProfileCompletionPercentage = (user: IUser): number => {
-     const requiredFields = [
-          'firstName',
-          'lastName',
-          'phone',
-          'age',
-          'gender',
-          'relationType',
-          'religion',
-          'zodiacSign',
-          'bodyImage',
-          'headShotImage',
-          'personalityImage',
-          'image'
-     ];
+     const requiredFields = ['firstName', 'lastName', 'phone', 'age', 'gender', 'relationType', 'religion', 'zodiacSign', 'bodyImage', 'headShotImage', 'personalityImage', 'image'];
 
      const optionalFields = [
           'likeToMeet',
@@ -382,7 +356,7 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
           'aboutMe',
           'address',
           'beliefsOtherText',
-          'traitsOtherText'
+          'traitsOtherText',
      ];
 
      let completedFields = 0;
@@ -400,11 +374,10 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
      };
 
      // Check required fields
-     requiredFields.forEach(field => {
+     requiredFields.forEach((field) => {
           if (field === 'image') {
                const value = user[field as keyof IUser] as string[];
-               const hasValidImages = value && Array.isArray(value) && value.length > 0 &&
-                    value.some(img => img && typeof img === 'string' && img.trim().replace(/`/g, '') !== '');
+               const hasValidImages = value && Array.isArray(value) && value.length > 0 && value.some((img) => img && typeof img === 'string' && img.trim().replace(/`/g, '') !== '');
                if (hasValidImages) {
                     completedFields++;
                }
@@ -418,15 +391,14 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
      });
 
      // Check optional fields
-     optionalFields.forEach(field => {
+     optionalFields.forEach((field) => {
           if (field === 'location.coordinates') {
                if (user.location?.coordinates && user.location.coordinates.length === 2) {
                     completedFields++;
                }
           } else if (field === 'likeToMeet' || field === 'personalTraitsInspire') {
                const value = user[field as keyof IUser] as string[];
-               const hasValidItems = value && Array.isArray(value) && value.length > 0 &&
-                    value.some(item => item && typeof item === 'string' && item.trim().replace(/`/g, '') !== '');
+               const hasValidItems = value && Array.isArray(value) && value.length > 0 && value.some((item) => item && typeof item === 'string' && item.trim().replace(/`/g, '') !== '');
                if (hasValidItems) {
                     completedFields++;
                }
@@ -436,9 +408,7 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
                     // Convert Mongoose document to plain object
                     const plainInterests = toPlainObject(interests);
                     if (plainInterests && typeof plainInterests === 'object') {
-                         const hasAnyInterest = Object.values(plainInterests).some(arr =>
-                              Array.isArray(arr) && arr.length > 0
-                         );
+                         const hasAnyInterest = Object.values(plainInterests).some((arr) => Array.isArray(arr) && arr.length > 0);
                          if (hasAnyInterest) {
                               completedFields++;
                          }
@@ -448,11 +418,9 @@ const calculateProfileCompletionPercentage = (user: IUser): number => {
                const value = user[field as keyof IUser];
                if (value && typeof value === 'object') {
                     const plainValue = toPlainObject(value);
-                    const hasValidData = Object.values(plainValue).some(val => {
+                    const hasValidData = Object.values(plainValue).some((val) => {
                          if (Array.isArray(val)) {
-                              return val.length > 0 && val.some(item =>
-                                   item && typeof item === 'string' && item.trim() !== ''
-                              );
+                              return val.length > 0 && val.some((item) => item && typeof item === 'string' && item.trim() !== '');
                          }
                          return val !== null && val !== undefined && val !== '';
                     });
@@ -499,10 +467,10 @@ const updateUserLocationToDB = async (userId: string, coordinates: number[]): Pr
           {
                $set: {
                     'location.coordinates': coordinates,
-                    'location.type': 'Point'
-               }
+                    'location.type': 'Point',
+               },
           },
-          { new: true, runValidators: true }
+          { new: true, runValidators: true },
      );
 
      if (!updatedUser) {
@@ -541,7 +509,6 @@ const getOtherUserProfileFromDB = async (id: string) => {
      }
      return isExistUser;
 };
-
 
 export const UserService = {
      createUserToDB,

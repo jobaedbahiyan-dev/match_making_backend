@@ -10,10 +10,6 @@ import passport from 'passport';
 import { jwtHelper } from '../../../helpers/jwtHelper';
 import { USER_ROLES } from '../../../enums/user';
 
-
-
-
-
 const login = catchAsync(async (req, res) => {
      const loginData = req.body;
      const { email, password } = loginData;
@@ -36,7 +32,7 @@ const login = catchAsync(async (req, res) => {
           if (!user.isVerified) {
                throw new AppError(StatusCodes.BAD_REQUEST, 'User not verified!');
           }
-          if (user.status === "blocked") {
+          if (user.status === 'blocked') {
                throw new AppError(StatusCodes.BAD_REQUEST, 'This user is blocked!');
           }
           if (user.isDeleted) {
@@ -102,17 +98,9 @@ const googleAuthCallback = catchAsync(async (req, res) => {
           role: user.role,
      };
 
-     const accessToken = jwtHelper.createToken(
-          jwtPayload,
-          config.jwt.jwt_secret as string,
-          config.jwt.jwt_refresh_expire_in as string,
-     );
+     const accessToken = jwtHelper.createToken(jwtPayload, config.jwt.jwt_secret as string, config.jwt.jwt_refresh_expire_in as string);
 
-     const refreshToken = jwtHelper.createToken(
-          jwtPayload,
-          config.jwt.jwt_refresh_secret as string,
-          config.jwt.jwt_refresh_expire_in as string,
-     );
+     const refreshToken = jwtHelper.createToken(jwtPayload, config.jwt.jwt_refresh_secret as string, config.jwt.jwt_refresh_expire_in as string);
 
      res.redirect(`${config.frontend_url}/auth/callback?token=${accessToken}&refresh=${refreshToken}`);
 });
@@ -134,17 +122,9 @@ const facebookAuthCallback = catchAsync(async (req: Request, res: Response) => {
           role: user.role,
      };
 
-     const accessToken = jwtHelper.createToken(
-          jwtPayload,
-          config.jwt.jwt_secret as string,
-          config.jwt.jwt_refresh_expire_in as string,
-     );
+     const accessToken = jwtHelper.createToken(jwtPayload, config.jwt.jwt_secret as string, config.jwt.jwt_refresh_expire_in as string);
 
-     const refreshToken = jwtHelper.createToken(
-          jwtPayload,
-          config.jwt.jwt_refresh_secret as string,
-          config.jwt.jwt_refresh_expire_in as string,
-     );
+     const refreshToken = jwtHelper.createToken(jwtPayload, config.jwt.jwt_refresh_secret as string, config.jwt.jwt_refresh_expire_in as string);
 
      res.redirect(`${config.frontend_url}/auth/callback?token=${accessToken}&refresh=${refreshToken}`);
 });
@@ -173,8 +153,6 @@ const emailOnlyRegistration = catchAsync(async (req, res) => {
      });
 });
 
-
-
 // resend Otp
 const resendOtp = catchAsync(async (req: Request, res: Response) => {
      const { email } = req.body;
@@ -197,8 +175,6 @@ const refreshToken = catchAsync(async (req: Request, res: Response) => {
           data: result,
      });
 });
-
-
 
 export const AuthController = {
      login,

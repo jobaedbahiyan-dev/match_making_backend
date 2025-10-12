@@ -23,8 +23,6 @@ const getSettings = catchAsync(async (req, res): Promise<void> => {
      });
 });
 
-
-
 // const getAccountDelete = catchAsync(async (req, res): Promise<void> => {
 //   const htmlContent = await settingsService.getAccountDelete();
 //   res.sendFile(htmlContent);
@@ -36,5 +34,5 @@ const getSettings = catchAsync(async (req, res): Promise<void> => {
 // });
 export const settingsController = {
      getSettings,
-     addSetting
+     addSetting,
 };

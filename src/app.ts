@@ -23,13 +23,9 @@ app.use(Morgan.errorHandler);
 //body parser
 app.use(
      cors({
-          origin: config.node_env === "production" ? [
-
-               "https://www.web.yogawithjen.life",
-
-          ] : true,
-          credentials: true,  // Allow credentials like cookies
-     })
+          origin: config.node_env === 'production' ? ['https://www.web.yogawithjen.life'] : true,
+          credentials: true, // Allow credentials like cookies
+     }),
 );
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

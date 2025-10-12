@@ -6,7 +6,6 @@ import { logger } from '../shared/logger';
 import colors from 'colors';
 import { hashPassword } from '../utils/hashPassword';
 
-
 const usersData = [
      {
           firstName: 'Administrator',
@@ -25,8 +24,6 @@ const usersData = [
           isVerified: true,
      },
 ];
-
-
 
 // Function to seed users
 const seedUsers = async () => {

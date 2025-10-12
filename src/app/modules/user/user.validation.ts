@@ -13,12 +13,12 @@ export const createUserZodSchema = z.object({
           relationType: z.string(),
           body: z.object({
                heightCm: z.number().int().positive(),
-               weightKg: z.number().int().positive()
+               weightKg: z.number().int().positive(),
           }),
           eduJob: z.object({
                educationLevel: z.string(),
                jobTitle: z.string(),
-               annualIncome: z.number().nonnegative()
+               annualIncome: z.number().nonnegative(),
           }),
           personalTraitsInspire: z.array(z.string()),
           religion: z.string(),
@@ -29,7 +29,7 @@ export const createUserZodSchema = z.object({
                weekends: z.string(),
                traveling: z.string(),
                homeEnvironment: z.string(),
-               livingSpace: z.string()
+               livingSpace: z.string(),
           }),
           habits: z.object({
                communicationStyle: z.array(z.string()),
@@ -37,23 +37,23 @@ export const createUserZodSchema = z.object({
                eatingStyle: z.array(z.string()),
                socialMedia: z.string(),
                smokeOrDrink: z.string(),
-               newExercise: z.string()
+               newExercise: z.string(),
           }),
           interests: z.object({
                hobbies: z.array(z.string()), // General activities
                creativeOutlets: z.array(z.string()), // For artistic or creative pursuits
                fitnessAndSports: z.array(z.string()),
-               entertainment: z.array(z.string()), 
-               leisureActivities: z.array(z.string()), 
-               musicGenres: z.array(z.string()), 
-               healthAndWellness: z.array(z.string()), 
-               readingAndContent: z.array(z.string()),// Books, articles, or any content consumption
+               entertainment: z.array(z.string()),
+               leisureActivities: z.array(z.string()),
+               musicGenres: z.array(z.string()),
+               healthAndWellness: z.array(z.string()),
+               readingAndContent: z.array(z.string()), // Books, articles, or any content consumption
           }),
           beliefsOtherText: z.string(),
           address: z.string(),
           traitsOtherText: z.string(),
-          aboutMe: z.string()
-     })
+          aboutMe: z.string(),
+     }),
 });
 
 const updateUserZodSchema = z.object({
@@ -75,44 +75,54 @@ const updateUserDetailsZodSchema = z.object({
           age: z.number().min(18).max(100).optional(),
           relationType: z.string().optional(),
           religion: z.string().optional(),
-          zodiacSign: z.enum(["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]).optional(),
+          zodiacSign: z.enum(['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces']).optional(),
           likeToMeet: z.array(z.string()).optional(),
           personalTraitsInspire: z.array(z.string()).optional(),
-          body: z.object({
-               heightCm: z.number().min(30).max(300).optional(),
-               weightKg: z.number().min(10).max(400).optional(),
-          }).optional(),
-          eduJob: z.object({
-               educationLevel: z.enum(["High School", "Diploma", "Bachelors", "Masters", "PhD", "Other"]).optional(),
-               jobTitle: z.string().optional(),
-               annualIncome: z.number().min(0).optional(),
-          }).optional(),
-          lifestyle: z.object({
-               sleepingStyle: z.string().optional(),
-               loveStyle: z.string().optional(),
-               weekends: z.string().optional(),
-               traveling: z.string().optional(),
-               homeEnvironment: z.string().optional(),
-               livingSpace: z.string().optional(),
-          }).optional(),
-          habits: z.object({
-               communicationStyle: z.array(z.string()).optional(),
-               workout: z.string().optional(),
-               eatingStyle: z.array(z.string()).optional(),
-               socialMedia: z.string().optional(),
-               smokeOrDrink: z.string().optional(),
-               newExercise: z.string().optional(),
-          }).optional(),
-          interests: z.object({
-               hobbies: z.array(z.string()).optional(), // General activities
-               creativeOutlets: z.array(z.string()).optional(), // For artistic or creative pursuits
-               fitnessAndSports: z.array(z.string()).optional(),
-               entertainment: z.array(z.string()).optional(), 
-               leisureActivities: z.array(z.string()).optional(), 
-               musicGenres: z.array(z.string()).optional(), 
-               healthAndWellness: z.array(z.string()).optional(), 
-               readingAndContent: z.array(z.string()).optional(),// Books, articles, or any content consumption
-          }).optional(),
+          body: z
+               .object({
+                    heightCm: z.number().min(30).max(300).optional(),
+                    weightKg: z.number().min(10).max(400).optional(),
+               })
+               .optional(),
+          eduJob: z
+               .object({
+                    educationLevel: z.enum(['High School', 'Diploma', 'Bachelors', 'Masters', 'PhD', 'Other']).optional(),
+                    jobTitle: z.string().optional(),
+                    annualIncome: z.number().min(0).optional(),
+               })
+               .optional(),
+          lifestyle: z
+               .object({
+                    sleepingStyle: z.string().optional(),
+                    loveStyle: z.string().optional(),
+                    weekends: z.string().optional(),
+                    traveling: z.string().optional(),
+                    homeEnvironment: z.string().optional(),
+                    livingSpace: z.string().optional(),
+               })
+               .optional(),
+          habits: z
+               .object({
+                    communicationStyle: z.array(z.string()).optional(),
+                    workout: z.string().optional(),
+                    eatingStyle: z.array(z.string()).optional(),
+                    socialMedia: z.string().optional(),
+                    smokeOrDrink: z.string().optional(),
+                    newExercise: z.string().optional(),
+               })
+               .optional(),
+          interests: z
+               .object({
+                    hobbies: z.array(z.string()).optional(), // General activities
+                    creativeOutlets: z.array(z.string()).optional(), // For artistic or creative pursuits
+                    fitnessAndSports: z.array(z.string()).optional(),
+                    entertainment: z.array(z.string()).optional(),
+                    leisureActivities: z.array(z.string()).optional(),
+                    musicGenres: z.array(z.string()).optional(),
+                    healthAndWellness: z.array(z.string()).optional(),
+                    readingAndContent: z.array(z.string()).optional(), // Books, articles, or any content consumption
+               })
+               .optional(),
      }),
 });
 
@@ -131,5 +141,5 @@ export const UserValidation = {
      updateUserZodSchema,
      updateUserDetailsZodSchema,
      updateLocationZodSchema,
-     createEmailOnlyRegistrationZodSchema
+     createEmailOnlyRegistrationZodSchema,
 };

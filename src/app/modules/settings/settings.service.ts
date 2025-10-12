@@ -25,7 +25,7 @@ const getSettings = async (key: string) => {
           if (settings[key] !== undefined) {
                return settings[key];
           }
-          return "";
+          return '';
      }
      return settings || {};
 };
@@ -43,6 +43,5 @@ const getSettings = async (key: string) => {
 // };
 export const settingsService = {
      upsertSettings,
-     getSettings
-
+     getSettings,
 };

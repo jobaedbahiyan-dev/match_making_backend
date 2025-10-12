@@ -15,7 +15,7 @@ const parseMultipleFileData = (...fieldNames: IFolderName[]) => {
                }
 
                // Process each field name
-               fieldsToProcess.forEach(fieldName => {
+               fieldsToProcess.forEach((fieldName) => {
                     try {
                          const filePaths = getMultipleFilesPath(req.files, fieldName);
                          fileData[fieldName] = filePaths ?? null;

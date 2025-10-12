@@ -27,7 +27,6 @@ export function gracefulShutdown(signal: string) {
           });
      }
 
-
      // Force shutdown after timeout if graceful shutdown fails
      setTimeout(() => {
           errorLogger.error(colors.red(`Forcing shutdown after ${SHUTDOWN_TIMEOUT_MS}ms timeout`));

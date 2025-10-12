@@ -7,51 +7,65 @@ import AppError from '../../../errors/AppError';
 import { IUser, UserModel, BodyStats, EduJob, Lifestyle, Habits, Interests } from './user.interface';
 import { Gender } from '../../../enums/files';
 
-
 // Nested schemas for complex fields
-const BodyStatsSchema = new Schema<BodyStats>({
-     heightCm: { type: Number, min: 30, max: 300 },
-     weightKg: { type: Number, min: 10, max: 400 },
-}, { _id: false });
-
-const EduJobSchema = new Schema<EduJob>({
-     educationLevel: {
-          type: String,
-          enum: ["High School", "Diploma", "Bachelors", "Masters", "PhD", "Other"],
-          required: false
+const BodyStatsSchema = new Schema<BodyStats>(
+     {
+          heightCm: { type: Number, min: 30, max: 300 },
+          weightKg: { type: Number, min: 10, max: 400 },
      },
-     jobTitle: { type: String, required: false },
-     annualIncome: { type: Number, min: 0, required: false },
-}, { _id: false });
+     { _id: false },
+);
 
-const LifestyleSchema = new Schema<Lifestyle>({
-     sleepingStyle: { type: String, required: false },
-     loveStyle: { type: String, required: false },
-     weekends: { type: String, required: false },
-     traveling: { type: String, required: false },
-     homeEnvironment: { type: String, required: false },
-     livingSpace: { type: String, required: false },
-}, { _id: false });
+const EduJobSchema = new Schema<EduJob>(
+     {
+          educationLevel: {
+               type: String,
+               enum: ['High School', 'Diploma', 'Bachelors', 'Masters', 'PhD', 'Other'],
+               required: false,
+          },
+          jobTitle: { type: String, required: false },
+          annualIncome: { type: Number, min: 0, required: false },
+     },
+     { _id: false },
+);
 
-const HabitsSchema = new Schema<Habits>({
-     communicationStyle: { type: [String], required: false },
-     workout: { type: String, required: false },
-     eatingStyle: { type: [String], required: false },
-     socialMedia: { type: String, required: false },
-     smokeOrDrink: { type: String, required: false },
-     newExercise: { type: String, required: false },
-}, { _id: false });
+const LifestyleSchema = new Schema<Lifestyle>(
+     {
+          sleepingStyle: { type: String, required: false },
+          loveStyle: { type: String, required: false },
+          weekends: { type: String, required: false },
+          traveling: { type: String, required: false },
+          homeEnvironment: { type: String, required: false },
+          livingSpace: { type: String, required: false },
+     },
+     { _id: false },
+);
 
-const InterestsSchema = new Schema<Interests>({
-     hobbies: { type: [String], required: false },
-     creativeOutlets: { type: [String], required: false },
-     fitnessAndSports: { type: [String], required: false },
-     entertainment: { type: [String], required: false },
-     leisureActivities: { type: [String], required: false },
-     musicGenres: { type: [String], required: false },
-     healthAndWellness: { type: [String], required: false },
-     readingAndContent: { type: [String], required: false },
-}, { _id: false });
+const HabitsSchema = new Schema<Habits>(
+     {
+          communicationStyle: { type: [String], required: false },
+          workout: { type: String, required: false },
+          eatingStyle: { type: [String], required: false },
+          socialMedia: { type: String, required: false },
+          smokeOrDrink: { type: String, required: false },
+          newExercise: { type: String, required: false },
+     },
+     { _id: false },
+);
+
+const InterestsSchema = new Schema<Interests>(
+     {
+          hobbies: { type: [String], required: false },
+          creativeOutlets: { type: [String], required: false },
+          fitnessAndSports: { type: [String], required: false },
+          entertainment: { type: [String], required: false },
+          leisureActivities: { type: [String], required: false },
+          musicGenres: { type: [String], required: false },
+          healthAndWellness: { type: [String], required: false },
+          readingAndContent: { type: [String], required: false },
+     },
+     { _id: false },
+);
 
 // Removed LocationSchema - using Mixed type instead
 
@@ -59,11 +73,11 @@ const userSchema = new Schema<IUser, UserModel>(
      {
           firstName: {
                type: String,
-               required: false
+               required: false,
           },
           lastName: {
                type: String,
-               required: false
+               required: false,
           },
           role: {
                type: String,
@@ -95,7 +109,7 @@ const userSchema = new Schema<IUser, UserModel>(
           },
           phone: {
                type: String,
-               required: false
+               required: false,
           },
           age: {
                type: Number,
@@ -118,13 +132,10 @@ const userSchema = new Schema<IUser, UserModel>(
                          if (!Array.isArray(location.coordinates)) return false;
                          if (location.coordinates.length !== 2) return false;
                          const [lng, lat] = location.coordinates;
-                         return typeof lng === 'number' && typeof lat === 'number' &&
-                              !isNaN(lng) && !isNaN(lat) &&
-                              lng >= -180 && lng <= 180 &&
-                              lat >= -90 && lat <= 90;
+                         return typeof lng === 'number' && typeof lat === 'number' && !isNaN(lng) && !isNaN(lat) && lng >= -180 && lng <= 180 && lat >= -90 && lat <= 90;
                     },
-                    message: 'Location must be a valid GeoJSON Point with coordinates [longitude, latitude]'
-               }
+                    message: 'Location must be a valid GeoJSON Point with coordinates [longitude, latitude]',
+               },
           },
 
           bodyImage: {
@@ -174,7 +185,7 @@ const userSchema = new Schema<IUser, UserModel>(
           },
           zodiacSign: {
                type: String,
-               enum: ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
+               enum: ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'],
                required: false,
           },
           lifestyle: {
@@ -268,10 +279,7 @@ userSchema.pre('save', async function (next) {
      if (user.location !== undefined && user.location !== null) {
           if (typeof user.location === 'object') {
                // Check if location has invalid or missing coordinates
-               if (!user.location.coordinates ||
-                    !Array.isArray(user.location.coordinates) ||
-                    user.location.coordinates.length !== 2 ||
-                    user.location.type !== 'Point') {
+               if (!user.location.coordinates || !Array.isArray(user.location.coordinates) || user.location.coordinates.length !== 2 || user.location.type !== 'Point') {
                     // Remove invalid location
                     user.location = undefined;
                }
@@ -319,8 +327,5 @@ userSchema.pre('aggregate', function (next) {
 userSchema.index({ email: 1 }, { unique: true });
 // Geospatial index for location-based queries (commented out to prevent auto-creation of location defaults)
 userSchema.index({ location: '2dsphere' });
-
-
-
 
 export const User = model<IUser, UserModel>('User', userSchema);

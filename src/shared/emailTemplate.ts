@@ -1,10 +1,10 @@
 import { IContact, ICreateAccount, IHelpContact, IResetPassword, IResetPasswordByEmail } from '../types/emailTamplate';
 
 const createAccount = (values: ICreateAccount) => {
-    const data = {
-        to: values.email,
-        subject: 'Verify your account',
-        html: `<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f2f2f2; margin: 50px; padding: 0; color: #555;">
+     const data = {
+          to: values.email,
+          subject: 'Verify your account',
+          html: `<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f2f2f2; margin: 50px; padding: 0; color: #555;">
     <div style="width: 100%; max-width: 600px; margin: 0 auto; padding: 30px; background-color: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); text-align: center; border-top: 5px solid #D4A373;">
         <img src="https://res.cloudinary.com/dreiyzj42/image/upload/v1757241986/Kindred_cltfag.png" alt="Logo" style="display: block; margin: 0 auto 30px; width: 140px;"/>
         <h2 style="color: #D4A373; font-size: 28px; margin-bottom: 25px; font-weight: 700; letter-spacing: 1px;">Hello ${values.name},</h2>
@@ -19,14 +19,14 @@ const createAccount = (values: ICreateAccount) => {
     </div>
     </div>
 </body>`,
-    };
-    return data;
+     };
+     return data;
 };
 const contact = (values: IContact) => {
-    const data = {
-        to: values.email,
-        subject: 'We’ve Received Your Message – Thank You!',
-        html: `<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">
+     const data = {
+          to: values.email,
+          subject: 'We’ve Received Your Message – Thank You!',
+          html: `<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">
     <div style="width: 100%; max-width: 600px; margin: 0 auto; padding: 30px; background-color: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
         <img src="https://res.cloudinary.com/dreiyzj42/image/upload/v1757241986/Kindred_cltfag.png" alt="Logo" style="display: block; margin: 0 auto 30px; width: 140px;" />
         <h2 style="color: #D4A373; font-size: 28px; margin-bottom: 25px; text-align: center; font-weight: 700;">Thank You for Contacting Us, ${values.name}!</h2>
@@ -55,14 +55,14 @@ const contact = (values: IContact) => {
         </p>
     </div>
 </body>`,
-    };
-    return data;
+     };
+     return data;
 };
 const resetPassword = (values: IResetPassword) => {
-    const data = {
-        to: values.email,
-        subject: 'Reset your password',
-        html: `<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 0; color: #555;">
+     const data = {
+          to: values.email,
+          subject: 'Reset your password',
+          html: `<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 0; color: #555;">
     <div style="width: 100%; max-width: 600px; margin: 0 auto; padding: 30px; background-color: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
         <img src="https://res.cloudinary.com/dreiyzj42/image/upload/v1757241986/Kindred_cltfag.png" alt="Logo" style="display: block; margin: 0 auto 30px; width: 140px;" />
         <div style="text-align: center;">
@@ -82,14 +82,14 @@ const resetPassword = (values: IResetPassword) => {
     </div>
 </body>
 `,
-    };
-    return data;
+     };
+     return data;
 };
 const resetPasswordByUrl = (values: IResetPasswordByEmail) => {
-    const data = {
-        to: values.email,
-        subject: 'Reset Your Password',
-        html: `<body style="font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">
+     const data = {
+          to: values.email,
+          subject: 'Reset Your Password',
+          html: `<body style="font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">
       <div style="width: 100%; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
         <img src="https://res.cloudinary.com/dreiyzj42/image/upload/v1757241986/Kindred_cltfag.png" alt="Logo" style="display: block; margin: 0 auto 20px; width:150px" />
         <div style="text-align: center;">
@@ -101,15 +101,15 @@ const resetPasswordByUrl = (values: IResetPasswordByEmail) => {
         </div>
       </div>
     </body>`,
-    };
-    return data;
+     };
+     return data;
 };
 
 const contactFormTemplate = (values: IHelpContact) => {
-    const data = {
-        to: values.email,
-        subject: 'Thank you for reaching out to us',
-        html: `<body style="font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">
+     const data = {
+          to: values.email,
+          subject: 'Thank you for reaching out to us',
+          html: `<body style="font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">
     <div style="width: 100%; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
         <img src="https://res.cloudinary.com/dreiyzj42/image/upload/v1757241986/Kindred_cltfag.png" alt="Logo" style="display: block; margin: 0 auto 20px; width:150px" />
         <div style="text-align: center;">
@@ -125,14 +125,14 @@ const contactFormTemplate = (values: IHelpContact) => {
         </div>
     </div>
 </body>`,
-    };
-    return data;
+     };
+     return data;
 };
-const verifyOtpTemplate = (values: { otp: number; email: string, name: string }) => {
-    const data = {
-        to: values.email,
-        subject: 'Verify Your Account',
-        html: `<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">
+const verifyOtpTemplate = (values: { otp: number; email: string; name: string }) => {
+     const data = {
+          to: values.email,
+          subject: 'Verify Your Account',
+          html: `<body style="font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f9f9f9; margin: 50px; padding: 20px; color: #555;">
     <div style="width: 100%; max-width: 600px; margin: 0 auto; padding: 30px; background-color: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
         <img src="https://res.cloudinary.com/dreiyzj42/image/upload/v1757241986/Kindred_cltfag.png" alt="Logo" style="display: block; margin: 0 auto 30px; width: 140px;" />
         <h2 style="color: #D4A373; font-size: 28px; margin-bottom: 25px; text-align: center; font-weight: 700;">Your OTP Code</h2>
@@ -156,15 +156,15 @@ const verifyOtpTemplate = (values: { otp: number; email: string, name: string })
     </div>
 </body>
 `,
-    };
-    return data;
+     };
+     return data;
 };
 
 export const emailTemplate = {
-    createAccount,
-    resetPassword,
-    resetPasswordByUrl,
-    contactFormTemplate,
-    contact,
-    verifyOtpTemplate
+     createAccount,
+     resetPassword,
+     resetPasswordByUrl,
+     contactFormTemplate,
+     contact,
+     verifyOtpTemplate,
 };

@@ -6,7 +6,6 @@ import config from '../../../config';
 import bcrypt from 'bcrypt';
 import { USER_ROLES } from '../../../enums/user';
 
-
 const createUser = catchAsync(async (req, res) => {
      const { ...userData } = req.body;
      const result = await UserService.createUserToDB(userData);
@@ -58,7 +57,6 @@ const updateUserLocation = catchAsync(async (req, res) => {
           data: result,
      });
 });
-
 
 const getUserProfile = catchAsync(async (req, res) => {
      const user: any = req.user;
@@ -330,10 +328,10 @@ const getOtherUserProfile = catchAsync(async (req, res) => {
      sendResponse(res, {
           success: true,
           statusCode: StatusCodes.OK,
-          message: "User retrieved successfully",
-          data: result
-     })
-})
+          message: 'User retrieved successfully',
+          data: result,
+     });
+});
 
 export const UserController = {
      createUser,

@@ -6,28 +6,10 @@ export interface ILocation {
      type: 'Point';
      coordinates: [number, number]; // [ longitude, latitude ]
 }
-export type WorkStatus = "student" | "employed" | "self_employed" | "seeking" | "homemaker" | "retired" | "other";
-export type EducationLevel =
-     | "High School"
-     | "Diploma"
-     | "Bachelors"
-     | "Masters"
-     | "PhD"
-     | "Other";
+export type WorkStatus = 'student' | 'employed' | 'self_employed' | 'seeking' | 'homemaker' | 'retired' | 'other';
+export type EducationLevel = 'High School' | 'Diploma' | 'Bachelors' | 'Masters' | 'PhD' | 'Other';
 
-export type ZodiacSign =
-     | "Aries"
-     | "Taurus"
-     | "Gemini"
-     | "Cancer"
-     | "Leo"
-     | "Virgo"
-     | "Libra"
-     | "Scorpio"
-     | "Sagittarius"
-     | "Capricorn"
-     | "Aquarius"
-     | "Pisces";
+export type ZodiacSign = 'Aries' | 'Taurus' | 'Gemini' | 'Cancer' | 'Leo' | 'Virgo' | 'Libra' | 'Scorpio' | 'Sagittarius' | 'Capricorn' | 'Aquarius' | 'Pisces';
 
 /** Education + job */
 export interface EduJob {
@@ -45,26 +27,25 @@ export interface Lifestyle {
      homeEnvironment?: string;
      livingSpace?: string;
 }
-// Habits 
+// Habits
 export interface Habits {
-     communicationStyle?: string[]
-     workout?: string
-     eatingStyle?: string[],
-     socialMedia?: string,
-     smokeOrDrink?: string,
-     newExercise?: string,
+     communicationStyle?: string[];
+     workout?: string;
+     eatingStyle?: string[];
+     socialMedia?: string;
+     smokeOrDrink?: string;
+     newExercise?: string;
 }
 export interface Interests {
-    hobbies?: string[]; // General activities
-    creativeOutlets?: string[]; // For artistic or creative pursuits
-    fitnessAndSports?: string[];
-    entertainment?: string[]; 
-    leisureActivities?: string[]; 
-    musicGenres?: string[]; 
-    healthAndWellness?: string[]; 
-    readingAndContent?: string[];// Books, articles, or any content consumption
+     hobbies?: string[]; // General activities
+     creativeOutlets?: string[]; // For artistic or creative pursuits
+     fitnessAndSports?: string[];
+     entertainment?: string[];
+     leisureActivities?: string[];
+     musicGenres?: string[];
+     healthAndWellness?: string[];
+     readingAndContent?: string[]; // Books, articles, or any content consumption
 }
-
 
 export interface BodyStats {
      heightCm?: number;

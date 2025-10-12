@@ -1,4 +1,4 @@
-import config from "../config";
+import config from '../config';
 import bcrypt from 'bcrypt';
 // Function to hash passwords
 export const hashPassword = async (password: string) => {
