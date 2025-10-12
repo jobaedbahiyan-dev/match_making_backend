@@ -1,0 +1,57 @@
+Sun Oct 12 2025 16:15:33 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Oct 12 2025 16:15:34 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Oct 12 2025 16:15:34 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Oct 12 2025 16:15:34 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Oct 12 2025 16:16:41 [SERVER-NAME] info: 10.10.7.47 - OPTIONS /api/v1/auth/login 204 - 0.780 ms
+Sun Oct 12 2025 16:16:45 [SERVER-NAME] info: 10.10.7.47 - POST /api/v1/auth/login 200 - 246.858 ms
+Sun Oct 12 2025 16:16:45 [SERVER-NAME] info: 10.10.7.47 - OPTIONS /api/v1/users/profile 204 - 0.129 ms
+Sun Oct 12 2025 16:16:45 [SERVER-NAME] info: 10.10.7.47 - OPTIONS /api/v1/dashboard/analysis 204 - 0.059 ms
+Sun Oct 12 2025 16:16:45 [SERVER-NAME] info: 10.10.7.47 - OPTIONS /api/v1/dashboard/monthly-user-statistics 204 - 0.045 ms
+Sun Oct 12 2025 16:16:45 [SERVER-NAME] info: 10.10.7.47 - OPTIONS /api/v1/dashboard/monthly-match-statistics 204 - 0.044 ms
+Sun Oct 12 2025 16:16:45 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/dashboard/monthly-user-statistics 200 - 41.788 ms
+Sun Oct 12 2025 16:16:45 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/users/profile 200 - 48.968 ms
+Sun Oct 12 2025 16:16:45 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/dashboard/monthly-match-statistics 200 - 44.290 ms
+Sun Oct 12 2025 16:16:45 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/dashboard/analysis 200 - 60.776 ms
+Sun Oct 12 2025 16:17:7 [SERVER-NAME] info: 10.10.7.47 - OPTIONS /api/v1/users/profile 204 - 0.090 ms
+Sun Oct 12 2025 16:17:7 [SERVER-NAME] info: 10.10.7.47 - PATCH /api/v1/users/profile 200 - 27.570 ms
+Sun Oct 12 2025 16:17:10 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/users/profile 200 - 13.456 ms
+Sun Oct 12 2025 16:17:10 [SERVER-NAME] info: 10.10.7.47 - GET /headShotImage/profilepicturev2-1760264227528.jpg 200 - 1.770 ms
+Sun Oct 12 2025 16:17:10 [SERVER-NAME] info: 10.10.7.47 - GET //headShotImage/profilepicturev2-1760264227528.jpg 200 - 1.138 ms
+Sun Oct 12 2025 16:17:49 [SERVER-NAME] info: 10.10.7.47 - OPTIONS /api/v1/user-managements?page=1&limit=10 204 - 0.057 ms
+Sun Oct 12 2025 16:17:49 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/user-managements?page=1&limit=10 200 - 17.511 ms
+Sun Oct 12 2025 16:17:49 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_47-1758878457690.jpg 200 - 3.392 ms
+Sun Oct 12 2025 16:17:49 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_44-1758954184177.jpg 200 - 3.002 ms
+Sun Oct 12 2025 16:17:49 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_45-1758795883846.jpg 200 - 4.331 ms
+Sun Oct 12 2025 16:17:49 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_51-1758946062418.jpg 200 - 3.992 ms
+Sun Oct 12 2025 16:17:49 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_39-1758793285135.jpg 200 - 3.812 ms
+Sun Oct 12 2025 16:17:49 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_37-1758793860238.jpg 200 - 4.846 ms
+Sun Oct 12 2025 16:17:49 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_43-1758717957371.jpg 200 - 1.605 ms
+Sun Oct 12 2025 16:17:52 [SERVER-NAME] info: 10.10.7.47 - OPTIONS /api/v1/user-managements?page=3&limit=10 204 - 0.055 ms
+Sun Oct 12 2025 16:17:52 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/user-managements?page=3&limit=10 200 - 8.139 ms
+Sun Oct 12 2025 16:17:56 [SERVER-NAME] info: 10.10.7.47 - OPTIONS /api/v1/user-managements?page=2&limit=10 204 - 0.086 ms
+Sun Oct 12 2025 16:17:56 [SERVER-NAME] info: 10.10.7.47 - GET /api/v1/user-managements?page=2&limit=10 200 - 6.493 ms
+Sun Oct 12 2025 16:17:56 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_c3347905-0f19-48da-9915-57b1df8a7ef22452559910223204579-1759832045548.jpg 200 - 1.605 ms
+Sun Oct 12 2025 16:17:58 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_44-1758954184177.jpg 304 - 1.468 ms
+Sun Oct 12 2025 16:17:58 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_51-1758946062418.jpg 304 - 1.548 ms
+Sun Oct 12 2025 16:17:58 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_47-1758878457690.jpg 304 - 1.169 ms
+Sun Oct 12 2025 16:17:58 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_45-1758795883846.jpg 304 - 1.224 ms
+Sun Oct 12 2025 16:17:58 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_37-1758793860238.jpg 304 - 1.486 ms
+Sun Oct 12 2025 16:17:58 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_39-1758793285135.jpg 304 - 1.891 ms
+Sun Oct 12 2025 16:17:58 [SERVER-NAME] info: 10.10.7.47 - GET //image/scaled_43-1758717957371.jpg 304 - 0.498 ms
+Sun Oct 12 2025 16:26:41 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Oct 12 2025 16:26:41 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Oct 12 2025 16:26:41 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Oct 12 2025 16:26:41 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Oct 12 2025 16:27:10 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Oct 12 2025 16:27:10 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Oct 12 2025 16:27:10 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Oct 12 2025 16:27:10 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Oct 12 2025 16:27:14 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Oct 12 2025 16:27:14 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Oct 12 2025 16:27:14 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Oct 12 2025 16:27:14 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Oct 12 2025 16:27:15 [SERVER-NAME] info: [32mConfig validation successful.[39m
+Sun Oct 12 2025 16:27:15 [SERVER-NAME] info: [46m🚀 Database connected successfully[49m
+Sun Oct 12 2025 16:27:15 [SERVER-NAME] info: [33m♻️  Socket is listening on same port 7007[39m
+Sun Oct 12 2025 16:27:15 [SERVER-NAME] info: [46m♻️  Application listening on http://10.10.7.62:7007[49m
+Sun Oct 12 2025 16:27:33 [SERVER-NAME] info: [34mSIGINT received. Shutting down gracefully...[39m

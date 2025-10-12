@@ -28,6 +28,12 @@ const login = catchAsync(async (req, res) => {
                throw new AppError(StatusCodes.BAD_REQUEST, 'Password is required for super admin!');
           }
           result = await AuthService.loginUserFromDB(loginData);
+     } else if (user.role === USER_ROLES.ADMIN) {
+          // Admin login with password
+          if (!password) {
+               throw new AppError(StatusCodes.BAD_REQUEST, 'Password is required for admin!');
+          }
+          result = await AuthService.loginUserFromDB(loginData);
      } else {
           if (!user.isVerified) {
                throw new AppError(StatusCodes.BAD_REQUEST, 'User not verified!');
